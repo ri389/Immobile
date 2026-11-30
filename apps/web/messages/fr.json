@@ -1,0 +1,109 @@
+{
+  "Metadata": {
+    "title": "ImmoBile — Trouvez votre prochain chez-vous",
+    "description": "Explorez des biens à louer ou à acheter au Bénin. Une plateforme conçue pour vous aider à chercher en confiance.",
+    "searchTitle": "Recherche de biens",
+    "listingFallbackTitle": "Annonce immobilière",
+    "notFoundTitle": "Page introuvable"
+  },
+  "Brand": {
+    "homeLabel": "Accueil ImmoBile"
+  },
+  "Header": {
+    "mainNav": "Navigation principale",
+    "explore": "Explorer les biens",
+    "promise": "Notre engagement",
+    "exploreShort": "Explorer",
+    "switchLanguage": "Lire en anglais",
+    "otherLocale": "EN"
+  },
+  "SearchForm": {
+    "transactionLabel": "Je souhaite",
+    "transactionAria": "Type de transaction",
+    "rent": "Louer",
+    "buy": "Acheter",
+    "where": "Où ?",
+    "wherePlaceholder": "Ville, quartier",
+    "propertyType": "Type de bien",
+    "allTypes": "Tous les types",
+    "maxBudget": "Budget max.",
+    "anyBudget": "Sans limite",
+    "submit": "Rechercher"
+  },
+  "Listing": {
+    "forRent": "À louer",
+    "forSale": "À vendre",
+    "perMonth": " / mois",
+    "sellerChecked": "Vendeur vérifié",
+    "bedrooms": "{count, plural, one {# chambre} other {# chambres}}",
+    "bedroomsShort": "{count} ch.",
+    "bathrooms": "{count, plural, one {# salle d’eau} other {# salles d’eau}}",
+    "demo": "Démo",
+    "demoIllustration": "Illustration de démonstration",
+    "illustration": "Illustration"
+  },
+  "PropertyTypes": {
+    "house": "Maison",
+    "villa": "Villa",
+    "apartment": "Appartement",
+    "studio": "Studio",
+    "room": "Chambre",
+    "duplex": "Duplex",
+    "land": "Terrain"
+  },
+  "Home": {
+    "eyebrow": "Une autre façon de trouver un bien au Bénin",
+    "titleLine1": "Trouvez un lieu",
+    "titleLine2": "qui vous ressemble.",
+    "subtitle": "Explorez des biens à louer ou à acheter, avec les informations utiles pour avancer en confiance.",
+    "step1": "Cherchez à votre façon",
+    "step2": "Échangez en confiance",
+    "trust1Title": "Des vendeurs vérifiés",
+    "trust1Text": "Sachez qui publie une annonce",
+    "trust2Title": "Pensé pour le terrain",
+    "trust2Text": "Quartiers et repères locaux",
+    "trust3Title": "Une mise en relation directe",
+    "trust3Text": "Vous gardez la main sur la suite",
+    "featuredKicker": "Un premier aperçu",
+    "featuredTitle": "Des lieux pour commencer à rêver.",
+    "featuredText": "Un aperçu des biens que vous pourrez découvrir sur la plateforme.",
+    "seeAll": "Tout explorer",
+    "demoNotice": "Les biens et prix ci-dessous sont des exemples fictifs pour cette maquette.",
+    "ownerKicker": "Pour les propriétaires",
+    "ownerTitle": "Votre prochain locataire cherche peut-être aujourd’hui.",
+    "ownerText": "Nous préparons un moyen simple de présenter votre bien et d’échanger avec les personnes qui cherchent.",
+    "comingSoon": "Bientôt disponible"
+  },
+  "Search": {
+    "kicker": "Explorer le Bénin",
+    "title": "Trouvez le bien qui vous convient.",
+    "subtitle": "Choisissez vos critères et parcourez la maquette.",
+    "resultsKicker": "Résultats de recherche",
+    "resultsCount": "{count, plural, =0 {Aucun bien} one {# bien} other {# biens}}",
+    "sortedByRelevance": "Triés par pertinence",
+    "demoNotice": "Données de maquette uniquement. Ces annonces sont fictives et ne sont pas disponibles à la location ou à la vente.",
+    "emptyTitle": "Aucun exemple ne correspond à ces critères",
+    "emptyText": "Essayez un autre quartier, type de bien ou budget.",
+    "invalidCriteria": "Certains critères sont incohérents : {details}"
+  },
+  "ListingPage": {
+    "back": "← Retour à la recherche",
+    "about": "À propos de ce bien",
+    "aboutText": "Cette annonce de démonstration illustre la présentation des informations sur un bien. Les annonces réelles reprendront les détails communiqués par le propriétaire et examinés selon le processus de confiance de la plateforme.",
+    "safety": "Ne versez jamais d’argent avant d’avoir visité le bien et vérifié ses documents.",
+    "contactPending": "La prise de contact sera disponible lorsque les comptes et annonces seront reliés.",
+    "contactSeller": "Contacter le vendeur",
+    "demoOffer": "Annonce de démonstration · Offre fictive"
+  },
+  "Footer": {
+    "tagline": "La recherche d’un bien commence par la confiance.",
+    "location": "Bénin",
+    "comingSoon": "Bientôt",
+    "preview": "Version de démonstration"
+  },
+  "NotFound": {
+    "title": "Cette page n’existe pas",
+    "text": "Le lien est peut-être incorrect ou l’annonce n’est plus disponible.",
+    "back": "Retour à l’accueil"
+  }
+}

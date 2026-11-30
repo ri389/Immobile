@@ -1,0 +1,28 @@
+import type { INestApplication } from "@nestjs/common";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import helmet from "helmet";
+import type { Env } from "./config/env";
+
+/** Configuration commune à l'exécution réelle et aux tests de bout en bout. */
+export function setupApp(app: INestApplication, env: Env) {
+  app.setGlobalPrefix("api/v1");
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        // En local (http), ne pas forcer le passage en https des ressources.
+        directives: { upgradeInsecureRequests: env.NODE_ENV === "production" ? [] : null },
+      },
+    }),
+  );
+  app.enableCors({ origin: env.WEB_ORIGIN, credentials: true });
+  app.enableShutdownHooks();
+
+  if (env.SWAGGER_ENABLED) {
+    const config = new DocumentBuilder()
+      .setTitle("ImmoBile API")
+      .setDescription("API de la plateforme immobilière ImmoBile")
+      .setVersion("0.1.0")
+      .build();
+    SwaggerModule.setup("api/docs", app, SwaggerModule.createDocument(app, config));
+  }
+}

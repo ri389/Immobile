@@ -1,0 +1,109 @@
+{
+  "Metadata": {
+    "title": "ImmoBile — Find your next home",
+    "description": "Explore places to rent or buy in Benin. A platform designed to help you search with confidence.",
+    "searchTitle": "Property search",
+    "listingFallbackTitle": "Property listing",
+    "notFoundTitle": "Page not found"
+  },
+  "Brand": {
+    "homeLabel": "ImmoBile home"
+  },
+  "Header": {
+    "mainNav": "Main navigation",
+    "explore": "Explore homes",
+    "promise": "Our promise",
+    "exploreShort": "Explore",
+    "switchLanguage": "Lire en français",
+    "otherLocale": "FR"
+  },
+  "SearchForm": {
+    "transactionLabel": "I want to",
+    "transactionAria": "Transaction type",
+    "rent": "Rent",
+    "buy": "Buy",
+    "where": "Where?",
+    "wherePlaceholder": "City, neighbourhood",
+    "propertyType": "Property type",
+    "allTypes": "All types",
+    "maxBudget": "Max budget",
+    "anyBudget": "Any",
+    "submit": "Search"
+  },
+  "Listing": {
+    "forRent": "For rent",
+    "forSale": "For sale",
+    "perMonth": " / month",
+    "sellerChecked": "Seller checked",
+    "bedrooms": "{count, plural, one {# bedroom} other {# bedrooms}}",
+    "bedroomsShort": "{count, plural, one {# bedroom} other {# bedrooms}}",
+    "bathrooms": "{count, plural, one {# bathroom} other {# bathrooms}}",
+    "demo": "Demo",
+    "demoIllustration": "Demo illustration",
+    "illustration": "Illustration"
+  },
+  "PropertyTypes": {
+    "house": "House",
+    "villa": "Villa",
+    "apartment": "Apartment",
+    "studio": "Studio",
+    "room": "Room",
+    "duplex": "Duplex",
+    "land": "Land"
+  },
+  "Home": {
+    "eyebrow": "A better way to find a home in Benin",
+    "titleLine1": "Find a place",
+    "titleLine2": "that feels like <em>yours.</em>",
+    "subtitle": "Explore places to rent or buy, with the details you need to move forward with confidence.",
+    "step1": "Search your way",
+    "step2": "Meet with confidence",
+    "trust1Title": "Clear seller checks",
+    "trust1Text": "Know who is behind a listing",
+    "trust2Title": "Local by design",
+    "trust2Text": "Neighbourhoods and landmarks",
+    "trust3Title": "A direct connection",
+    "trust3Text": "Your next step stays yours",
+    "featuredKicker": "A first look",
+    "featuredTitle": "Places to start imagining.",
+    "featuredText": "A preview of the kinds of homes you will be able to explore.",
+    "seeAll": "See all",
+    "demoNotice": "The homes and prices below are fictional examples for this preview.",
+    "ownerKicker": "For property owners",
+    "ownerTitle": "Your next tenant could be looking today.",
+    "ownerText": "We are building a simple way to present your property and connect with people who are looking.",
+    "comingSoon": "Coming soon"
+  },
+  "Search": {
+    "kicker": "Explore Benin",
+    "title": "Find a place that fits.",
+    "subtitle": "Set your criteria and explore the preview.",
+    "resultsKicker": "Search results",
+    "resultsCount": "{count, plural, =0 {No places} one {# place} other {# places}}",
+    "sortedByRelevance": "Sorted by relevance",
+    "demoNotice": "Preview data only. These listings are fictional and are not available for rent or sale.",
+    "emptyTitle": "No example matches those filters",
+    "emptyText": "Try a different neighbourhood, property type or budget.",
+    "invalidCriteria": "Some criteria do not fit together: {details}"
+  },
+  "ListingPage": {
+    "back": "← Back to search",
+    "about": "About this place",
+    "aboutText": "This demonstration listing shows how property information will be presented. Real listings will include details supplied by the owner and reviewed according to the platform's trust process.",
+    "safety": "Never send money before visiting the property and checking its documents.",
+    "contactPending": "Contact features will be available when accounts and listings are connected.",
+    "contactSeller": "Contact the seller",
+    "demoOffer": "Demo listing · Not a real offer"
+  },
+  "Footer": {
+    "tagline": "A home search that starts with trust.",
+    "location": "Benin",
+    "comingSoon": "Coming soon",
+    "preview": "Preview version"
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "text": "The link may be wrong, or the listing may no longer be available.",
+    "back": "Back to home"
+  }
+}

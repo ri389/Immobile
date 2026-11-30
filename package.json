@@ -1,0 +1,23 @@
+{
+  "name": "immobile",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "build:shared": "pnpm --filter @immobile/shared build",
+    "dev": "pnpm build:shared && pnpm --parallel --filter @immobile/shared --filter @immobile/web --filter @immobile/api dev",
+    "dev:web": "pnpm build:shared && pnpm --filter @immobile/web dev",
+    "dev:api": "pnpm build:shared && pnpm --filter @immobile/api dev",
+    "build": "pnpm --recursive --if-present run build",
+    "lint": "pnpm build:shared && pnpm --recursive --if-present run lint",
+    "typecheck": "pnpm build:shared && pnpm --recursive --if-present run typecheck",
+    "test": "pnpm build:shared && pnpm --recursive --if-present run test",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm build:shared && pnpm --filter @immobile/api db:generate",
+    "db:migrate": "pnpm build:shared && pnpm --filter @immobile/api db:migrate",
+    "db:seed": "pnpm build:shared && pnpm --filter @immobile/api db:seed"
+  }
+}

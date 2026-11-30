@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      db:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: immobile
+          POSTGRES_PASSWORD: immobile
+          POSTGRES_DB: immobile
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U immobile -d immobile"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgres://immobile:immobile@localhost:5432/immobile
+      NODE_ENV: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Construire le paquet partagé
+        run: pnpm build:shared
+
+      - name: Lint
+        run: pnpm --recursive run lint
+
+      - name: Vérifier les types
+        run: pnpm --recursive run typecheck
+
+      - name: Appliquer les migrations et les référentiels
+        run: |
+          pnpm --filter @immobile/api db:migrate
+          pnpm --filter @immobile/api db:seed
+
+      - name: Vérifier que le schéma et les migrations sont synchronisés
+        working-directory: apps/api
+        run: |
+          pnpm exec drizzle-kit generate --name=ci_check
+          if [ -n "$(git status --porcelain drizzle)" ]; then
+            echo "Le schéma Drizzle a changé sans migration : lancez pnpm db:generate." >&2
+            git status --porcelain drizzle
+            exit 1
+          fi
+
+      - name: Tests
+        run: pnpm --recursive run test
+
+      - name: Build
+        run: pnpm --recursive run build
