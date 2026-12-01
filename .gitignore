@@ -8,3 +8,6 @@ coverage/
 !.env.example
 pnpm-debug.log
 Thumbs.db
+
+# Documents de travail privés (cahier des charges, etc.)
+*.pdf
