@@ -8,7 +8,8 @@
     "loginTitle": "Connexion",
     "registerTitle": "Créer un compte",
     "confirmTitle": "Confirmez votre e-mail",
-    "forgotTitle": "Mot de passe oublié"
+    "forgotTitle": "Mot de passe oublié",
+    "verifyTitle": "Confirmation de l’adresse e-mail"
   },
   "Brand": {
     "homeLabel": "Accueil Immobile"
@@ -232,7 +233,12 @@
     "hidePassword": "Masquer le mot de passe",
     "backToLogin": "Retour à la connexion",
     "scamWarning": "Immobile ne vous demandera jamais votre mot de passe ou un paiement par téléphone, SMS ou WhatsApp.",
-    "demoNotice": "Démonstration : les comptes seront reliés à l’API prochainement."
+    "demoNotice": "Démonstration : les comptes seront reliés à l’API prochainement.",
+    "errors": {
+      "network": "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
+      "rateLimit": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+      "generic": "Une erreur est survenue. Réessayez dans un instant."
+    }
   },
   "Login": {
     "title": "Bon retour parmi nous",
@@ -264,14 +270,20 @@
     "submit": "Créer mon compte",
     "sellerNote": "Pour publier des annonces, activez ensuite le mode vendeur depuis votre compte : pièce d’identité et titre de propriété sont vérifiés avant toute publication.",
     "already": "Déjà inscrit ?",
-    "login": "Se connecter"
+    "login": "Se connecter",
+    "submitting": "Création du compte…",
+    "errors": {
+      "invalid": "Vérifiez les champs : nom, adresse e-mail, mot de passe de 10 caractères minimum et case des conditions.",
+      "commonPassword": "Ce mot de passe est trop courant et facile à deviner. Choisissez-en un autre."
+    }
   },
   "ConfirmEmail": {
     "title": "Vérifiez votre boîte mail",
     "text": "Nous avons envoyé un lien de confirmation à votre adresse e-mail. Il est valable 24 heures. Votre compte sera actif dès que vous l’aurez ouvert.",
     "resend": "Renvoyer le lien",
     "resent": "Lien renvoyé. Vous pouvez en demander 3 par heure.",
-    "help": "Rien reçu ? Regardez dans vos courriers indésirables, ou <fix>corrigez votre adresse</fix>."
+    "help": "Rien reçu ? Regardez dans vos courriers indésirables, ou <fix>corrigez votre adresse</fix>.",
+    "resending": "Envoi en cours…"
   },
   "ForgotPassword": {
     "title": "Mot de passe oublié",
@@ -299,5 +311,25 @@
     "title": "Cette page n’existe pas",
     "text": "Le lien est peut-être incorrect ou l’annonce n’est plus disponible.",
     "back": "Retour à l’accueil"
+  },
+  "VerifyEmail": {
+    "verifying": {
+      "title": "Confirmation en cours",
+      "text": "Nous vérifions votre lien, cela ne prend qu’un instant."
+    },
+    "verified": {
+      "title": "Adresse confirmée",
+      "text": "Votre compte est actif. Vous pouvez maintenant vous connecter.",
+      "cta": "Se connecter"
+    },
+    "invalid": {
+      "title": "Lien expiré ou déjà utilisé",
+      "text": "Ce lien n’est plus valable. Saisissez votre adresse pour en recevoir un nouveau, valable 24 heures."
+    },
+    "error": {
+      "title": "Confirmation impossible pour le moment",
+      "text": "Le serveur ne répond pas. Votre lien reste valable : réessayez dans un instant.",
+      "cta": "Réessayer"
+    }
   }
 }

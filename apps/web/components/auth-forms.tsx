@@ -1,12 +1,19 @@
 "use client";
 
+import {
+  DISPLAY_NAME_MAX_LENGTH,
+  LOCALES,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  isLocale,
+  registerSchema,
+  type Locale,
+} from "@immobile/shared";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "./icons";
-
-/** Longueur minimale du mot de passe (RG-AUT-01). */
-export const PASSWORD_MIN_LENGTH = 10;
+import { apiPost, readPendingEmail, rememberPendingEmail } from "@/lib/api";
+import { CheckIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "./icons";
 
 function Field({
   label,
@@ -37,10 +44,12 @@ function PasswordInput({
   value,
   onChange,
   autoComplete,
+  invalid = false,
 }: {
   value?: string;
   onChange?: (value: string) => void;
   autoComplete: string;
+  invalid?: boolean;
 }) {
   const t = useTranslations("Auth");
   const [visible, setVisible] = useState(false);
@@ -52,6 +61,8 @@ function PasswordInput({
         autoComplete={autoComplete}
         required
         minLength={PASSWORD_MIN_LENGTH}
+        maxLength={PASSWORD_MAX_LENGTH}
+        aria-invalid={invalid || undefined}
         value={value}
         onChange={onChange ? (event) => onChange(event.target.value) : undefined}
       />
@@ -127,20 +138,71 @@ function strengthOf(password: string): "empty" | "weak" | "ok" | "strong" {
   return password.length >= 14 || variety >= 3 ? "strong" : "ok";
 }
 
+type RequestState = { kind: "idle" | "sending" } | { kind: "error"; message: string };
+
+/** Message d'erreur commun aux formulaires de compte (réseau, limitation de débit, inconnu). */
+function useApiErrorMessage() {
+  const t = useTranslations("Auth.errors");
+  return (result: { status: number }) => {
+    if (result.status === 0) return t("network");
+    if (result.status === 429) return t("rateLimit");
+    return t("generic");
+  };
+}
+
+function ErrorStatus({ message }: { message?: string }) {
+  return message ? (
+    <p className="form-status form-status-error" role="alert">
+      {message}
+    </p>
+  ) : null;
+}
+
 export function RegisterForm() {
   const t = useTranslations("Register");
   const tAuth = useTranslations("Auth");
+  const errorMessage = useApiErrorMessage();
   const router = useRouter();
   const locale = useLocale();
-  const [language, setLanguage] = useState(locale);
+  const [language, setLanguage] = useState<Locale>(isLocale(locale) ? locale : "fr");
   const [password, setPassword] = useState("");
+  const [state, setState] = useState<RequestState>({ kind: "idle" });
+  const [passwordRejected, setPasswordRejected] = useState(false);
   const strength = strengthOf(password);
   const languageId = useId();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    // Démonstration : pas encore d'appel à l'API d'inscription (M1).
-    router.push("/inscription/confirmation", { locale: language === "en" ? "en" : "fr" });
+    if (state.kind === "sending") return;
+    const form = new FormData(event.currentTarget);
+    const parsed = registerSchema.safeParse({
+      displayName: form.get("displayName"),
+      email: form.get("email"),
+      password,
+      locale: language,
+      acceptTerms: form.get("terms") === "on",
+    });
+    if (!parsed.success) {
+      setState({ kind: "error", message: t("errors.invalid") });
+      return;
+    }
+
+    setState({ kind: "sending" });
+    setPasswordRejected(false);
+    const result = await apiPost("/auth/register", parsed.data);
+    if (result.ok) {
+      rememberPendingEmail(parsed.data.email);
+      router.push("/inscription/confirmation", { locale: language });
+      return;
+    }
+    if (result.code === "password_too_common") {
+      setPasswordRejected(true);
+      setState({ kind: "error", message: t("errors.commonPassword") });
+    } else if (result.status === 400) {
+      setState({ kind: "error", message: t("errors.invalid") });
+    } else {
+      setState({ kind: "error", message: errorMessage(result) });
+    }
   }
 
   return (
@@ -151,7 +213,13 @@ export function RegisterForm() {
       </div>
       <form className="auth-form" onSubmit={handleSubmit}>
         <Field label={t("name")} icon={<UserIcon />} help={t("nameHelp")}>
-          <input name="displayName" autoComplete="nickname" required maxLength={60} placeholder={t("namePlaceholder")} />
+          <input
+            name="displayName"
+            autoComplete="nickname"
+            required
+            maxLength={DISPLAY_NAME_MAX_LENGTH}
+            placeholder={t("namePlaceholder")}
+          />
         </Field>
         <Field label={tAuth("email")} icon={<MailIcon />} help={t("emailHelp")}>
           <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
@@ -166,14 +234,22 @@ export function RegisterForm() {
             </span>
           }
         >
-          <PasswordInput autoComplete="new-password" value={password} onChange={setPassword} />
+          <PasswordInput
+            autoComplete="new-password"
+            value={password}
+            invalid={passwordRejected}
+            onChange={(value) => {
+              setPassword(value);
+              setPasswordRejected(false);
+            }}
+          />
         </Field>
         <div className="field">
           <span className="field-label" id={languageId}>
             {t("language")}
           </span>
           <div className="segmented-control" role="group" aria-labelledby={languageId}>
-            {(["fr", "en"] as const).map((code) => (
+            {LOCALES.map((code) => (
               <button
                 key={code}
                 type="button"
@@ -194,8 +270,9 @@ export function RegisterForm() {
             })}
           </span>
         </label>
-        <button type="submit" className="btn btn-primary btn-block">
-          {t("submit")}
+        <ErrorStatus message={state.kind === "error" ? state.message : undefined} />
+        <button type="submit" className="btn btn-primary btn-block" disabled={state.kind === "sending"}>
+          {state.kind === "sending" ? t("submitting") : t("submit")}
         </button>
       </form>
       <p className="seller-note">{t("sellerNote")}</p>
@@ -206,10 +283,59 @@ export function RegisterForm() {
   );
 }
 
+/**
+ * Renvoi du lien de confirmation. Si l'adresse saisie à l'inscription est connue
+ * (même onglet), un simple bouton suffit ; sinon l'adresse est demandée.
+ */
+const noSubscription = () => () => {};
+
+function ResendLinkForm({ variant }: { variant: "outline" | "primary" }) {
+  const t = useTranslations("ConfirmEmail");
+  const tAuth = useTranslations("Auth");
+  const errorMessage = useApiErrorMessage();
+  // Le stockage de session n'existe que dans le navigateur : null pendant le rendu serveur.
+  const knownEmail = useSyncExternalStore(noSubscription, readPendingEmail, () => null);
+  const [state, setState] = useState<RequestState | { kind: "sent" }>({ kind: "idle" });
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (state.kind === "sending") return;
+    const email = knownEmail ?? String(new FormData(event.currentTarget).get("email") ?? "");
+    setState({ kind: "sending" });
+    const result = await apiPost("/auth/resend-verification", { email });
+    if (result.ok) {
+      rememberPendingEmail(email.trim().toLowerCase());
+      setState({ kind: "sent" });
+    } else {
+      setState({ kind: "error", message: errorMessage(result) });
+    }
+  }
+
+  if (state.kind === "sent") {
+    return (
+      <p className="form-status" role="status">
+        {t("resent")}
+      </p>
+    );
+  }
+  return (
+    <form className="auth-form" onSubmit={handleSubmit}>
+      {!knownEmail && (
+        <Field label={tAuth("email")} icon={<MailIcon />}>
+          <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
+        </Field>
+      )}
+      <ErrorStatus message={state.kind === "error" ? state.message : undefined} />
+      <button type="submit" className={`btn btn-${variant} btn-block`} disabled={state.kind === "sending"}>
+        {state.kind === "sending" ? t("resending") : t("resend")}
+      </button>
+    </form>
+  );
+}
+
 export function ConfirmEmailPanel() {
   const t = useTranslations("ConfirmEmail");
   const tAuth = useTranslations("Auth");
-  const [resent, setResent] = useState(false);
   return (
     <>
       <span className="auth-icon" aria-hidden="true">
@@ -219,19 +345,79 @@ export function ConfirmEmailPanel() {
         <h1 className="serif">{t("title")}</h1>
         <p>{t("text")}</p>
       </div>
-      {resent ? (
-        <p className="form-status" role="status">
-          {t("resent")}
-        </p>
-      ) : (
-        <button type="button" className="btn btn-outline btn-block" onClick={() => setResent(true)}>
-          {t("resend")}
-        </button>
-      )}
+      <ResendLinkForm variant="outline" />
       <p className="auth-help">{t.rich("help", { fix: (chunks) => <Link href="/inscription">{chunks}</Link> })}</p>
       <p className="auth-switch">
         <Link href="/connexion">{tAuth("backToLogin")}</Link>
       </p>
+    </>
+  );
+}
+
+type VerifyState = "verifying" | "verified" | "invalid" | "error";
+
+/**
+ * Un jeton ne sert qu'une fois : la requête est partagée entre les montages successifs
+ * du composant (mode strict de React en développement) pour n'être envoyée qu'une fois.
+ */
+const verifications = new Map<string, Promise<VerifyState>>();
+
+function verifyOnce(token: string): Promise<VerifyState> {
+  let pending = verifications.get(token);
+  if (!pending) {
+    pending = apiPost("/auth/verify-email", { token }).then((result): VerifyState => {
+      if (result.ok) return "verified";
+      return result.status === 400 ? "invalid" : "error";
+    });
+    verifications.set(token, pending);
+  }
+  return pending;
+}
+
+/** Page ouverte depuis le lien de l'e-mail : confirme l'adresse automatiquement. */
+export function VerifyEmailPanel({ token }: { token: string | null }) {
+  const t = useTranslations("VerifyEmail");
+  const tAuth = useTranslations("Auth");
+  const [state, setState] = useState<VerifyState>(token ? "verifying" : "invalid");
+
+  useEffect(() => {
+    if (!token) return;
+    // Retire le jeton de la barre d'adresse (historique, partage d'écran, en-tête Referer).
+    window.history.replaceState(window.history.state, "", window.location.pathname);
+    let active = true;
+    void verifyOnce(token).then((result) => {
+      if (active) setState(result);
+    });
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  return (
+    <>
+      <span className="auth-icon" aria-hidden="true">
+        {state === "verified" ? <CheckIcon size={28} /> : <MailIcon size={28} />}
+      </span>
+      <div className="auth-heading" role="status" aria-live="polite">
+        <h1 className="serif">{t(`${state}.title`)}</h1>
+        <p>{t(`${state}.text`)}</p>
+      </div>
+      {state === "verified" && (
+        <Link href="/connexion" className="btn btn-primary btn-block">
+          {t("verified.cta")}
+        </Link>
+      )}
+      {state === "invalid" && <ResendLinkForm variant="primary" />}
+      {state === "error" && (
+        <button type="button" className="btn btn-primary btn-block" onClick={() => window.location.reload()}>
+          {t("error.cta")}
+        </button>
+      )}
+      {state !== "verified" && (
+        <p className="auth-switch">
+          <Link href="/connexion">{tAuth("backToLogin")}</Link>
+        </p>
+      )}
     </>
   );
 }

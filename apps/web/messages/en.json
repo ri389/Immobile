@@ -8,7 +8,8 @@
     "loginTitle": "Sign in",
     "registerTitle": "Create an account",
     "confirmTitle": "Confirm your email",
-    "forgotTitle": "Forgot password"
+    "forgotTitle": "Forgot password",
+    "verifyTitle": "Email address confirmation"
   },
   "Brand": {
     "homeLabel": "Immobile home"
@@ -232,7 +233,12 @@
     "hidePassword": "Hide password",
     "backToLogin": "Back to sign in",
     "scamWarning": "Immobile will never ask for your password or for a payment by phone, SMS or WhatsApp.",
-    "demoNotice": "Demonstration: accounts will be connected to the API soon."
+    "demoNotice": "Demonstration: accounts will be connected to the API soon.",
+    "errors": {
+      "network": "We couldn’t reach the server. Check your connection and try again.",
+      "rateLimit": "Too many attempts. Please wait a few minutes before trying again.",
+      "generic": "Something went wrong. Please try again in a moment."
+    }
   },
   "Login": {
     "title": "Welcome back",
@@ -264,14 +270,20 @@
     "submit": "Create my account",
     "sellerNote": "To publish listings, switch on seller mode from your account later: your ID and title deed are checked before anything is published.",
     "already": "Already registered?",
-    "login": "Sign in"
+    "login": "Sign in",
+    "submitting": "Creating your account…",
+    "errors": {
+      "invalid": "Check the fields: name, email address, a password of at least 10 characters and the terms box.",
+      "commonPassword": "This password is too common and easy to guess. Please choose another one."
+    }
   },
   "ConfirmEmail": {
     "title": "Check your inbox",
     "text": "We have sent a confirmation link to your email address. It is valid for 24 hours. Your account will be active as soon as you open it.",
     "resend": "Resend the link",
     "resent": "Link sent again. You can request it 3 times per hour.",
-    "help": "Nothing received? Check your spam folder, or <fix>correct your address</fix>."
+    "help": "Nothing received? Check your spam folder, or <fix>correct your address</fix>.",
+    "resending": "Sending…"
   },
   "ForgotPassword": {
     "title": "Forgot password",
@@ -299,5 +311,25 @@
     "title": "This page does not exist",
     "text": "The link may be wrong or the listing is no longer available.",
     "back": "Back to home"
+  },
+  "VerifyEmail": {
+    "verifying": {
+      "title": "Confirming your address",
+      "text": "We’re checking your link, this only takes a moment."
+    },
+    "verified": {
+      "title": "Address confirmed",
+      "text": "Your account is active. You can now sign in.",
+      "cta": "Sign in"
+    },
+    "invalid": {
+      "title": "Link expired or already used",
+      "text": "This link is no longer valid. Enter your address to receive a new one, valid for 24 hours."
+    },
+    "error": {
+      "title": "We can’t confirm your address right now",
+      "text": "The server isn’t responding. Your link is still valid: try again in a moment.",
+      "cta": "Try again"
+    }
   }
 }

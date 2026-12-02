@@ -1,0 +1,49 @@
+/** Adresse de l'API ImmoBile (ex. http://localhost:4000/api/v1). */
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+
+export type ApiResult<T> =
+  | { ok: true; status: number; data: T }
+  /** status 0 : l'API est injoignable (réseau, serveur arrêté). */
+  | { ok: false; status: number; code?: string; issues?: { path: string; message: string }[] };
+
+/** Envoie un corps JSON à l'API et renvoie un résultat typé, sans jamais lever d'exception. */
+export async function apiPost<T>(path: string, body: unknown): Promise<ApiResult<T>> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify(body),
+      credentials: "include",
+    });
+  } catch {
+    return { ok: false, status: 0 };
+  }
+  const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+  if (response.ok) return { ok: true, status: response.status, data: data as T };
+  return {
+    ok: false,
+    status: response.status,
+    code: typeof data.code === "string" ? data.code : undefined,
+    issues: Array.isArray(data.issues) ? (data.issues as { path: string; message: string }[]) : undefined,
+  };
+}
+
+/** Adresse saisie à l'inscription, gardée le temps de l'onglet pour proposer le renvoi du lien. */
+const PENDING_EMAIL_KEY = "immobile.pendingEmail";
+
+export function rememberPendingEmail(email: string) {
+  try {
+    sessionStorage.setItem(PENDING_EMAIL_KEY, email);
+  } catch {
+    // Stockage indisponible (navigation privée stricte) : l'adresse sera redemandée.
+  }
+}
+
+export function readPendingEmail(): string | null {
+  try {
+    return sessionStorage.getItem(PENDING_EMAIL_KEY);
+  } catch {
+    return null;
+  }
+}

@@ -232,7 +232,8 @@ img {
 .btn-primary:hover {
   background: var(--clay-dark);
 }
-.btn-primary:disabled {
+.btn-primary:disabled,
+.btn-outline:disabled {
   opacity: 0.6;
   cursor: progress;
 }
@@ -2302,6 +2303,14 @@ input:-webkit-autofill:focus {
   padding: 12px 14px;
   font-size: 14px;
   font-weight: 600;
+}
+.form-status-error {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+}
+.field-input:has(input[aria-invalid="true"]) {
+  border-color: var(--clay);
 }
 .seller-note {
   font-size: 13px;
