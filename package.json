@@ -18,6 +18,8 @@
     "db:down": "docker compose down",
     "db:generate": "pnpm build:shared && pnpm --filter @immobile/api db:generate",
     "db:migrate": "pnpm build:shared && pnpm --filter @immobile/api db:migrate",
-    "db:seed": "pnpm build:shared && pnpm --filter @immobile/api db:seed"
+    "db:seed": "pnpm build:shared && pnpm --filter @immobile/api db:seed",
+    "db:seed:demo": "pnpm build:shared && pnpm --filter @immobile/api db:seed:demo",
+    "db:seed:demo:reset": "pnpm build:shared && pnpm --filter @immobile/api db:seed:demo:reset"
   }
 }

@@ -16,6 +16,7 @@ cp apps/web/.env.example apps/web/.env.local
 pnpm db:up                            # PostgreSQL 16 + PostGIS dans Docker
 pnpm db:migrate                       # crée le schéma
 pnpm db:seed                          # rôles, types de biens, équipements, paramètres, zones
+pnpm db:seed:demo                     # facultatif : comptes et annonces de démonstration
 pnpm dev                              # site sur :3000, API sur :4000
 ```
 
@@ -32,6 +33,23 @@ pnpm dev                              # site sur :3000, API sur :4000
 | `pnpm db:generate` | Générer une migration après modification du schéma |
 | `pnpm db:migrate` | Appliquer les migrations |
 | `pnpm db:seed` | (Re)charger les référentiels, sans doublon |
+| `pnpm db:seed:demo` | Charger les données de démonstration : 14 comptes fictifs et 30 annonces avec photos (développement uniquement, sans doublon) |
+| `pnpm db:seed:demo:reset` | Supprimer les données de démonstration |
+
+### Données de démonstration
+
+`pnpm db:seed:demo` crée des comptes fictifs en `@demo.immobile.bj`, tous avec le mot de passe
+`demo-immobile-2026` (la liste s'affiche à la fin du script) :
+
+- `client@…` : compte client simple ;
+- `moderateur@…` et `admin@…` : accès à la file de modération ;
+- 11 vendeurs (particuliers, agent, agence, promoteur), vérifiés ou non.
+
+Les 30 annonces couvrent Cotonou, Abomey-Calavi, Sèmè-Podji, Porto-Novo et Parakou, à la location
+et à la vente, avec tous les statuts utiles aux tests : publiées, sous offre, louée (visible 7 jours),
+en attente de modération, refusée avec motif, brouillon. Les photos (apps/web/public/photos, Unsplash)
+sont ré-encodées comme un envoi réel et rangées dans `apps/api/storage/`. Le script refuse de
+s'exécuter avec `NODE_ENV=production`.
 
 Les tests de l'API (`apps/api/test`) utilisent la base locale : lancez `pnpm db:up`,
 `pnpm db:migrate` et `pnpm db:seed` avant `pnpm test`.

@@ -42,6 +42,22 @@ export async function perceptualHash(image: Buffer): Promise<bigint> {
   return BigInt.asIntN(64, hash);
 }
 
+/**
+ * Ré-encodage complet en WebP aux largeurs servies : les métadonnées (dont la position GPS)
+ * disparaissent, et un contenu piégé ne survit pas au décodage. Partagé avec le script de démonstration.
+ */
+export async function encodeVariants(image: Buffer): Promise<Map<number, Buffer>> {
+  const source = sharp(image, { failOn: "error" }).rotate();
+  const outputs = new Map<number, Buffer>();
+  for (const width of IMAGE_WIDTHS) {
+    outputs.set(
+      width,
+      await source.clone().resize({ width, height: width, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer(),
+    );
+  }
+  return outputs;
+}
+
 /** Photos, plans, lien vidéo et justificatifs d'une annonce (M6). */
 @Injectable()
 export class MediaService {
@@ -121,17 +137,10 @@ export class MediaService {
       throw apiError(HttpStatus.CONFLICT, "media_limit_reached", `Vous avez atteint le maximum de ${limit} ${kind === "photo" ? "photos" : "plans"}.`, { limit });
     }
 
-    // Ré-encodage complet : les métadonnées (dont la position GPS) disparaissent, les contenus piégés aussi.
     const id = randomUUID();
     const variants: Record<string, string> = {};
     try {
-      const source = sharp(file.buffer, { failOn: "error" }).rotate();
-      for (const width of IMAGE_WIDTHS) {
-        const output = await source
-          .clone()
-          .resize({ width, height: width, fit: "inside", withoutEnlargement: true })
-          .webp({ quality: 80 })
-          .toBuffer();
+      for (const [width, output] of await encodeVariants(file.buffer)) {
         const key = `listings/${row.propertyId}/${id}-${width}.webp`;
         await this.storage.putPublic(key, output);
         variants[String(width)] = key;
