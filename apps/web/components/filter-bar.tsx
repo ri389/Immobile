@@ -1,0 +1,119 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { SEARCHABLE_PROPERTY_TYPES } from "@/lib/demo-listings";
+import { toQuery } from "@/lib/search";
+import { ChevronDownIcon, ShieldCheckIcon } from "./icons";
+
+/** Filtres rapides sous la barre de recherche ; tout est reflété dans l'URL (RG-REC-03). */
+export function FilterBar() {
+  const t = useTranslations("Search");
+  const tForm = useTranslations("SearchForm");
+  const tTypes = useTranslations("PropertyTypes");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const current = Object.fromEntries(searchParams.entries());
+  const transaction = current.transaction;
+  const verified = current.verified === "1";
+
+  const hrefWith = (overrides: Record<string, string | undefined>) => ({
+    pathname: "/recherche" as const,
+    query: toQuery(current, overrides),
+  });
+  const apply = (overrides: Record<string, string | undefined>) => router.push(hrefWith(overrides));
+
+  return (
+    <div className="filter-bar" role="group" aria-label={t("filters")}>
+      <div className="segmented" role="group" aria-label={tForm("transactionAria")}>
+        <Link
+          className="chip"
+          aria-current={transaction === "rent" ? "true" : undefined}
+          href={hrefWith({ transaction: transaction === "rent" ? undefined : "rent" })}
+        >
+          {tForm("rent")}
+        </Link>
+        <Link
+          className="chip"
+          aria-current={transaction === "sale" ? "true" : undefined}
+          href={hrefWith({ transaction: transaction === "sale" ? undefined : "sale" })}
+        >
+          {tForm("buy")}
+        </Link>
+      </div>
+
+      <label className={`chip chip-select${current.type ? " is-active" : ""}`}>
+        <span className="visually-hidden">{tForm("propertyType")}</span>
+        <select value={current.type ?? ""} onChange={(event) => apply({ type: event.target.value || undefined })}>
+          <option value="">{t("allTypes")}</option>
+          {SEARCHABLE_PROPERTY_TYPES.map((code) => (
+            <option key={code} value={code}>
+              {tTypes(code)}
+            </option>
+          ))}
+        </select>
+        <ChevronDownIcon />
+      </label>
+
+      <label className={`chip chip-select${current.minBedrooms ? " is-active" : ""}`}>
+        <span className="visually-hidden">{t("bedrooms")}</span>
+        <select
+          value={current.minBedrooms ?? ""}
+          onChange={(event) => apply({ minBedrooms: event.target.value || undefined })}
+        >
+          <option value="">{t("anyBedrooms")}</option>
+          {[1, 2, 3, 4].map((count) => (
+            <option key={count} value={count}>
+              {t("minBedrooms", { count })}
+            </option>
+          ))}
+        </select>
+        <ChevronDownIcon />
+      </label>
+
+      <Link
+        className={`chip chip-verified${verified ? " is-active" : ""}`}
+        aria-current={verified ? "true" : undefined}
+        href={hrefWith({ verified: verified ? undefined : "1" })}
+      >
+        <ShieldCheckIcon size={16} />
+        <span className="hide-sm">{t("verifiedSellers")}</span>
+        <span className="show-sm">{t("verifiedShort")}</span>
+      </Link>
+
+      {Object.keys(current).length > 0 && (
+        <Link className="chip chip-clear" href="/recherche">
+          {t("clearFilters")}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function SortSelect() {
+  const t = useTranslations("Search");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const current = Object.fromEntries(searchParams.entries());
+  const sort = current.sort ?? "relevance";
+  return (
+    <label className="sort-select">
+      <span className="hide-sm">{t("sortLabel")}</span>
+      <select
+        value={sort}
+        onChange={(event) =>
+          router.push({
+            pathname: "/recherche",
+            query: toQuery(current, { sort: event.target.value === "relevance" ? undefined : event.target.value }),
+          })
+        }
+        aria-label={t("sortLabel")}
+      >
+        <option value="relevance">{t("sortRelevance")}</option>
+        <option value="price_asc">{t("sortPriceAsc")}</option>
+        <option value="price_desc">{t("sortPriceDesc")}</option>
+      </select>
+    </label>
+  );
+}

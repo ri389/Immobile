@@ -1,126 +1,249 @@
+import type { Locale } from "@immobile/shared";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import Image, { getImageProps } from "next/image";
 import { use } from "react";
-import { ListingCard } from "@/components/listing-card";
-import { SearchForm } from "@/components/search-form";
+import { FeaturedCard } from "@/components/featured-card";
+import { ArrowRightIcon, LockIcon, SearchIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@immobile/shared";
 import { demoListings } from "@/lib/demo-listings";
+
+const CITIES = [
+  { name: "Cotonou", hint: "cotonou" },
+  { name: "Abomey-Calavi", hint: "calavi" },
+  { name: "Porto-Novo", hint: "portoNovo" },
+  { name: "Ouidah", hint: "ouidah" },
+  { name: "Sèmè-Podji", hint: "seme" },
+] as const;
+
+/** Photo du héros : cadrage paysage sur desktop, portrait sur mobile (art direction). */
+const heroCommon = { alt: "", sizes: "100vw" };
+const {
+  props: { srcSet: heroDesktop },
+} = getImageProps({ ...heroCommon, src: "/photos/hero-villa.jpg", width: 2400, height: 1350 });
+const {
+  props: { srcSet: heroMobile, ...heroRest },
+} = getImageProps({ ...heroCommon, src: "/photos/hero-villa-mobile.jpg", width: 780, height: 1688 });
 
 export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale as Locale);
   const t = useTranslations("Home");
+  const tHeader = useTranslations("Header");
+  const tCities = useTranslations("Cities");
+  const tSearch = useTranslations("SearchForm");
+  const featured = demoListings.filter((listing) => listing.featured).slice(0, 3);
+
+  const pillars = [
+    { n: "I.", title: t("pillar1Title"), text: t("pillar1Text") },
+    { n: "II.", title: t("pillar2Title"), text: t("pillar2Text") },
+    { n: "III.", title: t("pillar3Title"), text: t("pillar3Text") },
+  ];
+  const steps = [
+    { n: "01", title: t("step1Title"), text: t("step1Text") },
+    { n: "02", title: t("step2Title"), text: t("step2Text") },
+    { n: "03", title: t("step3Title"), text: t("step3Text") },
+  ];
 
   return (
-    <main>
-      <SiteHeader />
-      <section className="hero-section">
-        <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
-        <div className="hero-content">
-          <div className="eyebrow">
-            <span className="eyebrow-dot" />
+    <div className="home">
+      {/* ============ Héros plein écran ============ */}
+      <section className="hero">
+        <div className="hero-media" aria-hidden="true">
+          <picture>
+            <source media="(min-width: 761px)" srcSet={heroDesktop} />
+            <source media="(max-width: 760px)" srcSet={heroMobile} />
+            {/* eslint-disable-next-line jsx-a11y/alt-text -- alt="" vient de heroRest (image décorative) */}
+            <img className="hero-img" {...heroRest} fetchPriority="high" />
+          </picture>
+        </div>
+        <div className="hero-shade" aria-hidden="true" />
+        <SiteHeader variant="overlay" />
+
+        <main className="wrap hero-content">
+          <span className="hero-eyebrow up d1">
+            <span aria-hidden="true" />
             {t("eyebrow")}
-          </div>
-          <h1>
-            {t("titleLine1")}
-            <br />
-            {t.rich("titleLine2", { em: (chunks) => <em>{chunks}</em> })}
+          </span>
+          <h1 className="serif hero-title">
+            <span className="line">
+              <span className="d2">{t("titleLine1")}</span>
+            </span>
+            <span className="line">
+              <span className="d3">
+                <em>{t("titleLine2")}</em>
+              </span>
+            </span>
           </h1>
-          <p className="hero-subtitle">{t("subtitle")}</p>
-          <div className="hero-stat-row">
-            <span>
-              <b>01</b> {t("step1")}
-            </span>
-            <span>
-              <b>02</b> {t("step2")}
-            </span>
+          <p className="hero-subtitle up d4">
+            <span className="hide-sm">{t("subtitle")}</span>
+            <span className="show-sm">{t("subtitleShort")}</span>
+          </p>
+          <div className="hero-cta up d5">
+            <Link className="btn-cta hide-sm" href="/recherche">
+              {t("explore")}
+              <span className="btn-cta-dot">
+                <ArrowRightIcon />
+              </span>
+            </Link>
+            {/* Mobile : accès direct à la recherche, comme sur la maquette PWA. */}
+            <Link className="hero-search show-sm" href="/recherche">
+              <span>
+                <small>{tSearch("location")}</small>
+                <strong>{tSearch("wherePlaceholder")}</strong>
+              </span>
+              <span className="hero-search-btn">
+                <SearchIcon />
+              </span>
+            </Link>
+            <div className="hero-quick show-sm">
+              <Link className="glass" href={{ pathname: "/recherche", query: { transaction: "rent" } }}>
+                {tHeader("rent")}
+              </Link>
+              <Link className="glass" href={{ pathname: "/recherche", query: { transaction: "sale" } }}>
+                {tHeader("buy")}
+              </Link>
+              <Link className="glass" href={{ pathname: "/recherche", query: { type: "land" } }}>
+                {tHeader("land")}
+              </Link>
+            </div>
+            <p className="hero-trust show-sm">
+              <LockIcon size={16} />
+              {t("mobileTrust")}
+            </p>
           </div>
+        </main>
+      </section>
+
+      {/* ============ Engagement ============ */}
+      <section id="engagement" className="wrap home-section engagement">
+        <div className="reveal engagement-title">
+          <span className="kicker">{t("engagementKicker")}</span>
+          <h2 className="serif display">
+            {t("engagementTitle1")}
+            <br />
+            <em>{t("engagementTitle2")}</em>
+          </h2>
         </div>
-        <div className="hero-decoration" aria-hidden="true">
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
-          <div className="hero-map-pin">
-            <span />
+        <p className="reveal engagement-text">{t("engagementText")}</p>
+      </section>
+      <section className="wrap pillars" aria-label={t("engagementKicker")}>
+        {pillars.map((pillar) => (
+          <div className="pillar reveal" key={pillar.n}>
+            <span className="serif pillar-n">{pillar.n}</span>
+            <strong>{pillar.title}</strong>
+            <p>{pillar.text}</p>
           </div>
-          <span className="hero-map-label label-one">Cotonou</span>
-          <span className="hero-map-label label-two">Abomey-Calavi</span>
-          <span className="hero-map-label label-three">Porto-Novo</span>
-        </div>
-        <div className="search-shell">
-          <SearchForm />
+        ))}
+      </section>
+
+      {/* ============ Sélection ============ */}
+      <section className="home-section bordered">
+        <div className="wrap selection">
+          <div className="selection-head reveal">
+            <div>
+              <span className="kicker">{t("selectionKicker")}</span>
+              <h2 className="serif display">
+                {t("selectionTitle1")}
+                <br />
+                <em className="plain">{t("selectionTitle2")}</em>
+              </h2>
+            </div>
+            <Link className="underline-link" href="/recherche">
+              {t("seeAll")}
+              <ArrowRightIcon />
+            </Link>
+          </div>
+          <div className="featured-grid">
+            {featured.map((listing) => (
+              <FeaturedCard key={listing.slug} listing={listing} />
+            ))}
+          </div>
+          <p className="fine-print">{t("demoNotice")}</p>
         </div>
       </section>
 
-      <section className="trust-strip" id="trust">
-        <div className="trust-item">
-          <span className="trust-icon trust-shield">✓</span>
-          <span>
-            <strong>{t("trust1Title")}</strong>
-            <small>{t("trust1Text")}</small>
-          </span>
-        </div>
-        <div className="trust-divider" />
-        <div className="trust-item">
-          <span className="trust-icon trust-pin">⌖</span>
-          <span>
-            <strong>{t("trust2Title")}</strong>
-            <small>{t("trust2Text")}</small>
-          </span>
-        </div>
-        <div className="trust-divider" />
-        <div className="trust-item">
-          <span className="trust-icon trust-chat">↗</span>
-          <span>
-            <strong>{t("trust3Title")}</strong>
-            <small>{t("trust3Text")}</small>
-          </span>
+      {/* ============ Comment ça marche ============ */}
+      <section id="parcours" className="home-section bordered">
+        <div className="wrap how">
+          <div className="reveal how-intro">
+            <span className="kicker">{t("howKicker")}</span>
+            <h2 className="serif display">
+              {t("howTitle1")}
+              <br />
+              <em>{t("howTitle2")}</em>
+            </h2>
+            <p>{t("howText")}</p>
+          </div>
+          <ol className="how-steps">
+            {steps.map((step) => (
+              <li className="reveal" key={step.n}>
+                <span className="serif">{step.n}</span>
+                <span>
+                  <strong>{step.title}</strong>
+                  <span>{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="featured-section">
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">{t("featuredKicker")}</p>
-            <h2>{t("featuredTitle")}</h2>
-            <p className="section-description">{t("featuredText")}</p>
-          </div>
-          <Link className="text-link" href="/recherche">
-            {t("seeAll")}
-            <span aria-hidden="true">↗</span>
-          </Link>
+      {/* ============ Villes ============ */}
+      <section id="villes" className="wrap home-section cities">
+        <div className="reveal cities-intro">
+          <span className="kicker">{t("citiesKicker")}</span>
+          <h2 className="serif display">
+            {t("citiesTitle1")}
+            <br />
+            <em>{t("citiesTitle2")}</em>
+          </h2>
         </div>
-        <p className="demo-notice">
-          <span aria-hidden="true">i</span>
-          {t("demoNotice")}
-        </p>
-        <div className="listing-grid">
-          {demoListings.slice(0, 3).map((listing) => (
-            <ListingCard key={listing.slug} listing={listing} />
+        <nav className="cities-list" aria-label={t("citiesKicker")}>
+          {CITIES.map((city) => (
+            <Link
+              key={city.name}
+              className="city reveal"
+              href={{ pathname: "/recherche", query: { zone: city.name } }}
+            >
+              <span className="city-label">
+                <span className="serif">{city.name}</span>
+                <small>{tCities(city.hint)}</small>
+              </span>
+              <span className="city-arrow" aria-hidden="true">
+                <ArrowRightIcon size={20} strokeWidth={1.8} />
+              </span>
+            </Link>
           ))}
-        </div>
+        </nav>
       </section>
 
-      <section className="owner-band">
-        <div className="owner-mark" aria-hidden="true">
-          <span>⌂</span>
-          <i />
+      {/* ============ Propriétaires ============ */}
+      <section id="proprietaires" className="wrap owners">
+        <div className="owners-card reveal">
+          <Image src="/photos/piscine-palmiers.jpg" alt="" fill sizes="(max-width: 1280px) 100vw, 1200px" />
+          <div className="owners-shade" aria-hidden="true" />
+          <div className="owners-content">
+            <span className="kicker kicker-light">{t("ownerKicker")}</span>
+            <h2 className="serif display">
+              {t("ownerTitle1")}
+              <br />
+              <em>{t("ownerTitle2")}</em>
+            </h2>
+            <p>{t("ownerText")}</p>
+            <Link className="btn-cta" href="/inscription">
+              {t("ownerCta")}
+              <span className="btn-cta-dot">
+                <ArrowRightIcon />
+              </span>
+            </Link>
+          </div>
         </div>
-        <div>
-          <p className="section-kicker">{t("ownerKicker")}</p>
-          <h2>{t("ownerTitle")}</h2>
-          <p>{t("ownerText")}</p>
-        </div>
-        <button type="button" className="owner-button" disabled>
-          {t("comingSoon")}
-          <span aria-hidden="true">↗</span>
-        </button>
       </section>
 
       <SiteFooter />
-    </main>
+    </div>
   );
 }
