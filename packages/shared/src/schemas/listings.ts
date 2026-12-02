@@ -130,7 +130,7 @@ const booleanParam = z.enum(["true", "false", "1", "0"]).transform((v) => v === 
 /** Filtres de la carte (sans pagination ni tri), partagés par la recherche et la vue carte. */
 export const listingFiltersSchema = z.object({
   transaction: z.enum(TRANSACTION_TYPES).optional(),
-  /** Identifiant ou slug d'une zone : ses sous-zones sont incluses. */
+  /** Identifiant, slug ou nom d'une zone (« Fidjrossè », « Haie Vive ») : ses sous-zones sont incluses. */
   zone: z.string().trim().max(120).optional(),
   type: csv(20).optional(),
   category: z.enum(PROPERTY_CATEGORIES).optional(),
@@ -148,6 +148,8 @@ export const listingFiltersSchema = z.object({
   noAgencyFee: booleanParam.optional(),
   /** Publiée (ou reconfirmée) depuis au plus N jours. */
   publishedWithinDays: z.coerce.number().int().min(1).max(365).optional(),
+  /** Vendeurs dont l'identité est vérifiée (niveau 1 ou plus, M13). */
+  verified: booleanParam.optional(),
   bbox: bboxSchema.optional(),
   /** « Autour de moi » : centre et rayon en kilomètres. */
   lat: z.coerce.number().min(-90).max(90).optional(),

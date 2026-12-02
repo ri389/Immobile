@@ -2,7 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import type { ListingMapPoint, ListingMapQuery, ListingQuery, ListingSearchResult } from "@immobile/shared";
 import { and, asc, count, desc, eq, gte, inArray, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import { DATABASE, type Database } from "../database/database.module";
-import { listings, properties, propertyAmenities, propertyTypes, users } from "../database/schema";
+import { listings, properties, propertyAmenities, propertyTypes, sellerProfiles, users } from "../database/schema";
 import type { GeoPoint } from "../database/schema/columns";
 import { ListingReadService, publicVisibility, type ListingRow } from "./listing-read.service";
 import { ZoneTreeService } from "./zone-tree.service";
@@ -47,6 +47,7 @@ export class ListingSearchService {
     if (filters.maxDepositMonths !== undefined) {
       where.push(sql`coalesce(${listings.depositMonths}, 0) <= ${filters.maxDepositMonths}`);
     }
+    if (filters.verified) where.push(gte(sellerProfiles.verificationLevel, 1));
     if (filters.noAgencyFee) where.push(or(isNull(listings.agencyFeeXof), eq(listings.agencyFeeXof, 0))!);
     if (filters.publishedWithinDays !== undefined) {
       where.push(
@@ -105,6 +106,7 @@ export class ListingSearchService {
         .from(listings)
         .innerJoin(properties, eq(properties.id, listings.propertyId))
         .innerJoin(propertyTypes, eq(propertyTypes.code, properties.typeCode))
+        .innerJoin(sellerProfiles, eq(sellerProfiles.userId, listings.sellerId))
         .innerJoin(users, eq(users.id, listings.sellerId))
         .where(and(...where)),
     ]);

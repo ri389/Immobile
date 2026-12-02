@@ -9,6 +9,17 @@ interface ZoneNode extends ZoneRef {
 }
 
 const CACHE_MS = 5 * 60_000;
+/** « Fidjrossè » → « fidjrosse », « Haie Vive » → « haie-vive » : le nom saisi retrouve le slug. */
+export function toSlug(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
@@ -84,7 +95,7 @@ export class ZoneTreeService {
       ? byId.has(zone)
         ? [zone]
         : []
-      : [...byId.values()].filter((node) => node.slug === zone.toLowerCase()).map((node) => node.id);
+      : [...byId.values()].filter((node) => node.slug === toSlug(zone)).map((node) => node.id);
     if (roots.length === 0) return null;
     const result = new Set<string>();
     const queue = [...roots];

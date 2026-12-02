@@ -275,6 +275,11 @@ describe("Annonces (e2e)", () => {
     expect(await find("zone=cotonou&transaction=rent")).toContain(id);
     expect(await find("zone=parakou")).not.toContain(id);
     expect(await find("zone=zone-inconnue")).toEqual([]);
+    // Le nom tapé dans la barre de recherche retrouve la zone (accents, majuscules, espaces).
+    expect(await find(`zone=${encodeURIComponent("Fidjrossè")}`)).toContain(id);
+    expect(await find(`zone=${encodeURIComponent("COTONOU")}`)).toContain(id);
+    // Vendeur non vérifié : absent du filtre « vendeurs vérifiés ».
+    expect(await find("verified=1&zone=fidjrosse")).not.toContain(id);
     expect(await find("type=apartment,villa&minBedrooms=3&amenities=water_soneb")).toContain(id);
     expect(await find("type=villa")).not.toContain(id);
     expect(await find("maxPrice=100000")).not.toContain(id);
