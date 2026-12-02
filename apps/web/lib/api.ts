@@ -19,20 +19,20 @@ export function apiPost<T>(path: string, body: unknown): Promise<ApiResult<T>> {
 }
 
 /** Appel à l'API avec n'importe quelle méthode ; les cookies de session sont toujours envoyés. */
-export async function apiRequest<T>(
-  method: "GET" | "POST" | "DELETE",
-  path: string,
-  body?: unknown,
-): Promise<ApiResult<T>> {
+export type ApiMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+
+export async function apiRequest<T>(method: ApiMethod, path: string, body?: unknown): Promise<ApiResult<T>> {
+  // Un FormData (envoi de fichier) part tel quel : le navigateur fixe lui-même l'en-tête multipart.
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
       method,
       headers: {
         accept: "application/json",
-        ...(body === undefined ? {} : { "content-type": "application/json" }),
+        ...(body === undefined || isForm ? {} : { "content-type": "application/json" }),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
       credentials: "include",
     });
   } catch {

@@ -56,6 +56,9 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
       </summary>
       <div className="account-menu-panel">
         <p className="account-menu-email">{session.user.email}</p>
+        <Link className="account-menu-link" href="/vendeur">
+          {t("sellerSpace")}
+        </Link>
         <Link className="account-menu-link" href="/mon-compte/securite">
           {t("security")}
         </Link>

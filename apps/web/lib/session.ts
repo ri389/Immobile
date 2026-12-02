@@ -2,7 +2,7 @@
 
 import type { SessionUser } from "@immobile/shared";
 import { useEffect, useSyncExternalStore } from "react";
-import { API_URL, apiPost, apiRequest, type ApiResult } from "./api";
+import { API_URL, apiPost, apiRequest, type ApiMethod, type ApiResult } from "./api";
 
 /**
  * Session du visiteur, partagée par tous les composants de la page.
@@ -76,7 +76,7 @@ export function signedIn(user: SessionUser) {
  * une fois puis l'appel est rejoué. Si elle ne peut pas l'être, le visiteur est déconnecté.
  */
 export async function authedRequest<T>(
-  method: "GET" | "POST" | "DELETE",
+  method: ApiMethod,
   path: string,
   body?: unknown,
 ): Promise<ApiResult<T>> {

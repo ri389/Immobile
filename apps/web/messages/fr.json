@@ -35,7 +35,8 @@
     "otherLocale": "EN",
     "signOut": "Se déconnecter",
     "accountOf": "Compte de {name}",
-    "security": "Sécurité et appareils"
+    "security": "Sécurité et appareils",
+    "sellerSpace": "Espace vendeur"
   },
   "SearchForm": {
     "transactionLabel": "Je souhaite",
@@ -463,5 +464,283 @@
     "othersHelp": "Un appareil perdu, prêté ou que vous ne reconnaissez pas ? Déconnectez-les tous d’un coup : vous resterez connecté ici.",
     "revokeOthers": "Déconnecter les autres appareils",
     "onlyThis": "Votre compte n’est connecté sur aucun autre appareil."
+  },
+  "Seller": {
+    "kicker": "Espace vendeur",
+    "title": "Mes annonces",
+    "loading": "Chargement…",
+    "error": "Impossible de charger votre espace pour le moment.",
+    "retry": "Réessayer",
+    "newListing": "Publier une annonce",
+    "backToDashboard": "← Mes annonces",
+    "untitled": "Annonce sans titre",
+    "refusalReason": "Motif du refus :",
+    "expiresOn": "En ligne jusqu’au {date}",
+    "missingCount": "{count, plural, one {# élément à compléter} other {# éléments à compléter}}",
+    "pendingHelp": "En cours de vérification par l’équipe",
+    "views": "{count, plural, one {# vue} other {# vues}}",
+    "confirmDelete": "Supprimer définitivement ce brouillon ?",
+    "unverifiedCap": "Sans vérification d’identité, vous pouvez avoir {count} annonces actives. Les annonces des vendeurs vérifiés inspirent aussi davantage confiance.",
+    "stats": {
+      "active": "Annonces actives",
+      "verification": "Vérification"
+    },
+    "levels": {
+      "0": "Non vérifié",
+      "1": "Identité vérifiée",
+      "2": "Propriété vérifiée",
+      "3": "Professionnel vérifié",
+      "zone": {
+        "department": "département",
+        "commune": "commune",
+        "district": "arrondissement",
+        "neighborhood": "quartier"
+      }
+    },
+    "sellerTypes": {
+      "individual": "Particulier",
+      "agent": "Agent immobilier",
+      "agency": "Agence",
+      "developer": "Promoteur"
+    },
+    "activate": {
+      "title": "Publiez vos biens sur Immobile",
+      "text": "Activez le mode vendeur pour déposer des annonces de location ou de vente.",
+      "point1": "Votre annonce est relue par l’équipe avant sa première publication.",
+      "point2": "Vos coordonnées restent masquées : elles ne sont partagées qu’après une visite acceptée.",
+      "point3": "Faites vérifier votre identité pour publier davantage d’annonces et rassurer les visiteurs.",
+      "sellerType": "Vous êtes",
+      "businessName": "Nom de l’agence ou de l’entreprise",
+      "submit": "Activer le mode vendeur",
+      "submitting": "Activation…"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "pending": "En vérification",
+      "published": "En ligne",
+      "refused": "À corriger",
+      "suspended": "Suspendue",
+      "under_offer": "Sous offre",
+      "expired": "Expirée",
+      "closed": "Louée / vendue",
+      "archived": "Archivée"
+    },
+    "actions": {
+      "continue": "Continuer",
+      "edit": "Modifier",
+      "view": "Voir l’annonce",
+      "confirm": "Toujours disponible",
+      "under-offer": "Sous offre",
+      "available": "De nouveau disponible",
+      "rented": "Louée",
+      "sold": "Vendue",
+      "suspend": "Suspendre",
+      "resume": "Remettre en ligne",
+      "archive": "Archiver",
+      "relist": "Republier",
+      "delete": "Supprimer"
+    },
+    "done": {
+      "confirm": "Merci : l’annonce reste en ligne 60 jours de plus.",
+      "under-offer": "L’annonce est marquée « sous offre ».",
+      "available": "L’annonce est de nouveau disponible.",
+      "close": "Bonne nouvelle ! L’annonce reste visible quelques jours avec la mention, puis disparaît des résultats.",
+      "suspend": "L’annonce est suspendue : elle n’apparaît plus dans les résultats.",
+      "resume": "L’annonce est de nouveau en ligne.",
+      "archive": "L’annonce est archivée.",
+      "delete": "Le brouillon est supprimé.",
+      "relist": "Un nouveau brouillon a été créé."
+    },
+    "errors": {
+      "generic": "L’action n’a pas pu aboutir. Réessayez dans un instant.",
+      "suspended_by_moderation": "Cette annonce a été suspendue par l’équipe : contactez-la pour la remettre en ligne.",
+      "active_listing_exists": "Ce bien a déjà une autre annonce active pour ce type de transaction.",
+      "invalid_transition": "Cette action n’est plus possible : la page a été mise à jour."
+    },
+    "empty": {
+      "title": "Aucune annonce pour l’instant",
+      "text": "Publiez votre premier bien en quelques minutes, depuis votre téléphone."
+    },
+    "categories": {
+      "residential": "Habitation",
+      "commercial": "Commerce",
+      "office": "Bureaux",
+      "land": "Terrain"
+    },
+    "transactions": {
+      "rent": "Mettre en location",
+      "sale": "Vendre"
+    },
+    "contactKinds": {
+      "phone": "un numéro de téléphone",
+      "email": "une adresse e-mail",
+      "messaging": "une messagerie (WhatsApp…)",
+      "link": "un lien"
+    },
+    "editor": {
+      "pageTitle": "Mon annonce",
+      "transaction": "Type de transaction",
+      "transactionLocked": "Le type de transaction ne change plus après la soumission.",
+      "propertyType": "Type de bien",
+      "creating": "Création…",
+      "next": "Suivant",
+      "previous": "Précédent",
+      "notFound": "Cette annonce est introuvable.",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "saveErrors": {
+        "contact_details_forbidden": "Non enregistré : retirez les coordonnées du texte.",
+        "invalid_title": "Non enregistré : le titre doit faire entre 30 et 100 caractères.",
+        "invalid_description": "Non enregistré : la description doit faire au moins 50 caractères.",
+        "network": "Hors connexion : vos modifications seront envoyées au prochain changement.",
+        "generic": "Non enregistré. Vérifiez les champs puis réessayez."
+      },
+      "liveWarning": "Annonce en ligne : un changement de type, de localisation, de prix de plus de 20 % ou de photo principale la renverra en vérification.",
+      "stepsLabel": "Étapes de l’annonce",
+      "steps": {
+        "type": "Type de bien",
+        "location": "Localisation",
+        "details": "Description",
+        "price": "Prix et conditions",
+        "photos": "Photos",
+        "proofs": "Justificatifs",
+        "summary": "Récapitulatif"
+      },
+      "zone": "Quartier ou commune",
+      "zonePlaceholder": "Ex. Fidjrossè, Cotonou…",
+      "zoneHelp": "Choisissez le quartier le plus précis possible.",
+      "pin": "Position du bien",
+      "useGps": "Utiliser ma position",
+      "locating": "Localisation…",
+      "gpsDenied": "Position indisponible : placez l’épingle à la main.",
+      "gpsOutside": "Votre position est hors du Bénin : placez l’épingle à la main.",
+      "mapUnavailable": "Carte indisponible pour le moment : utilisez « Utiliser ma position » depuis le bien.",
+      "pinPlaced": "Épingle placée. Faites-la glisser pour l’ajuster. Le public ne verra qu’une zone d’environ 300 m.",
+      "pinHelp": "Touchez la carte à l’emplacement du bien. Sa position exacte reste privée.",
+      "landmark": "Repère",
+      "landmarkPlaceholder": "Ex. à 200 m de la pharmacie, 2e rue à gauche après le carrefour",
+      "landmarkHelp": "Obligatoire : un repère aide les visiteurs, faute d’adresse officielle.",
+      "title": "Titre de l’annonce",
+      "titlePlaceholder": "Ex. Appartement trois chambres lumineux à Fidjrossè",
+      "titleCount": "{count} caractères (entre {min} et {max})",
+      "description": "Description",
+      "descriptionPlaceholder": "Pièces, état, environnement, accès, points forts…",
+      "descriptionCount": "{count} caractères (au moins {min})",
+      "contactWarning": "Retirez {kinds} : le contact passe par Immobile, et l’annonce ne pourra pas être soumise.",
+      "surface": "Surface habitable",
+      "landSurface": "Surface du terrain",
+      "optional": "Facultatif",
+      "bedrooms": "Chambres",
+      "bathrooms": "Salles d’eau",
+      "floor": "Étage",
+      "floorHelp": "0 pour le rez-de-chaussée",
+      "yearBuilt": "Année de construction",
+      "condition": "État",
+      "conditions": {
+        "new": "Neuf",
+        "good": "Bon état",
+        "to_refresh": "À rafraîchir",
+        "to_renovate": "À rénover"
+      },
+      "furnished": "Meublé",
+      "yes": "Oui",
+      "no": "Non",
+      "amenities": "Équipements",
+      "rent": "Loyer",
+      "salePrice": "Prix de vente",
+      "priceHelp": "En francs CFA, sans espace ni point.",
+      "rentPeriod": "Périodicité",
+      "perMonth": "Par mois",
+      "perYear": "Par an",
+      "advanceMonths": "Avance",
+      "depositMonths": "Caution",
+      "months": "mois",
+      "agencyFee": "Frais d’agence",
+      "agencyFeeHelp": "Laissez vide s’il n’y en a pas.",
+      "negotiable": "Prix négociable",
+      "noPaymentReminder": "Rappel : aucun paiement ne passe par Immobile, et aucune somme ne doit être demandée avant la visite.",
+      "missingTitle": "Il reste à compléter :",
+      "missing": {
+        "zoneId": "le quartier ou la commune",
+        "location": "la position sur la carte",
+        "landmark": "le repère",
+        "title": "le titre (30 à 100 caractères)",
+        "description": "la description (50 caractères au moins)",
+        "surfaceM2": "la surface habitable",
+        "landSurfaceM2": "la surface du terrain",
+        "priceXof": "le prix",
+        "rentPeriod": "la périodicité du loyer",
+        "photos": "au moins 3 photos"
+      },
+      "complete": "Votre annonce est complète.",
+      "duplicateWarning": "Vous avez déjà une annonce très proche (même type, même endroit, même surface). S’il s’agit du même bien, modifiez plutôt l’annonce existante.",
+      "pendingInfo": "Votre annonce est en cours de vérification. Vous recevrez un e-mail dès qu’elle sera publiée.",
+      "publishedInfo": "Votre annonce est en ligne.",
+      "viewListing": "Voir l’annonce",
+      "reviewFirst": "L’équipe vérifie chaque annonce avant sa publication, généralement sous 48 h ouvrées.",
+      "reviewVerified": "Vendeur vérifié : votre annonce sera publiée immédiatement si aucun contrôle ne la signale.",
+      "reviewPrivacy": "Votre position exacte et vos justificatifs ne seront jamais publiés.",
+      "submitErrors": {
+        "listing_incomplete": "Il manque encore des informations : complétez les étapes signalées.",
+        "contact_details_forbidden": "Retirez du texte {detail} : le contact passe par Immobile.",
+        "listing_limit_reached": "Vous avez atteint votre plafond de {limit} annonces actives.",
+        "active_listing_exists": "Ce bien a déjà une annonce active pour ce type de transaction.",
+        "generic": "La soumission n’a pas abouti. Réessayez dans un instant."
+      },
+      "submit": "Soumettre l’annonce",
+      "submitting": "Envoi…"
+    },
+    "photos": {
+      "help": "Au moins {min} photos, 20 au maximum. La première est la couverture. Photos nettes et lumineuses, de jour de préférence.",
+      "add": "Ajouter des photos",
+      "uploading": "Envoi {done} / {total}…",
+      "count": "{count, plural, =0 {Aucune photo} one {# photo} other {# photos}} (minimum {min})",
+      "cover": "Couverture",
+      "plan": "Plan",
+      "moveLeft": "Déplacer avant",
+      "moveRight": "Déplacer après",
+      "remove": "Retirer",
+      "video": "Vidéo (facultatif)",
+      "videoHelp": "Un lien YouTube ou Vimeo. Laissez vide pour retirer la vidéo.",
+      "saveVideo": "Enregistrer",
+      "warnings": {
+        "too_dark": "« {name} » est sombre : une photo plus lumineuse mettra le bien en valeur.",
+        "low_resolution": "« {name} » est petite : elle risque d’apparaître floue."
+      },
+      "errors": {
+        "invalid_image": "« {name} » n’est pas une image lisible.",
+        "unsupported_format": "« {name} » : format non pris en charge (JPEG, PNG ou WebP).",
+        "file_too_large": "« {name} » dépasse 10 Mo.",
+        "media_limit_reached": "Vous avez atteint le maximum de photos.",
+        "listing_not_editable": "Cette annonce n’est plus modifiable.",
+        "generic": "« {name} » n’a pas pu être envoyée. Réessayez.",
+        "video": "Lien refusé : utilisez un lien YouTube ou Vimeo."
+      }
+    },
+    "proofs": {
+      "privacy": "Ces documents sont privés : seule l’équipe de vérification les consulte. Ils ne sont jamais publiés.",
+      "help": "Un justificatif du droit de proposer le bien permet d’afficher le badge « Propriété vérifiée ».",
+      "type": "Type de document",
+      "file": "Fichier",
+      "formats": "PDF, JPEG ou PNG, 10 Mo maximum.",
+      "send": "Envoyer le document",
+      "sending": "Envoi…",
+      "error": "Le document n’a pas pu être envoyé (format PDF, JPEG ou PNG, 10 Mo maximum).",
+      "remove": "Retirer",
+      "types": {
+        "land_title": "Titre foncier",
+        "land_ownership_certificate": "Certificat de propriété foncière",
+        "sale_agreement": "Convention de vente",
+        "resettlement_certificate": "Attestation de recasement",
+        "occupancy_permit": "Permis d’habiter",
+        "allocation_letter": "Lettre d’attribution",
+        "owner_mandate": "Mandat écrit du propriétaire"
+      },
+      "status": {
+        "pending": "En attente",
+        "approved": "Accepté",
+        "rejected": "Refusé"
+      }
+    }
   }
 }

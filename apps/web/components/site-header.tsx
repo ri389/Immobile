@@ -35,7 +35,7 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
             <LanguageSwitcher className="pill hide-sm" />
           </Suspense>
           <AccountLinks variant="header" />
-          <Link className="pill pill-accent hide-md" href={{ pathname: "/", hash: "proprietaires" }}>
+          <Link className="pill pill-accent hide-md" href="/vendeur">
             {t("publish")}
           </Link>
           <details className="mobile-menu">

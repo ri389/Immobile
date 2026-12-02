@@ -35,7 +35,8 @@
     "otherLocale": "FR",
     "signOut": "Sign out",
     "accountOf": "{name}’s account",
-    "security": "Security and devices"
+    "security": "Security and devices",
+    "sellerSpace": "Seller space"
   },
   "SearchForm": {
     "transactionLabel": "I want to",
@@ -463,5 +464,283 @@
     "othersHelp": "A lost or borrowed device, or one you don’t recognise? Sign them all out at once: you’ll stay signed in here.",
     "revokeOthers": "Sign out other devices",
     "onlyThis": "Your account isn’t signed in on any other device."
+  },
+  "Seller": {
+    "kicker": "Seller space",
+    "title": "My listings",
+    "loading": "Loading…",
+    "error": "We can’t load your space right now.",
+    "retry": "Try again",
+    "newListing": "List a property",
+    "backToDashboard": "← My listings",
+    "untitled": "Untitled listing",
+    "refusalReason": "Reason for refusal:",
+    "expiresOn": "Online until {date}",
+    "missingCount": "{count, plural, one {# item to complete} other {# items to complete}}",
+    "pendingHelp": "Being checked by the team",
+    "views": "{count, plural, one {# view} other {# views}}",
+    "confirmDelete": "Delete this draft permanently?",
+    "unverifiedCap": "Without identity verification, you can have {count} active listings. Listings from verified sellers also inspire more trust.",
+    "stats": {
+      "active": "Active listings",
+      "verification": "Verification"
+    },
+    "levels": {
+      "0": "Not verified",
+      "1": "Identity verified",
+      "2": "Property verified",
+      "3": "Verified professional",
+      "zone": {
+        "department": "department",
+        "commune": "commune",
+        "district": "district",
+        "neighborhood": "neighbourhood"
+      }
+    },
+    "sellerTypes": {
+      "individual": "Private owner",
+      "agent": "Estate agent",
+      "agency": "Agency",
+      "developer": "Developer"
+    },
+    "activate": {
+      "title": "List your properties on Immobile",
+      "text": "Switch on seller mode to publish listings to rent or for sale.",
+      "point1": "The team reviews your listing before its first publication.",
+      "point2": "Your contact details stay hidden: they are only shared once a visit is accepted.",
+      "point3": "Get your identity verified to publish more listings and reassure visitors.",
+      "sellerType": "You are",
+      "businessName": "Agency or company name",
+      "submit": "Switch on seller mode",
+      "submitting": "Switching on…"
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Under review",
+      "published": "Online",
+      "refused": "Needs changes",
+      "suspended": "Suspended",
+      "under_offer": "Under offer",
+      "expired": "Expired",
+      "closed": "Rented / sold",
+      "archived": "Archived"
+    },
+    "actions": {
+      "continue": "Continue",
+      "edit": "Edit",
+      "view": "View listing",
+      "confirm": "Still available",
+      "under-offer": "Under offer",
+      "available": "Available again",
+      "rented": "Rented",
+      "sold": "Sold",
+      "suspend": "Suspend",
+      "resume": "Put back online",
+      "archive": "Archive",
+      "relist": "Relist",
+      "delete": "Delete"
+    },
+    "done": {
+      "confirm": "Thanks: the listing stays online for 60 more days.",
+      "under-offer": "The listing is marked “under offer”.",
+      "available": "The listing is available again.",
+      "close": "Great news! The listing stays visible for a few days with the mention, then leaves the results.",
+      "suspend": "The listing is suspended: it no longer appears in results.",
+      "resume": "The listing is online again.",
+      "archive": "The listing is archived.",
+      "delete": "The draft has been deleted.",
+      "relist": "A new draft has been created."
+    },
+    "errors": {
+      "generic": "The action could not be completed. Please try again in a moment.",
+      "suspended_by_moderation": "This listing was suspended by the team: contact them to put it back online.",
+      "active_listing_exists": "This property already has another active listing for this type of transaction.",
+      "invalid_transition": "This action is no longer possible: the page has been updated."
+    },
+    "empty": {
+      "title": "No listings yet",
+      "text": "Publish your first property in a few minutes, from your phone."
+    },
+    "categories": {
+      "residential": "Homes",
+      "commercial": "Commercial",
+      "office": "Offices",
+      "land": "Land"
+    },
+    "transactions": {
+      "rent": "Rent out",
+      "sale": "Sell"
+    },
+    "contactKinds": {
+      "phone": "a phone number",
+      "email": "an email address",
+      "messaging": "a messaging app (WhatsApp…)",
+      "link": "a link"
+    },
+    "editor": {
+      "pageTitle": "My listing",
+      "transaction": "Type of transaction",
+      "transactionLocked": "The type of transaction can no longer change after submission.",
+      "propertyType": "Type of property",
+      "creating": "Creating…",
+      "next": "Next",
+      "previous": "Back",
+      "notFound": "This listing could not be found.",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "saveErrors": {
+        "contact_details_forbidden": "Not saved: remove the contact details from the text.",
+        "invalid_title": "Not saved: the title must be 30 to 100 characters long.",
+        "invalid_description": "Not saved: the description must be at least 50 characters long.",
+        "network": "Offline: your changes will be sent with your next change.",
+        "generic": "Not saved. Check the fields and try again."
+      },
+      "liveWarning": "Listing online: changing the type, location, price by more than 20% or the main photo will send it back for review.",
+      "stepsLabel": "Listing steps",
+      "steps": {
+        "type": "Property type",
+        "location": "Location",
+        "details": "Description",
+        "price": "Price and terms",
+        "photos": "Photos",
+        "proofs": "Documents",
+        "summary": "Summary"
+      },
+      "zone": "Neighbourhood or commune",
+      "zonePlaceholder": "e.g. Fidjrossè, Cotonou…",
+      "zoneHelp": "Choose the most precise neighbourhood possible.",
+      "pin": "Property location",
+      "useGps": "Use my location",
+      "locating": "Locating…",
+      "gpsDenied": "Location unavailable: place the pin by hand.",
+      "gpsOutside": "Your location is outside Benin: place the pin by hand.",
+      "mapUnavailable": "Map unavailable right now: use “Use my location” from the property.",
+      "pinPlaced": "Pin placed. Drag it to adjust. The public will only see an area of about 300 m.",
+      "pinHelp": "Tap the map where the property is. Its exact location stays private.",
+      "landmark": "Landmark",
+      "landmarkPlaceholder": "e.g. 200 m from the pharmacy, 2nd street on the left after the junction",
+      "landmarkHelp": "Required: a landmark helps visitors, in the absence of an official address.",
+      "title": "Listing title",
+      "titlePlaceholder": "e.g. Bright three-bedroom apartment in Fidjrossè",
+      "titleCount": "{count} characters (between {min} and {max})",
+      "description": "Description",
+      "descriptionPlaceholder": "Rooms, condition, surroundings, access, highlights…",
+      "descriptionCount": "{count} characters (at least {min})",
+      "contactWarning": "Remove {kinds}: contact goes through Immobile, and the listing cannot be submitted.",
+      "surface": "Living area",
+      "landSurface": "Plot size",
+      "optional": "Optional",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "floor": "Floor",
+      "floorHelp": "0 for the ground floor",
+      "yearBuilt": "Year built",
+      "condition": "Condition",
+      "conditions": {
+        "new": "New",
+        "good": "Good condition",
+        "to_refresh": "Needs refreshing",
+        "to_renovate": "Needs renovation"
+      },
+      "furnished": "Furnished",
+      "yes": "Yes",
+      "no": "No",
+      "amenities": "Amenities",
+      "rent": "Rent",
+      "salePrice": "Sale price",
+      "priceHelp": "In CFA francs, without spaces or dots.",
+      "rentPeriod": "Period",
+      "perMonth": "Per month",
+      "perYear": "Per year",
+      "advanceMonths": "Advance",
+      "depositMonths": "Deposit",
+      "months": "months",
+      "agencyFee": "Agency fee",
+      "agencyFeeHelp": "Leave empty if there is none.",
+      "negotiable": "Price negotiable",
+      "noPaymentReminder": "Reminder: no payment goes through Immobile, and no money should be asked for before the visit.",
+      "missingTitle": "Still to complete:",
+      "missing": {
+        "zoneId": "the neighbourhood or commune",
+        "location": "the location on the map",
+        "landmark": "the landmark",
+        "title": "the title (30 to 100 characters)",
+        "description": "the description (at least 50 characters)",
+        "surfaceM2": "the living area",
+        "landSurfaceM2": "the plot size",
+        "priceXof": "the price",
+        "rentPeriod": "the rent period",
+        "photos": "at least 3 photos"
+      },
+      "complete": "Your listing is complete.",
+      "duplicateWarning": "You already have a very similar listing (same type, place and size). If it is the same property, edit the existing listing instead.",
+      "pendingInfo": "Your listing is being reviewed. You will receive an email as soon as it is published.",
+      "publishedInfo": "Your listing is online.",
+      "viewListing": "View the listing",
+      "reviewFirst": "The team checks every listing before publication, usually within 48 working hours.",
+      "reviewVerified": "Verified seller: your listing will be published straight away unless a check flags it.",
+      "reviewPrivacy": "Your exact location and documents will never be published.",
+      "submitErrors": {
+        "listing_incomplete": "Some information is still missing: complete the flagged steps.",
+        "contact_details_forbidden": "Remove {detail} from the text: contact goes through Immobile.",
+        "listing_limit_reached": "You have reached your limit of {limit} active listings.",
+        "active_listing_exists": "This property already has an active listing for this type of transaction.",
+        "generic": "Submission failed. Please try again in a moment."
+      },
+      "submit": "Submit the listing",
+      "submitting": "Sending…"
+    },
+    "photos": {
+      "help": "At least {min} photos, 20 at most. The first one is the cover. Sharp, bright photos, ideally taken in daylight.",
+      "add": "Add photos",
+      "uploading": "Uploading {done} / {total}…",
+      "count": "{count, plural, =0 {No photos} one {# photo} other {# photos}} (minimum {min})",
+      "cover": "Cover",
+      "plan": "Plan",
+      "moveLeft": "Move earlier",
+      "moveRight": "Move later",
+      "remove": "Remove",
+      "video": "Video (optional)",
+      "videoHelp": "A YouTube or Vimeo link. Leave empty to remove the video.",
+      "saveVideo": "Save",
+      "warnings": {
+        "too_dark": "“{name}” is dark: a brighter photo will show the property at its best.",
+        "low_resolution": "“{name}” is small: it may look blurry."
+      },
+      "errors": {
+        "invalid_image": "“{name}” is not a readable image.",
+        "unsupported_format": "“{name}”: format not supported (JPEG, PNG or WebP).",
+        "file_too_large": "“{name}” is larger than 10 MB.",
+        "media_limit_reached": "You have reached the maximum number of photos.",
+        "listing_not_editable": "This listing can no longer be edited.",
+        "generic": "“{name}” could not be uploaded. Please try again.",
+        "video": "Link refused: use a YouTube or Vimeo link."
+      }
+    },
+    "proofs": {
+      "privacy": "These documents are private: only the verification team sees them. They are never published.",
+      "help": "A document proving your right to offer the property displays the “Property verified” badge.",
+      "type": "Type of document",
+      "file": "File",
+      "formats": "PDF, JPEG or PNG, 10 MB maximum.",
+      "send": "Send the document",
+      "sending": "Sending…",
+      "error": "The document could not be sent (PDF, JPEG or PNG, 10 MB maximum).",
+      "remove": "Remove",
+      "types": {
+        "land_title": "Land title",
+        "land_ownership_certificate": "Land ownership certificate",
+        "sale_agreement": "Sale agreement",
+        "resettlement_certificate": "Resettlement certificate",
+        "occupancy_permit": "Occupancy permit",
+        "allocation_letter": "Allocation letter",
+        "owner_mandate": "Written mandate from the owner"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Accepted",
+        "rejected": "Refused"
+      }
+    }
   }
 }
