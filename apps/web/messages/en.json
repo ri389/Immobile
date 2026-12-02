@@ -187,7 +187,12 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "close": "Close preview",
-    "pin": "{title}, {price}"
+    "pin": "{title}, {price}",
+    "unavailable": "Map unavailable right now: results are still listed on the left.",
+    "lightMode": "Data saver mode: the map only loads if you ask for it.",
+    "showMap": "Show the map",
+    "aroundMe": "Around me",
+    "locating": "Locating…"
   },
   "ListingPage": {
     "back": "← Back to search",

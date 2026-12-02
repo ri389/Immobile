@@ -17,6 +17,7 @@ pnpm db:up                            # PostgreSQL 16 + PostGIS dans Docker
 pnpm db:migrate                       # crée le schéma
 pnpm db:seed                          # rôles, types de biens, équipements, paramètres, zones
 pnpm db:seed:demo                     # facultatif : comptes et annonces de démonstration
+pnpm map:download                     # facultatif : fond de carte du Bénin (quelques minutes)
 pnpm dev                              # site sur :3000, API sur :4000
 ```
 
@@ -35,6 +36,16 @@ pnpm dev                              # site sur :3000, API sur :4000
 | `pnpm db:seed` | (Re)charger les référentiels, sans doublon |
 | `pnpm db:seed:demo` | Charger les données de démonstration : 14 comptes fictifs et 30 annonces avec photos (développement uniquement, sans doublon) |
 | `pnpm db:seed:demo:reset` | Supprimer les données de démonstration |
+
+### Carte
+
+La carte utilise MapLibre et un fond OpenStreetMap du Bénin au format PMTiles, servi comme
+un simple fichier statique : aucun compte, aucun coût par affichage. `pnpm map:download`
+télécharge l'outil officiel `pmtiles`, extrait le Bénin du dernier build Protomaps et récupère
+les polices des libellés dans `apps/web/public/map/` (non versionné). Sans ce fichier, le site
+affiche « carte indisponible » et la liste des résultats reste utilisable.
+`NEXT_PUBLIC_MAP_TILES_URL` permet de servir le fond de carte depuis un autre emplacement
+(stockage objet en production).
 
 ### Données de démonstration
 

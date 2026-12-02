@@ -97,7 +97,11 @@ export interface ListingMapPoint {
   lng: number;
   priceXof: number;
   transaction: TransactionType;
+  rentPeriod: RentPeriod | null;
   typeCode: string;
+  title: string;
+  /** Miniature (320 px) pour l'aperçu au clic sur l'épingle. */
+  thumbnail: string | null;
 }
 
 /** Fiche publique d'une annonce (M4). */

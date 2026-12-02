@@ -131,10 +131,12 @@ export class ListingSearchService {
       .where(and(...where))
       .orderBy(desc(sql`coalesce(${listings.confirmedAt}, ${listings.publishedAt})`))
       .limit(limit);
+    const media = await this.read.mediaFor([...new Set(rows.map((row) => row.propertyId))]);
     return rows
       .filter((row) => row.publicLocation)
       .map((row) => {
         const center = row.publicLocation as GeoPoint;
+        const cover = (media.get(row.propertyId) ?? []).find((m) => m.kind === "photo");
         return {
           id: row.id,
           slug: row.slug,
@@ -142,7 +144,10 @@ export class ListingSearchService {
           lng: center.lng,
           priceXof: row.priceXof ?? 0,
           transaction: row.transaction,
+          rentPeriod: (row.rentPeriod as "month" | "year" | null) ?? null,
           typeCode: row.typeCode,
+          title: row.title,
+          thumbnail: cover ? (this.read.toMediaDto(cover).urls?.["320"] ?? null) : null,
         };
       });
   }

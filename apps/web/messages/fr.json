@@ -187,7 +187,12 @@
     "zoomIn": "Zoomer",
     "zoomOut": "Dézoomer",
     "close": "Fermer l’aperçu",
-    "pin": "{title}, {price}"
+    "pin": "{title}, {price}",
+    "unavailable": "Carte indisponible pour le moment : les résultats restent consultables dans la liste.",
+    "lightMode": "Mode économie de données : la carte se charge seulement si vous la demandez.",
+    "showMap": "Afficher la carte",
+    "aroundMe": "Autour de moi",
+    "locating": "Localisation…"
   },
   "ListingPage": {
     "back": "← Retour à la recherche",

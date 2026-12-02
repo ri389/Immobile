@@ -1,4 +1,4 @@
-import { formatPriceXof, type ListingCard as ListingCardData, type Locale } from "@immobile/shared";
+import type { Locale } from "@immobile/shared";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -9,10 +9,10 @@ import { ArrowLeftIcon, ArrowRightIcon, SearchIcon, WarningIcon } from "@/compon
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ListingCard } from "@/components/listing-card";
 import { ResultsLayout } from "@/components/results-layout";
-import { ResultsMap, type MapItem } from "@/components/results-map";
 import { SearchForm } from "@/components/search-form";
+import { SearchMap } from "@/components/search-map";
 import { Link } from "@/i18n/navigation";
-import { getReference, placeLabel, searchListings } from "@/lib/catalog";
+import { getReference, searchListings } from "@/lib/catalog";
 import { parseSearchParams, toQuery } from "@/lib/search";
 import { alternatesFor } from "@/lib/site";
 
@@ -22,38 +22,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/recherch
   return { title: t("searchTitle"), alternates: alternatesFor(locale, "/recherche") };
 }
 
-/** Prix court affiché sur les épingles de la carte : « 350 k », « 185 M ». */
-function shortPrice(amount: number, locale: Locale) {
-  const nf = new Intl.NumberFormat(locale === "en" ? "en-US" : "fr-FR", { maximumFractionDigits: 1 });
-  if (amount >= 1_000_000) return `${nf.format(amount / 1_000_000)} M`;
-  return `${nf.format(Math.round(amount / 1000))} k`;
-}
-
-/**
- * Position des épingles sur la carte stylisée, en pourcentage du rectangle qui contient
- * les résultats (positions publiques floutées). Remplacé par la carte MapLibre ensuite.
- */
-function mapPositions(items: ListingCardData[]) {
-  const lats = items.map((item) => item.area.center.lat);
-  const lngs = items.map((item) => item.area.center.lng);
-  const [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
-  const scale = (value: number, min: number, max: number) => (max - min < 1e-6 ? 50 : ((value - min) / (max - min)) * 76 + 12);
-  return new Map(
-    items.map((item) => [
-      item.id,
-      { x: scale(item.area.center.lng, minLng, maxLng), y: 100 - scale(item.area.center.lat, minLat, maxLat) },
-    ]),
-  );
-}
-
 export default async function SearchPage({ params, searchParams }: PageProps<"/[locale]/recherche">) {
   const [{ locale: rawLocale }, rawQuery] = await Promise.all([params, searchParams]);
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
   const parsed = parseSearchParams(rawQuery);
-  const [t, tListing, reference, result] = await Promise.all([
+  const [t, reference, result] = await Promise.all([
     getTranslations("Search"),
-    getTranslations("Listing"),
     getReference(locale),
     searchListings(parsed.query),
   ]);
@@ -62,17 +37,10 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const total = result.ok ? result.data.total : 0;
   const page = parsed.criteria.page;
   const pageCount = result.ok ? Math.max(1, Math.ceil(total / result.data.pageSize)) : 1;
-  const positions = mapPositions(items);
-  const mapItems: MapItem[] = items.map((listing) => ({
-    slug: listing.slug,
-    title: listing.title,
-    place: placeLabel(listing.zonePath, locale),
-    price: formatPriceXof(listing.priceXof, locale),
-    shortPrice: shortPrice(listing.priceXof, locale),
-    unit: listing.transaction === "rent" ? (listing.rentPeriod === "year" ? tListing("perYear") : tListing("perMonth")) : "",
-    photo: listing.cover?.urls?.["320"] ?? null,
-    ...positions.get(listing.id)!,
-  }));
+  // La carte reçoit les filtres sans pagination, tri ni rectangle : elle montre aussi les alentours.
+  const mapFilters = Object.fromEntries(
+    Object.entries(parsed.query).filter(([key]) => !["page", "sort", "bbox"].includes(key)),
+  );
 
   const list = (
     <main className="results-main">
@@ -181,7 +149,14 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
         </Suspense>
       </header>
 
-      <ResultsLayout list={list} map={<ResultsMap key={mapItems.map((i) => i.slug).join()} items={mapItems} />} />
+      <ResultsLayout
+        list={list}
+        map={
+          <Suspense>
+            <SearchMap key={new URLSearchParams(mapFilters).toString()} filters={mapFilters} />
+          </Suspense>
+        }
+      />
     </div>
   );
 }

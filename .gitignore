@@ -11,3 +11,7 @@ Thumbs.db
 
 # Documents de travail privés (cahier des charges, etc.)
 *.pdf
+
+# Carte : outil et fond de carte téléchargés par pnpm map:download
+.cache/
+apps/web/public/map/
