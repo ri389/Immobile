@@ -2211,6 +2211,15 @@ img {
 .field-input input::placeholder {
   color: #a88a79;
 }
+/* Neutralise le fond bleu que Chrome applique aux champs remplis
+   automatiquement : le champ garde le fond de son conteneur. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
 .field-help {
   font-size: 12.5px;
   font-weight: 500;
