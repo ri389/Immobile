@@ -1,4 +1,4 @@
-# ImmoBile
+# Immobile
 
 Plateforme immobilière web pour le Bénin, pensée d'abord pour le mobile : mise en
 relation entre personnes qui cherchent un bien à louer ou à acheter et

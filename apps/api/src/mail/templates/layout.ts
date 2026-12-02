@@ -11,8 +11,8 @@ const COLORS = {
 };
 
 const FOOTER: Record<Locale, string> = {
-  fr: "Vous recevez cet e-mail car une action a été effectuée sur votre compte ImmoBile.",
-  en: "You are receiving this email because of an action on your ImmoBile account.",
+  fr: "Vous recevez cet e-mail car une action a été effectuée sur votre compte Immobile.",
+  en: "You are receiving this email because of an action on your Immobile account.",
 };
 
 export function escapeHtml(value: string): string {

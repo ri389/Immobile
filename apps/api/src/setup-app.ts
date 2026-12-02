@@ -19,8 +19,8 @@ export function setupApp(app: INestApplication, env: Env) {
 
   if (env.SWAGGER_ENABLED) {
     const config = new DocumentBuilder()
-      .setTitle("ImmoBile API")
-      .setDescription("API de la plateforme immobilière ImmoBile")
+      .setTitle("Immobile API")
+      .setDescription("API de la plateforme immobilière Immobile")
       .setVersion("0.1.0")
       .build();
     SwaggerModule.setup("api/docs", app, SwaggerModule.createDocument(app, config));

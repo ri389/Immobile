@@ -10,7 +10,7 @@ export const PRIVACY: Record<Locale, LegalDocumentContent> = {
   fr: {
     title: "Politique de confidentialité",
     intro:
-      "Cette politique explique quelles données ImmoBile collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits. Nous ne collectons que ce qui sert une fonction précise du service.",
+      "Cette politique explique quelles données Immobile collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits. Nous ne collectons que ce qui sert une fonction précise du service.",
     sections: [
       {
         id: "responsable",
@@ -77,7 +77,7 @@ export const PRIVACY: Record<Locale, LegalDocumentContent> = {
         title: "4. Qui peut voir vos données",
         list: [
           "Les autres utilisateurs voient votre nom d’affichage et vos annonces. Vos coordonnées ne sont communiquées à un vendeur ou à un visiteur qu’après l’acceptation d’une demande de visite.",
-          "L’équipe ImmoBile n’accède aux données que selon son rôle : seuls les vérificateurs voient les pièces d’identité, et chaque consultation est enregistrée.",
+          "L’équipe Immobile n’accède aux données que selon son rôle : seuls les vérificateurs voient les pièces d’identité, et chaque consultation est enregistrée.",
           "Nos prestataires techniques, qui agissent sur nos instructions : hébergement [À compléter : hébergeur et pays], envoi des e-mails Brevo (France), stockage des fichiers [À compléter : prestataire et pays].",
           "Les autorités, uniquement sur demande légale.",
         ],
@@ -130,7 +130,7 @@ export const PRIVACY: Record<Locale, LegalDocumentContent> = {
       {
         id: "mineurs",
         title: "9. Mineurs",
-        paragraphs: ["ImmoBile est réservé aux personnes majeures. Nous ne collectons pas sciemment de données concernant des mineurs."],
+        paragraphs: ["Immobile est réservé aux personnes majeures. Nous ne collectons pas sciemment de données concernant des mineurs."],
       },
       {
         id: "cookies",
@@ -163,7 +163,7 @@ export const PRIVACY: Record<Locale, LegalDocumentContent> = {
   en: {
     title: "Privacy policy",
     intro:
-      "This policy explains what data ImmoBile collects, why, how long it is kept and how to exercise your rights. We only collect what a specific feature of the service needs.",
+      "This policy explains what data Immobile collects, why, how long it is kept and how to exercise your rights. We only collect what a specific feature of the service needs.",
     sections: [
       {
         id: "responsable",
@@ -230,7 +230,7 @@ export const PRIVACY: Record<Locale, LegalDocumentContent> = {
         title: "4. Who can see your data",
         list: [
           "Other users see your display name and your listings. Your contact details are only shared with a seller or a visitor once a visit request has been accepted.",
-          "The ImmoBile team only accesses data according to its role: only verifiers see ID documents, and every access is logged.",
+          "The Immobile team only accesses data according to its role: only verifiers see ID documents, and every access is logged.",
           "Our technical providers, acting on our instructions: hosting [To be completed: host and country], email delivery Brevo (France), file storage [To be completed: provider and country].",
           "Authorities, only upon a legal request.",
         ],
@@ -283,7 +283,7 @@ export const PRIVACY: Record<Locale, LegalDocumentContent> = {
       {
         id: "mineurs",
         title: "9. Minors",
-        paragraphs: ["ImmoBile is for adults only. We do not knowingly collect data about minors."],
+        paragraphs: ["Immobile is for adults only. We do not knowingly collect data about minors."],
       },
       {
         id: "cookies",

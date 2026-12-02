@@ -11,11 +11,11 @@ export interface VerifyEmailData {
 const COPY: Record<Locale, (data: VerifyEmailData) => Omit<LayoutContent, "locale"> & { subject: string }> = {
   fr: ({ displayName, link, ttlHours }) => ({
     subject: "Confirmez votre adresse e-mail",
-    preheader: "Un clic pour activer votre compte ImmoBile.",
+    preheader: "Un clic pour activer votre compte Immobile.",
     heading: "Confirmez votre adresse e-mail",
     paragraphs: [
       `Bonjour ${displayName},`,
-      "Bienvenue sur ImmoBile. Pour activer votre compte, confirmez votre adresse e-mail en cliquant sur le bouton ci-dessous.",
+      "Bienvenue sur Immobile. Pour activer votre compte, confirmez votre adresse e-mail en cliquant sur le bouton ci-dessous.",
     ],
     button: { label: "Confirmer mon adresse", url: link },
     notes: [
@@ -26,11 +26,11 @@ const COPY: Record<Locale, (data: VerifyEmailData) => Omit<LayoutContent, "local
   }),
   en: ({ displayName, link, ttlHours }) => ({
     subject: "Confirm your email address",
-    preheader: "One click to activate your ImmoBile account.",
+    preheader: "One click to activate your Immobile account.",
     heading: "Confirm your email address",
     paragraphs: [
       `Hello ${displayName},`,
-      "Welcome to ImmoBile. To activate your account, confirm your email address by clicking the button below.",
+      "Welcome to Immobile. To activate your account, confirm your email address by clicking the button below.",
     ],
     button: { label: "Confirm my address", url: link },
     notes: [

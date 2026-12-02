@@ -24,11 +24,11 @@ const COPY: Record<Locale, (data: AccountLockedData) => Omit<LayoutContent, "loc
     heading: "Connexion temporairement bloquée",
     paragraphs: [
       `Bonjour ${displayName},`,
-      `${failedAttempts} tentatives de connexion à votre compte ImmoBile ont échoué de suite. Par sécurité, la connexion est bloquée pendant ${duration(lockedMinutes, "fr")}.`,
+      `${failedAttempts} tentatives de connexion à votre compte Immobile ont échoué de suite. Par sécurité, la connexion est bloquée pendant ${duration(lockedMinutes, "fr")}.`,
       "Si c'était vous, patientez puis réessayez. Sinon, quelqu'un essaie peut-être de deviner votre mot de passe : changez-le dès maintenant.",
     ],
     button: { label: "Changer mon mot de passe", url: link },
-    notes: ["ImmoBile ne vous demandera jamais votre mot de passe par téléphone, SMS ou WhatsApp."],
+    notes: ["Immobile ne vous demandera jamais votre mot de passe par téléphone, SMS ou WhatsApp."],
     linkHint: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
   }),
   en: ({ displayName, link, lockedMinutes, failedAttempts }) => ({
@@ -37,11 +37,11 @@ const COPY: Record<Locale, (data: AccountLockedData) => Omit<LayoutContent, "loc
     heading: "Sign-in temporarily blocked",
     paragraphs: [
       `Hello ${displayName},`,
-      `${failedAttempts} sign-in attempts to your ImmoBile account failed in a row. For your security, sign-in is blocked for ${duration(lockedMinutes, "en")}.`,
+      `${failedAttempts} sign-in attempts to your Immobile account failed in a row. For your security, sign-in is blocked for ${duration(lockedMinutes, "en")}.`,
       "If this was you, wait and try again. If not, someone may be trying to guess your password: change it now.",
     ],
     button: { label: "Change my password", url: link },
-    notes: ["ImmoBile will never ask for your password by phone, SMS or WhatsApp."],
+    notes: ["Immobile will never ask for your password by phone, SMS or WhatsApp."],
     linkHint: "If the button doesn't work, paste this link into your browser:",
   }),
 };

@@ -4,7 +4,7 @@
  * tableaux : les modifier impose une migration.
  */
 
-export const BRAND_NAME = "ImmoBile";
+export const BRAND_NAME = "Immobile";
 
 /** Langues de l'interface (M17). Le français est la langue par défaut. */
 export const LOCALES = ["fr", "en"] as const;

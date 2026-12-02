@@ -9,7 +9,7 @@ const message = {
   text: "Bonjour",
   tags: ["signup"],
 };
-const from = { email: "no-reply@immobile.bj", name: "ImmoBile" };
+const from = { email: "no-reply@immobile.bj", name: "Immobile" };
 
 function fakeFetch(status: number, body: unknown) {
   return vi.fn(async () => new Response(JSON.stringify(body), { status }));

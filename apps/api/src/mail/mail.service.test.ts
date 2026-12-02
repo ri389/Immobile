@@ -22,7 +22,7 @@ describe("MailService.sendVerifyEmail", () => {
     });
 
     const [message, from] = send.mock.calls[0]!;
-    expect(from).toEqual({ email: "no-reply@immobile.bj", name: "ImmoBile" });
+    expect(from).toEqual({ email: "no-reply@immobile.bj", name: "Immobile" });
     expect(message.subject).toBe("Confirmez votre adresse e-mail");
     expect(message.tags).toEqual(["signup"]);
     const link = "https://immobile.bj/fr/inscription/verification?token=abc_123";

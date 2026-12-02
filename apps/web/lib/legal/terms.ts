@@ -6,27 +6,27 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
   fr: {
     title: "Conditions générales d’utilisation",
     intro:
-      "Ces conditions encadrent l’utilisation d’ImmoBile, plateforme de mise en relation pour louer, acheter ou vendre un bien immobilier au Bénin. En créant un compte, vous les acceptez, ainsi que la politique de confidentialité.",
+      "Ces conditions encadrent l’utilisation d’Immobile, plateforme de mise en relation pour louer, acheter ou vendre un bien immobilier au Bénin. En créant un compte, vous les acceptez, ainsi que la politique de confidentialité.",
     sections: [
       {
         id: "editeur",
-        title: "1. Qui édite ImmoBile",
+        title: "1. Qui édite Immobile",
         paragraphs: [
-          "ImmoBile est édité par [À compléter : raison sociale et forme juridique], immatriculée sous le numéro [À compléter : RCCM et IFU], dont le siège est situé [À compléter : adresse], Bénin.",
+          "Immobile est édité par [À compléter : raison sociale et forme juridique], immatriculée sous le numéro [À compléter : RCCM et IFU], dont le siège est situé [À compléter : adresse], Bénin.",
           "Contact : [À compléter : adresse e-mail de contact]. Directeur de la publication : [À compléter : nom].",
         ],
       },
       {
         id: "service",
-        title: "2. Ce que fait ImmoBile, et ce qu’il ne fait pas",
+        title: "2. Ce que fait Immobile, et ce qu’il ne fait pas",
         paragraphs: [
-          "ImmoBile publie des annonces de biens à louer ou à vendre (maisons, appartements, terrains…) et met en relation les personnes qui cherchent un bien avec les vendeurs et bailleurs, dont l’identité et les droits sur le bien sont vérifiés avant publication.",
-          "ImmoBile n’est ni agent immobilier, ni notaire, ni partie aux contrats conclus entre utilisateurs. Aucun paiement ne transite par la plateforme : ImmoBile ne perçoit ni loyer, ni caution, ni avance, ni frais de visite.",
+          "Immobile publie des annonces de biens à louer ou à vendre (maisons, appartements, terrains…) et met en relation les personnes qui cherchent un bien avec les vendeurs et bailleurs, dont l’identité et les droits sur le bien sont vérifiés avant publication.",
+          "Immobile n’est ni agent immobilier, ni notaire, ni partie aux contrats conclus entre utilisateurs. Aucun paiement ne transite par la plateforme : Immobile ne perçoit ni loyer, ni caution, ni avance, ni frais de visite.",
         ],
         list: [
           "Ne versez jamais d’argent avant d’avoir visité le bien et vérifié les documents.",
           "Les coordonnées d’un vendeur ne sont communiquées qu’après l’acceptation d’une demande de visite.",
-          "ImmoBile ne vous demandera jamais votre mot de passe ni un paiement par téléphone, SMS ou WhatsApp.",
+          "Immobile ne vous demandera jamais votre mot de passe ni un paiement par téléphone, SMS ou WhatsApp.",
         ],
       },
       {
@@ -44,7 +44,7 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
         id: "vendeurs",
         title: "4. Publier des annonces",
         paragraphs: [
-          "Pour publier, vous activez le mode vendeur depuis votre compte. Avant toute publication, ImmoBile vérifie votre identité et un justificatif de votre droit de proposer le bien (titre de propriété ou autre document accepté).",
+          "Pour publier, vous activez le mode vendeur depuis votre compte. Avant toute publication, Immobile vérifie votre identité et un justificatif de votre droit de proposer le bien (titre de propriété ou autre document accepté).",
         ],
         list: [
           "L’annonce doit décrire un bien réel et disponible, avec des informations, des photos et un prix exacts.",
@@ -78,7 +78,7 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
         id: "contenus",
         title: "7. Vos contenus",
         paragraphs: [
-          "Vous restez titulaire des textes et photos que vous publiez. Vous autorisez ImmoBile à les afficher, les adapter (recadrage, compression, floutage de la localisation exacte) et les diffuser sur la plateforme pendant la durée de publication.",
+          "Vous restez titulaire des textes et photos que vous publiez. Vous autorisez Immobile à les afficher, les adapter (recadrage, compression, floutage de la localisation exacte) et les diffuser sur la plateforme pendant la durée de publication.",
           "Vous garantissez disposer des droits sur ces contenus.",
         ],
       },
@@ -86,8 +86,8 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
         id: "responsabilite",
         title: "8. Responsabilité",
         paragraphs: [
-          "ImmoBile met tout en œuvre pour vérifier les vendeurs et les annonces, sans pouvoir garantir l’absence totale d’erreur ou de fraude. Les engagements pris entre utilisateurs (bail, vente, réservation) les concernent seuls.",
-          "ImmoBile s’efforce d’assurer la disponibilité du service, qui peut être interrompu pour maintenance ou en cas d’incident.",
+          "Immobile met tout en œuvre pour vérifier les vendeurs et les annonces, sans pouvoir garantir l’absence totale d’erreur ou de fraude. Les engagements pris entre utilisateurs (bail, vente, réservation) les concernent seuls.",
+          "Immobile s’efforce d’assurer la disponibilité du service, qui peut être interrompu pour maintenance ou en cas d’incident.",
         ],
       },
       {
@@ -116,27 +116,27 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
   en: {
     title: "Terms of use",
     intro:
-      "These terms govern the use of ImmoBile, a platform that connects people looking to rent, buy or sell property in Benin. By creating an account, you accept them, as well as the privacy policy.",
+      "These terms govern the use of Immobile, a platform that connects people looking to rent, buy or sell property in Benin. By creating an account, you accept them, as well as the privacy policy.",
     sections: [
       {
         id: "editeur",
-        title: "1. Who publishes ImmoBile",
+        title: "1. Who publishes Immobile",
         paragraphs: [
-          "ImmoBile is published by [To be completed: company name and legal form], registered under number [To be completed: RCCM and IFU], with its registered office at [To be completed: address], Benin.",
+          "Immobile is published by [To be completed: company name and legal form], registered under number [To be completed: RCCM and IFU], with its registered office at [To be completed: address], Benin.",
           "Contact: [To be completed: contact email address]. Publication director: [To be completed: name].",
         ],
       },
       {
         id: "service",
-        title: "2. What ImmoBile does, and what it doesn’t",
+        title: "2. What Immobile does, and what it doesn’t",
         paragraphs: [
-          "ImmoBile publishes listings of properties for rent or sale (houses, apartments, plots…) and connects people looking for a property with sellers and landlords, whose identity and rights over the property are checked before publication.",
-          "ImmoBile is not an estate agent, a notary or a party to the contracts signed between users. No payment goes through the platform: ImmoBile collects no rent, deposit, advance or viewing fee.",
+          "Immobile publishes listings of properties for rent or sale (houses, apartments, plots…) and connects people looking for a property with sellers and landlords, whose identity and rights over the property are checked before publication.",
+          "Immobile is not an estate agent, a notary or a party to the contracts signed between users. No payment goes through the platform: Immobile collects no rent, deposit, advance or viewing fee.",
         ],
         list: [
           "Never pay any money before visiting the property and checking the documents.",
           "A seller’s contact details are only shared once a visit request has been accepted.",
-          "ImmoBile will never ask for your password or for a payment by phone, SMS or WhatsApp.",
+          "Immobile will never ask for your password or for a payment by phone, SMS or WhatsApp.",
         ],
       },
       {
@@ -154,7 +154,7 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
         id: "vendeurs",
         title: "4. Publishing listings",
         paragraphs: [
-          "To publish, you switch on seller mode from your account. Before anything is published, ImmoBile checks your identity and a document proving your right to offer the property (title deed or another accepted document).",
+          "To publish, you switch on seller mode from your account. Before anything is published, Immobile checks your identity and a document proving your right to offer the property (title deed or another accepted document).",
         ],
         list: [
           "A listing must describe a real, available property, with accurate information, photos and price.",
@@ -188,7 +188,7 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
         id: "contenus",
         title: "7. Your content",
         paragraphs: [
-          "You keep ownership of the texts and photos you publish. You allow ImmoBile to display, adapt (cropping, compression, blurring of the exact location) and distribute them on the platform for as long as they are published.",
+          "You keep ownership of the texts and photos you publish. You allow Immobile to display, adapt (cropping, compression, blurring of the exact location) and distribute them on the platform for as long as they are published.",
           "You confirm that you hold the rights to this content.",
         ],
       },
@@ -196,8 +196,8 @@ export const TERMS: Record<Locale, LegalDocumentContent> = {
         id: "responsabilite",
         title: "8. Liability",
         paragraphs: [
-          "ImmoBile does its best to check sellers and listings, but cannot guarantee that there will never be any error or fraud. Commitments made between users (lease, sale, booking) concern them alone.",
-          "ImmoBile strives to keep the service available; it may be interrupted for maintenance or in the event of an incident.",
+          "Immobile does its best to check sellers and listings, but cannot guarantee that there will never be any error or fraud. Commitments made between users (lease, sale, booking) concern them alone.",
+          "Immobile strives to keep the service available; it may be interrupted for maintenance or in the event of an incident.",
         ],
       },
       {

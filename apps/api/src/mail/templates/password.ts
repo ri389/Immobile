@@ -28,7 +28,7 @@ function minutesLabel(minutes: number, locale: Locale) {
 const RESET: Copy<ResetPasswordData> = {
   fr: ({ displayName, link, ttlMinutes }) => ({
     subject: "Choisissez un nouveau mot de passe",
-    preheader: "Votre lien pour réinitialiser le mot de passe de votre compte ImmoBile.",
+    preheader: "Votre lien pour réinitialiser le mot de passe de votre compte Immobile.",
     heading: "Réinitialiser votre mot de passe",
     paragraphs: [
       `Bonjour ${displayName},`,
@@ -43,7 +43,7 @@ const RESET: Copy<ResetPasswordData> = {
   }),
   en: ({ displayName, link, ttlMinutes }) => ({
     subject: "Choose a new password",
-    preheader: "Your link to reset the password of your ImmoBile account.",
+    preheader: "Your link to reset the password of your Immobile account.",
     heading: "Reset your password",
     paragraphs: [
       `Hello ${displayName},`,
@@ -72,28 +72,28 @@ export interface PasswordChangedData {
 const CHANGED: Copy<PasswordChangedData> = {
   fr: ({ displayName, link }) => ({
     subject: "Votre mot de passe a été modifié",
-    preheader: "Le mot de passe de votre compte ImmoBile vient d'être changé.",
+    preheader: "Le mot de passe de votre compte Immobile vient d'être changé.",
     heading: "Mot de passe modifié",
     paragraphs: [
       `Bonjour ${displayName},`,
-      "Le mot de passe de votre compte ImmoBile vient d'être changé. Par sécurité, tous vos appareils ont été déconnectés.",
+      "Le mot de passe de votre compte Immobile vient d'être changé. Par sécurité, tous vos appareils ont été déconnectés.",
       "Si c'était vous, vous n'avez rien à faire. Sinon, réinitialisez immédiatement votre mot de passe : quelqu'un a peut-être accès à votre messagerie.",
     ],
     button: { label: "Réinitialiser mon mot de passe", url: link },
-    notes: ["ImmoBile ne vous demandera jamais votre mot de passe par téléphone, SMS ou WhatsApp."],
+    notes: ["Immobile ne vous demandera jamais votre mot de passe par téléphone, SMS ou WhatsApp."],
     linkHint: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
   }),
   en: ({ displayName, link }) => ({
     subject: "Your password has been changed",
-    preheader: "The password of your ImmoBile account has just been changed.",
+    preheader: "The password of your Immobile account has just been changed.",
     heading: "Password changed",
     paragraphs: [
       `Hello ${displayName},`,
-      "The password of your ImmoBile account has just been changed. For your security, all your devices have been signed out.",
+      "The password of your Immobile account has just been changed. For your security, all your devices have been signed out.",
       "If this was you, there is nothing to do. If not, reset your password right away: someone may have access to your mailbox.",
     ],
     button: { label: "Reset my password", url: link },
-    notes: ["ImmoBile will never ask for your password by phone, SMS or WhatsApp."],
+    notes: ["Immobile will never ask for your password by phone, SMS or WhatsApp."],
     linkHint: "If the button doesn't work, paste this link into your browser:",
   }),
 };
