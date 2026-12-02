@@ -228,8 +228,6 @@
     "email": "Adresse e-mail",
     "emailPlaceholder": "vous@exemple.com",
     "password": "Mot de passe",
-    "show": "Afficher",
-    "hide": "Masquer",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
     "backToLogin": "Retour à la connexion",

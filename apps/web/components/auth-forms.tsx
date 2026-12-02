@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { LockIcon, MailIcon, UserIcon } from "./icons";
+import { EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "./icons";
 
 /** Longueur minimale du mot de passe (RG-AUT-01). */
 export const PASSWORD_MIN_LENGTH = 10;
@@ -13,19 +13,16 @@ function Field({
   icon,
   help,
   children,
-  action,
 }: {
   label: string;
   icon: ReactNode;
   help?: ReactNode;
   children: ReactNode;
-  action?: ReactNode;
 }) {
   return (
     <label className="field">
       <span className="field-label">
         {label}
-        {action}
       </span>
       <span className="field-input">
         {icon}
@@ -60,11 +57,13 @@ function PasswordInput({
       />
       <button
         type="button"
-        className="link-button small"
+        className="password-toggle"
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? t("hidePassword") : t("showPassword")}
+        aria-pressed={visible}
+        title={visible ? t("hidePassword") : t("showPassword")}
       >
-        {visible ? t("hide") : t("show")}
+        {visible ? <EyeOffIcon /> : <EyeIcon />}
       </button>
     </>
   );
@@ -99,15 +98,7 @@ export function LoginForm() {
         <Field label={tAuth("email")} icon={<MailIcon />}>
           <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
         </Field>
-        <Field
-          label={tAuth("password")}
-          icon={<LockIcon />}
-          action={
-            <Link className="small-link" href="/mot-de-passe-oublie">
-              {t("forgot")}
-            </Link>
-          }
-        >
+        <Field label={tAuth("password")} icon={<LockIcon />}>
           <PasswordInput autoComplete="current-password" />
         </Field>
         <label className="checkbox">
@@ -119,6 +110,9 @@ export function LoginForm() {
         </button>
         <DemoStatus show={submitted} />
       </form>
+      <p className="auth-forgot">
+        <Link href="/mot-de-passe-oublie">{t("forgot")}</Link>
+      </p>
       <p className="auth-switch">
         {t("noAccount")} <Link href="/inscription">{t("create")}</Link>
       </p>

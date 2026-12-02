@@ -2299,6 +2299,39 @@ img {
   line-height: 1.55;
   color: var(--muted);
 }
+.password-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #a88a79;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+.password-toggle:hover,
+.password-toggle[aria-pressed="true"] {
+  color: var(--clay-dark);
+}
+.password-toggle:hover {
+  background: rgba(201, 71, 29, 0.08);
+}
+.password-toggle:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 1px;
+}
+.auth-forgot {
+  margin: -8px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+.auth-forgot a {
+  color: var(--clay-dark);
+  font-weight: 700;
+}
 .auth-switch,
 .auth-help {
   font-size: 15px;
