@@ -67,6 +67,57 @@ html {
     scrollbar-color: rgba(201, 71, 29, 0.55) transparent;
   }
 }
+/*
+ * Barre de la page : la barre native occupe sa propre bande opaque à droite.
+ * Sur ordinateur, on la masque et ScrollIndicator dessine un curseur flottant
+ * sur fond transparent, par-dessus le contenu.
+ */
+.page-scrollbar {
+  display: none;
+}
+@media (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  .page-scrollbar {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 12px;
+    background: transparent;
+    pointer-events: none;
+  }
+  .page-scrollbar[hidden] {
+    display: none;
+  }
+  .page-scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    right: 3px;
+    width: 5px;
+    border-radius: 999px;
+    background: rgba(201, 71, 29, 0.45);
+    pointer-events: auto;
+    cursor: default;
+    touch-action: none;
+    transition:
+      width 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+  .page-scrollbar.is-active .page-scrollbar-thumb,
+  .page-scrollbar-thumb:hover,
+  .page-scrollbar.is-dragging .page-scrollbar-thumb {
+    width: 7px;
+    right: 2px;
+    background: rgba(201, 71, 29, 0.8);
+  }
+}
 ::selection {
   background: var(--sand);
   color: var(--ink);
