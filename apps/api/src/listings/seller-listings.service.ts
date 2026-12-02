@@ -135,7 +135,7 @@ export class SellerListingsService {
   /** Vue vendeur : position exacte, champs manquants et avertissements. */
   async toSellerListing(row: ListingRow, warnings: string[] = []): Promise<SellerListing> {
     const detail = await this.publicListings.toDetail(row);
-    const rest = omit(detail, ["seller", "available", "area", "distanceMeters"]);
+    const rest = omit(detail, ["seller", "available", "area", "distanceMeters", "propertyVerified"]);
     const minPhotos = await this.settings.get("listing.photos.min");
     return {
       ...rest,

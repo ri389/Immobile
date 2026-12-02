@@ -120,6 +120,8 @@ export interface DemoListingSeed {
   daysAgo: number;
   refusalReason?: string;
   views?: number;
+  /** Un justificatif de propriété fictif, déjà accepté par la modération (badge « Propriété vérifiée »). */
+  propertyVerified?: boolean;
 }
 
 const RENT = { advanceMonths: 3, depositMonths: 2 } as const;
@@ -128,6 +130,7 @@ export const DEMO_LISTINGS: DemoListingSeed[] = [
   // ------------------------------------------------------------------ Cotonou, location
   {
     key: "d001",
+    propertyVerified: true,
     seller: "afi",
     transaction: "rent",
     typeCode: "villa",
@@ -252,6 +255,7 @@ export const DEMO_LISTINGS: DemoListingSeed[] = [
   },
   {
     key: "d006",
+    propertyVerified: true,
     seller: "serge",
     transaction: "rent",
     typeCode: "duplex",
@@ -277,6 +281,7 @@ export const DEMO_LISTINGS: DemoListingSeed[] = [
   },
   {
     key: "d007",
+    propertyVerified: true,
     seller: "serge",
     transaction: "rent",
     typeCode: "apartment",
@@ -418,6 +423,7 @@ export const DEMO_LISTINGS: DemoListingSeed[] = [
   // ------------------------------------------------------------------ Cotonou, vente
   {
     key: "d013",
+    propertyVerified: true,
     seller: "clarisse",
     transaction: "sale",
     typeCode: "villa",
@@ -638,6 +644,7 @@ export const DEMO_LISTINGS: DemoListingSeed[] = [
   // ------------------------------------------------------------------ Porto-Novo
   {
     key: "d023",
+    propertyVerified: true,
     seller: "herve",
     transaction: "sale",
     typeCode: "house",
@@ -705,6 +712,7 @@ export const DEMO_LISTINGS: DemoListingSeed[] = [
   // ------------------------------------------------------------------ Parakou
   {
     key: "d026",
+    propertyVerified: true,
     seller: "boris",
     transaction: "rent",
     typeCode: "villa",

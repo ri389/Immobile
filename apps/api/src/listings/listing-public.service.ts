@@ -8,6 +8,7 @@ import {
   amenities,
   listingEvents,
   listings,
+  ownershipProofs,
   profiles,
   propertyAmenities,
   sellerProfiles,
@@ -77,10 +78,15 @@ export class ListingPublicService {
   /** Construit la fiche complète à partir d'une ligne (aussi utilisé par les vues vendeur). */
   async toDetail(row: ListingRow): Promise<ListingDetail> {
     const [card] = await this.read.toCards([row]);
-    const [mediaByProperty, amenityList, seller] = await Promise.all([
+    const [mediaByProperty, amenityList, seller, [approvedProof]] = await Promise.all([
       this.read.mediaFor([row.propertyId]),
       this.amenityCodes(row.propertyId),
       this.sellerPublic(row.sellerId),
+      this.db
+        .select({ id: ownershipProofs.id })
+        .from(ownershipProofs)
+        .where(and(eq(ownershipProofs.propertyId, row.propertyId), eq(ownershipProofs.status, "approved")))
+        .limit(1),
     ]);
     return {
       ...card!,
@@ -97,6 +103,7 @@ export class ListingPublicService {
       seller,
       viewCount: row.viewCount,
       available: (SEARCHABLE_STATUSES as readonly string[]).includes(row.status),
+      propertyVerified: Boolean(approvedProof),
     };
   }
 

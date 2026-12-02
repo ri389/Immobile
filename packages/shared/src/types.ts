@@ -115,10 +115,13 @@ export interface ListingDetail extends ListingCard {
   viewCount: number;
   /** Faux si l'annonce est expirée, louée/vendue ou archivée : la page reste, avec un message. */
   available: boolean;
+  /** Un justificatif de propriété a été accepté par la modération (niveau 2, M13). */
+  propertyVerified: boolean;
 }
 
 /** Annonce vue par son vendeur : position exacte, motif de refus, signaux de contrôle. */
-export interface SellerListing extends Omit<ListingDetail, "seller" | "available" | "area" | "distanceMeters"> {
+export interface SellerListing
+  extends Omit<ListingDetail, "seller" | "available" | "area" | "distanceMeters" | "propertyVerified"> {
   propertyId: string;
   zone: ZoneRef;
   location: GeoPointDto | null;

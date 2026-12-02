@@ -93,6 +93,11 @@ async function reset(db: Db, storage: StorageService) {
     }
     await db.delete(schema.media).where(inArray(schema.media.propertyId, propertyIds));
     await db.delete(schema.propertyAmenities).where(inArray(schema.propertyAmenities.propertyId, propertyIds));
+    const proofs = await db
+      .select({ key: schema.ownershipProofs.storageKey })
+      .from(schema.ownershipProofs)
+      .where(inArray(schema.ownershipProofs.propertyId, propertyIds));
+    for (const proof of proofs) await storage.deletePrivate(proof.key);
     await db.delete(schema.ownershipProofs).where(inArray(schema.ownershipProofs.propertyId, propertyIds));
     await db.delete(schema.properties).where(inArray(schema.properties.id, propertyIds));
   }
@@ -240,6 +245,20 @@ async function seedListings(db: Db, storage: StorageService, sellers: Map<string
       viewCount: seed.views ?? 0,
       createdAt: published,
     });
+
+    if (seed.propertyVerified) {
+      // Justificatif fictif : un PDF d'une ligne dans l'espace privé, déjà accepté.
+      const key = `proofs/${propertyId}/${randomUUID()}.pdf`;
+      await storage.putPrivate(key, Buffer.from(["%PDF-1.4", "% Justificatif fictif de démonstration Immobile", "%%EOF", ""].join("\n")));
+      await db.insert(schema.ownershipProofs).values({
+        propertyId,
+        docType: "land_title",
+        storageKey: key,
+        status: "approved",
+        verifiedBy: sellers.get("moderateur") ?? null,
+        verifiedAt: published,
+      });
+    }
 
     for (const [position, name] of seed.photos.entries()) {
       const { variants, phash } = await photo(name);
