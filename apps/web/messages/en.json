@@ -506,13 +506,25 @@
     "activate": {
       "title": "List your properties on Immobile",
       "text": "Switch on seller mode to publish listings to rent or for sale.",
-      "point1": "The team reviews your listing before its first publication.",
-      "point2": "Your contact details stay hidden: they are only shared once a visit is accepted.",
-      "point3": "Get your identity verified to publish more listings and reassure visitors.",
+      "point1": "The team checks your first listing before it goes online.",
+      "point2": "Your number is only shared after a visit you have accepted.",
+      "point3": "Get your identity verified to publish up to 50 listings and reassure visitors.",
       "sellerType": "You are",
       "businessName": "Agency or company name",
       "submit": "Switch on seller mode",
-      "submitting": "Switching on…"
+      "submitting": "Switching on…",
+      "point1Title": "Reviewed before publication. ",
+      "point2Title": "Contact details protected. ",
+      "point3Title": "More visibility once verified. ",
+      "typeHelp": {
+        "individual": "You rent out or sell your own property.",
+        "agent": "You offer your clients’ properties, with their written mandate.",
+        "agency": "You publish on behalf of an estate agency.",
+        "developer": "You market new-build developments."
+      },
+      "businessNameHelp": "Shown on your listings instead of your name.",
+      "error": "Activation failed. Check your connection and try again.",
+      "free": "Free, no commitment: no payment goes through Immobile."
     },
     "status": {
       "draft": "Draft",

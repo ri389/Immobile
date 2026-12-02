@@ -506,13 +506,25 @@
     "activate": {
       "title": "Publiez vos biens sur Immobile",
       "text": "Activez le mode vendeur pour déposer des annonces de location ou de vente.",
-      "point1": "Votre annonce est relue par l’équipe avant sa première publication.",
-      "point2": "Vos coordonnées restent masquées : elles ne sont partagées qu’après une visite acceptée.",
-      "point3": "Faites vérifier votre identité pour publier davantage d’annonces et rassurer les visiteurs.",
+      "point1": "L’équipe vérifie votre première annonce avant sa mise en ligne.",
+      "point2": "Votre numéro n’est partagé qu’après une visite que vous avez acceptée.",
+      "point3": "Faites vérifier votre identité pour publier jusqu’à 50 annonces et rassurer les visiteurs.",
       "sellerType": "Vous êtes",
       "businessName": "Nom de l’agence ou de l’entreprise",
       "submit": "Activer le mode vendeur",
-      "submitting": "Activation…"
+      "submitting": "Activation…",
+      "point1Title": "Relue avant publication. ",
+      "point2Title": "Coordonnées protégées. ",
+      "point3Title": "Plus de visibilité une fois vérifié. ",
+      "typeHelp": {
+        "individual": "Vous louez ou vendez votre propre bien.",
+        "agent": "Vous proposez les biens de vos clients, avec leur mandat écrit.",
+        "agency": "Vous publiez au nom d’une agence immobilière.",
+        "developer": "Vous commercialisez des programmes neufs."
+      },
+      "businessNameHelp": "Affiché sur vos annonces à la place de votre nom.",
+      "error": "L’activation n’a pas abouti. Vérifiez votre connexion puis réessayez.",
+      "free": "Gratuit et sans engagement : aucun paiement ne passe par Immobile."
     },
     "status": {
       "draft": "Brouillon",
