@@ -1844,6 +1844,7 @@ img {
 }
 .map-around-me {
   position: absolute;
+  z-index: 2;
   right: 16px;
   top: 16px;
   display: inline-flex;
@@ -1889,9 +1890,10 @@ img {
 }
 .map-note {
   position: absolute;
-  left: 20px;
-  top: 20px;
-  right: 20px;
+  left: 16px;
+  top: 16px;
+  right: 170px;
+  z-index: 2;
   width: fit-content;
   background: var(--white);
   border-radius: 999px;

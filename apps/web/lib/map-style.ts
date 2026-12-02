@@ -8,6 +8,7 @@ import type { StyleSpecification } from "maplibre-gl";
  */
 export const TILES_PATH = process.env.NEXT_PUBLIC_MAP_TILES_URL ?? "/map/benin.pmtiles";
 const FONTS_PATH = "/map/fonts/{fontstack}/{range}.pbf";
+const WORKER_PATH = "/map/maplibre-gl-worker.mjs";
 
 /** Le Bénin entier, pour la vue par défaut et les limites de navigation. */
 export const BENIN_BOUNDS: [[number, number], [number, number]] = [
@@ -76,6 +77,8 @@ let protocolReady: Promise<void> | null = null;
 export async function loadMapLibre() {
   const [maplibre, { Protocol }] = await Promise.all([import("maplibre-gl"), import("pmtiles")]);
   protocolReady ??= Promise.resolve().then(() => {
+    // Worker servi par le site (scripts/copy-map-worker.mjs) : Next.js ne le livre pas lui-même.
+    maplibre.setWorkerUrl(`${window.location.origin}${WORKER_PATH}`);
     maplibre.addProtocol("pmtiles", new Protocol().tile);
   });
   await protocolReady;
