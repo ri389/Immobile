@@ -1,18 +1,24 @@
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 
-export function Brand({ className = "brand" }: { className?: string }) {
+/**
+ * Logo final « La Colonne » (Terre de barre). Le SVG garde une marge de 40 px
+ * autour du dessin : la classe .brand-logo compense ce retrait à gauche.
+ */
+export function Brand({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
   const t = useTranslations("Brand");
   return (
-    <Link className={className} href="/" aria-label={t("homeLabel")}>
-      <span className="brand-mark" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </span>
-      <span>
-        Immo<span className="brand-number">Bile</span>
-      </span>
+    <Link className={`brand ${className}`.trim()} href="/" aria-label={t("homeLabel")}>
+      <Image
+        className="brand-logo"
+        src={tone === "light" ? "/brand/immobile-logo-inverse.svg" : "/brand/immobile-logo.svg"}
+        alt="Immobile"
+        width={928}
+        height={180}
+        unoptimized
+        preload
+      />
     </Link>
   );
 }

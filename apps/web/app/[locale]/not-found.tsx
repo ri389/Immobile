@@ -6,19 +6,17 @@ import { Link } from "@/i18n/navigation";
 export default function NotFoundPage() {
   const t = useTranslations("NotFound");
   return (
-    <main>
+    <div className="listing-page">
       <SiteHeader />
-      <section className="search-page-hero">
-        <p className="section-kicker">404</p>
-        <h1>{t("title")}</h1>
+      <main className="wrap not-found">
+        <span className="kicker">404</span>
+        <h1 className="serif display">{t("title")}</h1>
         <p>{t("text")}</p>
-        <p>
-          <Link className="text-link" href="/">
-            {t("back")}
-          </Link>
-        </p>
-      </section>
-      <SiteFooter variant="compact" />
-    </main>
+        <Link className="btn btn-primary" href="/">
+          {t("back")}
+        </Link>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

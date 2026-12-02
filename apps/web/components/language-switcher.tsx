@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 
 /** Bascule FR / EN en restant sur la même page et avec les mêmes filtres. */
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const t = useTranslations("Header");
   const locale = useLocale();
   const pathname = usePathname();
@@ -15,12 +15,14 @@ export function LanguageSwitcher() {
 
   return (
     <Link
-      className="language-link"
+      className={`lang-switch ${className}`.trim()}
       href={{ pathname, query }}
       locale={otherLocale}
       hrefLang={otherLocale}
       aria-label={t("switchLanguage")}
     >
+      <b>{t("currentLocale")}</b>
+      <span aria-hidden="true">|</span>
       {t("otherLocale")}
     </Link>
   );

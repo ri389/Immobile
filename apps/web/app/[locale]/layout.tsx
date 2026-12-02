@@ -1,10 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Manrope } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { alternatesFor, SITE_URL } from "@/lib/site";
 import "../globals.css";
+
+/** Charte « Terre de barre » : Fraunces pour les titres, Manrope pour le texte. */
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-serif",
+  display: "swap",
+});
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+
+export const viewport: Viewport = {
+  themeColor: "#C9471D",
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -19,11 +34,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const t = await getTranslations({ locale, namespace: "Metadata" });
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t("title"), template: "%s | ImmoBile" },
+    title: { default: t("title"), template: "%s | Immobile" },
     description: t("description"),
     alternates: alternatesFor(locale),
     openGraph: {
-      siteName: "ImmoBile",
+      siteName: "Immobile",
       locale: locale === "fr" ? "fr_BJ" : "en_US",
       type: "website",
     },
@@ -36,7 +51,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
