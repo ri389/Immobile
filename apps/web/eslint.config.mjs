@@ -5,5 +5,6 @@ import nextTypescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  // public/map/ : fond de carte et worker MapLibre copiés, pas notre code.
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "public/map/**"]),
 ]);
