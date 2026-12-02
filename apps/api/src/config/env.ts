@@ -18,7 +18,7 @@ export const envSchema = z
     THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
     /** « console » affiche les e-mails dans le terminal ; « brevo » les envoie réellement. */
     MAIL_TRANSPORT: z.enum(["console", "brevo"]).default("console"),
-    BREVO_API_KEY: z.preprocess((value) => (value === "" ? undefined : value), z.string().min(1).optional()),
+    BREVO_API_KEY: z.string().min(1).optional(),
     MAIL_FROM_EMAIL: z.email().default("no-reply@immobile.bj"),
     MAIL_FROM_NAME: z.string().min(1).max(70).default("ImmoBile"),
     /** Durée de validité du lien de confirmation d'adresse, en heures. */
@@ -32,7 +32,9 @@ export const envSchema = z
 export type Env = z.infer<typeof envSchema>;
 
 export function parseEnv(source: Record<string, string | undefined>): Env {
-  const result = envSchema.safeParse(source);
+  // Une variable laissée vide (« CLE= ») compte comme absente : sa valeur par défaut s'applique.
+  const filled = Object.fromEntries(Object.entries(source).filter(([, value]) => value !== ""));
+  const result = envSchema.safeParse(filled);
   if (!result.success) {
     const details = result.error.issues
       .map((issue) => `  - ${issue.path.join(".") || "(racine)"} : ${issue.message}`)

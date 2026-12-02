@@ -22,6 +22,11 @@ describe("parseEnv", () => {
     expect(env.BREVO_API_KEY).toBeUndefined();
   });
 
+  it("applique la valeur par défaut d'une variable laissée vide", () => {
+    const env = parseEnv({ DATABASE_URL: "postgres://x", MAIL_FROM_EMAIL: "", PORT: "" });
+    expect(env).toMatchObject({ MAIL_FROM_EMAIL: "no-reply@immobile.bj", PORT: 4000 });
+  });
+
   it("exige la clé Brevo quand Brevo est choisi", () => {
     expect(() => parseEnv({ DATABASE_URL: "postgres://x", MAIL_TRANSPORT: "brevo" })).toThrow(
       /BREVO_API_KEY/,
