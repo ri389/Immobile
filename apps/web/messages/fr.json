@@ -11,7 +11,8 @@
     "forgotTitle": "Mot de passe oublié",
     "verifyTitle": "Confirmation de l’adresse e-mail",
     "termsTitle": "Conditions générales d’utilisation",
-    "privacyTitle": "Politique de confidentialité"
+    "privacyTitle": "Politique de confidentialité",
+    "resetTitle": "Nouveau mot de passe"
   },
   "Brand": {
     "homeLabel": "Accueil Immobile"
@@ -301,7 +302,12 @@
     "submit": "Envoyer le lien",
     "sentTitle": "Consultez vos e-mails",
     "sentText": "Si un compte Immobile est associé à <strong>{email}</strong>, vous recevrez un lien pour choisir un nouveau mot de passe. Il est valable 1 heure.",
-    "other": "Utiliser une autre adresse"
+    "other": "Utiliser une autre adresse",
+    "submitting": "Envoi en cours…",
+    "sentHelp": "Rien reçu après quelques minutes ? Regardez dans vos courriers indésirables. Vous pouvez demander 3 liens par heure.",
+    "errors": {
+      "invalidEmail": "Saisissez une adresse e-mail valide."
+    }
   },
   "Footer": {
     "tagline": "La recherche d’un bien commence par la confiance.",
@@ -358,5 +364,23 @@
     "manage": "Gérer les cookies",
     "currentAccepted": "Choix actuel : cookies facultatifs acceptés.",
     "currentRefused": "Choix actuel : cookies facultatifs refusés."
+  },
+  "ResetPassword": {
+    "checkingTitle": "Vérification du lien…",
+    "title": "Choisissez un nouveau mot de passe",
+    "text": "Au moins 10 caractères. Une phrase facile à retenir pour vous, mais difficile à deviner, fait un excellent mot de passe.",
+    "newPassword": "Nouveau mot de passe",
+    "submit": "Enregistrer le mot de passe",
+    "submitting": "Enregistrement…",
+    "signOutNotice": "Par sécurité, tous vos appareils seront déconnectés.",
+    "doneTitle": "Mot de passe modifié",
+    "doneText": "Votre nouveau mot de passe est enregistré et tous vos appareils ont été déconnectés. Vous pouvez maintenant vous reconnecter.",
+    "doneCta": "Se connecter",
+    "invalidTitle": "Lien expiré ou déjà utilisé",
+    "invalidText": "Ce lien de réinitialisation n’est plus valable : il ne sert qu’une fois et expire au bout d’une heure. Demandez-en un nouveau.",
+    "requestNew": "Recevoir un nouveau lien",
+    "errors": {
+      "tooShort": "Le mot de passe doit contenir au moins 10 caractères."
+    }
   }
 }

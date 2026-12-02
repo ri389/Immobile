@@ -71,6 +71,12 @@ export function signedIn(user: SessionUser) {
   setState({ status: "authenticated", user });
 }
 
+/** La session a été fermée côté serveur (ex. après un changement de mot de passe). */
+export function sessionEnded() {
+  loading = Promise.resolve();
+  setState({ status: "anonymous" });
+}
+
 export async function signOut() {
   await apiPost("/auth/logout", {});
   loading = Promise.resolve();

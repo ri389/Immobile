@@ -11,7 +11,8 @@
     "forgotTitle": "Forgot password",
     "verifyTitle": "Email address confirmation",
     "termsTitle": "Terms of use",
-    "privacyTitle": "Privacy policy"
+    "privacyTitle": "Privacy policy",
+    "resetTitle": "New password"
   },
   "Brand": {
     "homeLabel": "Immobile home"
@@ -301,7 +302,12 @@
     "submit": "Send the link",
     "sentTitle": "Check your email",
     "sentText": "If an Immobile account is linked to <strong>{email}</strong>, you will receive a link to choose a new password. It is valid for 1 hour.",
-    "other": "Use another address"
+    "other": "Use another address",
+    "submitting": "Sending…",
+    "sentHelp": "Nothing after a few minutes? Check your spam folder. You can request 3 links per hour.",
+    "errors": {
+      "invalidEmail": "Enter a valid email address."
+    }
   },
   "Footer": {
     "tagline": "Finding a home starts with trust.",
@@ -358,5 +364,23 @@
     "manage": "Manage cookies",
     "currentAccepted": "Current choice: optional cookies accepted.",
     "currentRefused": "Current choice: optional cookies refused."
+  },
+  "ResetPassword": {
+    "checkingTitle": "Checking your link…",
+    "title": "Choose a new password",
+    "text": "At least 10 characters. A sentence that is easy for you to remember but hard to guess makes an excellent password.",
+    "newPassword": "New password",
+    "submit": "Save the password",
+    "submitting": "Saving…",
+    "signOutNotice": "For your security, all your devices will be signed out.",
+    "doneTitle": "Password changed",
+    "doneText": "Your new password is saved and all your devices have been signed out. You can now sign in again.",
+    "doneCta": "Sign in",
+    "invalidTitle": "Link expired or already used",
+    "invalidText": "This reset link is no longer valid: it can only be used once and expires after one hour. Request a new one.",
+    "requestNew": "Get a new link",
+    "errors": {
+      "tooShort": "The password must be at least 10 characters long."
+    }
   }
 }

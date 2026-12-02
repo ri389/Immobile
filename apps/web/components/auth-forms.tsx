@@ -5,9 +5,11 @@ import {
   LOCALES,
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
+  forgotPasswordSchema,
   isLocale,
   loginSchema,
   registerSchema,
+  resetPasswordSchema,
   type Locale,
   type SessionUser,
 } from "@immobile/shared";
@@ -15,7 +17,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { apiPost, readPendingEmail, rememberPendingEmail } from "@/lib/api";
-import { signedIn } from "@/lib/session";
+import { sessionEnded, signedIn } from "@/lib/session";
 import { CheckIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "./icons";
 
 function Field({
@@ -486,11 +488,26 @@ export function VerifyEmailPanel({ token }: { token: string | null }) {
 export function ForgotPasswordForm() {
   const t = useTranslations("ForgotPassword");
   const tAuth = useTranslations("Auth");
+  const errorMessage = useApiErrorMessage();
   const [email, setEmail] = useState<string | null>(null);
+  const [state, setState] = useState<RequestState>({ kind: "idle" });
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setEmail(String(new FormData(event.currentTarget).get("email") ?? ""));
+    if (state.kind === "sending") return;
+    const parsed = forgotPasswordSchema.safeParse({ email: new FormData(event.currentTarget).get("email") });
+    if (!parsed.success) {
+      setState({ kind: "error", message: t("errors.invalidEmail") });
+      return;
+    }
+    setState({ kind: "sending" });
+    const result = await apiPost("/auth/forgot-password", parsed.data);
+    if (result.ok) {
+      setState({ kind: "idle" });
+      setEmail(parsed.data.email);
+    } else {
+      setState({ kind: "error", message: errorMessage(result) });
+    }
   }
 
   return (
@@ -505,8 +522,9 @@ export function ForgotPasswordForm() {
             <Field label={tAuth("email")} icon={<MailIcon />}>
               <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
             </Field>
-            <button type="submit" className="btn btn-primary btn-block">
-              {t("submit")}
+            <ErrorStatus message={state.kind === "error" ? state.message : undefined} />
+            <button type="submit" className="btn btn-primary btn-block" disabled={state.kind === "sending"}>
+              {state.kind === "sending" ? t("submitting") : t("submit")}
             </button>
           </form>
         </>
@@ -519,6 +537,7 @@ export function ForgotPasswordForm() {
             <h1 className="serif">{t("sentTitle")}</h1>
             <p>{t.rich("sentText", { email, strong: (chunks) => <strong>{chunks}</strong> })}</p>
           </div>
+          <p className="auth-help">{t("sentHelp")}</p>
           <button type="button" className="btn btn-outline btn-block" onClick={() => setEmail(null)}>
             {t("other")}
           </button>
@@ -527,6 +546,157 @@ export function ForgotPasswordForm() {
       <p className="auth-switch">
         <Link href="/connexion">{tAuth("backToLogin")}</Link>
       </p>
+    </>
+  );
+}
+
+type ResetState = "checking" | "form" | "invalid" | "done";
+
+/** Vérification du lien partagée entre les montages successifs (mode strict de React). */
+const resetChecks = new Map<string, Promise<boolean | null>>();
+
+function checkResetOnce(token: string): Promise<boolean | null> {
+  let pending = resetChecks.get(token);
+  if (!pending) {
+    pending = apiPost<{ valid: boolean }>("/auth/reset-password/check", { token }).then((result) =>
+      result.ok ? result.data.valid : result.status === 400 ? false : null,
+    );
+    resetChecks.set(token, pending);
+  }
+  return pending;
+}
+
+/** Page ouverte depuis le lien de l'e-mail : choix du nouveau mot de passe. */
+export function ResetPasswordPanel({ token }: { token: string | null }) {
+  const t = useTranslations("ResetPassword");
+  const tAuth = useTranslations("Auth");
+  const tRegister = useTranslations("Register");
+  const errorMessage = useApiErrorMessage();
+  const [view, setView] = useState<ResetState>(token ? "checking" : "invalid");
+  const [password, setPassword] = useState("");
+  const [rejected, setRejected] = useState(false);
+  const [state, setState] = useState<RequestState>({ kind: "idle" });
+  const strength = strengthOf(password);
+
+  useEffect(() => {
+    if (!token) return;
+    // Retire le jeton de la barre d'adresse (historique, partage d'écran, en-tête Referer).
+    window.history.replaceState(window.history.state, "", window.location.pathname);
+    let active = true;
+    void checkResetOnce(token).then((valid) => {
+      if (!active) return;
+      // Serveur injoignable : on montre quand même le formulaire, l'envoi signalera l'erreur.
+      setView(valid === false ? "invalid" : "form");
+    });
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!token || state.kind === "sending") return;
+    const parsed = resetPasswordSchema.safeParse({ token, password });
+    if (!parsed.success) {
+      setState({ kind: "error", message: t("errors.tooShort") });
+      return;
+    }
+    setState({ kind: "sending" });
+    setRejected(false);
+    const result = await apiPost("/auth/reset-password", parsed.data);
+    if (result.ok) {
+      sessionEnded();
+      setView("done");
+      return;
+    }
+    if (result.code === "invalid_or_expired_token") {
+      setView("invalid");
+    } else if (result.code === "password_too_common") {
+      setRejected(true);
+      setState({ kind: "error", message: tRegister("errors.commonPassword") });
+    } else {
+      setState({ kind: "error", message: errorMessage(result) });
+    }
+  }
+
+  if (view === "checking") {
+    return (
+      <div className="auth-heading" role="status" aria-live="polite">
+        <h1 className="serif">{t("checkingTitle")}</h1>
+      </div>
+    );
+  }
+
+  if (view === "invalid") {
+    return (
+      <>
+        <span className="auth-icon" aria-hidden="true">
+          <LockIcon size={28} />
+        </span>
+        <div className="auth-heading" role="status">
+          <h1 className="serif">{t("invalidTitle")}</h1>
+          <p>{t("invalidText")}</p>
+        </div>
+        <Link href="/mot-de-passe-oublie" className="btn btn-primary btn-block">
+          {t("requestNew")}
+        </Link>
+        <p className="auth-switch">
+          <Link href="/connexion">{tAuth("backToLogin")}</Link>
+        </p>
+      </>
+    );
+  }
+
+  if (view === "done") {
+    return (
+      <>
+        <span className="auth-icon" aria-hidden="true">
+          <CheckIcon size={28} />
+        </span>
+        <div className="auth-heading" role="status">
+          <h1 className="serif">{t("doneTitle")}</h1>
+          <p>{t("doneText")}</p>
+        </div>
+        <Link href="/connexion" className="btn btn-primary btn-block">
+          {t("doneCta")}
+        </Link>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className="auth-heading">
+        <h1 className="serif">{t("title")}</h1>
+        <p>{t("text")}</p>
+      </div>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <Field
+          label={t("newPassword")}
+          icon={<LockIcon />}
+          help={
+            <span className="strength" data-strength={strength}>
+              <span className="strength-bar" aria-hidden="true" />
+              {tRegister(`strength.${strength}`)}
+            </span>
+          }
+        >
+          <PasswordInput
+            autoComplete="new-password"
+            value={password}
+            invalid={rejected}
+            onChange={(value) => {
+              setPassword(value);
+              setRejected(false);
+            }}
+          />
+        </Field>
+        <ErrorStatus message={state.kind === "error" ? state.message : undefined} />
+        <button type="submit" className="btn btn-primary btn-block" disabled={state.kind === "sending"}>
+          {state.kind === "sending" ? t("submitting") : t("submit")}
+        </button>
+      </form>
+      <p className="auth-help">{t("signOutNotice")}</p>
     </>
   );
 }
