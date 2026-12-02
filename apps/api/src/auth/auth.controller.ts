@@ -19,9 +19,15 @@ import { ApiBody, ApiCookieAuth, ApiOperation, ApiResponse, ApiTags } from "@nes
 import { Throttle } from "@nestjs/throttler";
 import type { Request, Response } from "express";
 import {
+  forgotPasswordSchema,
   loginSchema,
   registerSchema,
+  resetPasswordSchema,
+  resetTokenSchema,
+  type ForgotPasswordInput,
   type LoginInput,
+  type ResetPasswordInput,
+  type ResetTokenInput,
   resendVerificationSchema,
   verifyEmailSchema,
   type RegisterInput,
@@ -34,6 +40,7 @@ import { EmailVerificationService } from "../email-tokens/email-verification.ser
 import { AccessGuard, CurrentAuth } from "./access.guard";
 import { AuthService } from "./auth.service";
 import { clearAuthCookies, REFRESH_COOKIE, readCookie, setAuthCookies } from "./cookies";
+import { PasswordResetService } from "./password-reset.service";
 import { SessionsService } from "./sessions.service";
 import type { AccessClaims } from "./tokens";
 
@@ -55,6 +62,7 @@ export class AuthController {
     private readonly auth: AuthService,
     private readonly verification: EmailVerificationService,
     private readonly sessions: SessionsService,
+    private readonly passwordReset: PasswordResetService,
   ) {}
 
   @Post("register")
@@ -224,5 +232,56 @@ export class AuthController {
       });
     }
     return { user };
+  }
+
+  @Post("forgot-password")
+  @HttpCode(HttpStatus.ACCEPTED)
+  @Throttle({ default: { limit: 10, ttl: HOUR_MS } })
+  @ApiOperation({ summary: "Recevoir un lien de réinitialisation (3 par heure et par compte)" })
+  @ApiBody({ schema: { example: { email: "afi@exemple.bj" } } })
+  @ApiResponse({ status: 202, description: "Message neutre, que le compte existe ou non." })
+  async forgotPassword(@Body(new ZodValidationPipe(forgotPasswordSchema)) body: ForgotPasswordInput) {
+    try {
+      await this.passwordReset.requestReset(body.email);
+    } catch (error) {
+      this.logger.error(`Échec de l'envoi du lien de réinitialisation : ${(error as Error).message}`);
+    }
+    return {
+      status: "check_inbox",
+      message: "Si un compte correspond à cette adresse, un lien de réinitialisation vient d'être envoyé.",
+    } as const;
+  }
+
+  @Post("reset-password/check")
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 30, ttl: HOUR_MS } })
+  @ApiOperation({ summary: "Vérifier qu'un lien de réinitialisation est encore utilisable (sans le consommer)" })
+  @ApiBody({ schema: { example: { token: "jeton-reçu-dans-le-lien" } } })
+  async checkResetToken(@Body(new ZodValidationPipe(resetTokenSchema)) body: ResetTokenInput) {
+    return { valid: await this.passwordReset.isTokenValid(body.token) };
+  }
+
+  @Post("reset-password")
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 20, ttl: HOUR_MS } })
+  @ApiOperation({ summary: "Choisir un nouveau mot de passe (déconnecte tous les appareils)" })
+  @ApiBody({ schema: { example: { token: "jeton-reçu-dans-le-lien", password: "un nouveau mot de passe" } } })
+  @ApiResponse({ status: 200, description: "Mot de passe changé." })
+  @ApiResponse({ status: 400, description: "invalid_or_expired_token ou password_too_common." })
+  async resetPassword(
+    @Body(new ZodValidationPipe(resetPasswordSchema)) body: ResetPasswordInput,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    if (!(await this.passwordReset.resetPassword(body.token, body.password))) {
+      throw new BadRequestException({
+        statusCode: 400,
+        error: "Bad Request",
+        code: "invalid_or_expired_token",
+        message: "Ce lien n'est plus valable. Demandez-en un nouveau.",
+      });
+    }
+    // Les sessions ont été révoquées : on efface aussi les cookies de ce navigateur.
+    clearAuthCookies(response, this.env);
+    return { status: "password_reset" } as const;
   }
 }

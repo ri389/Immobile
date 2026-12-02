@@ -198,6 +198,14 @@ export class SessionsService {
       .where(and(eq(sessions.id, sessionId), isNull(sessions.revokedAt)));
   }
 
+  /** Déconnecte tous les appareils d'un utilisateur (changement de mot de passe, compte compromis). */
+  async revokeAllForUser(userId: string) {
+    await this.db
+      .update(sessions)
+      .set({ revokedAt: sql`now()` })
+      .where(and(eq(sessions.userId, userId), isNull(sessions.revokedAt)));
+  }
+
   /** Déconnexion : révoque la session du cookie, si le jeton correspond bien à elle. */
   async revokeByToken(token: string | undefined) {
     const parsed = parseRefreshToken(token);

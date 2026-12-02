@@ -38,6 +38,22 @@ export class EmailTokensService {
     return token;
   }
 
+  /** Indique si un jeton est encore utilisable, sans le consommer (pour afficher le formulaire ou non). */
+  async isValid(token: string, purpose: EmailTokenPurpose): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: emailTokens.id })
+      .from(emailTokens)
+      .where(
+        and(
+          eq(emailTokens.tokenHash, hashEmailToken(token)),
+          eq(emailTokens.purpose, purpose),
+          isNull(emailTokens.usedAt),
+          gt(emailTokens.expiresAt, sql`now()`),
+        ),
+      );
+    return Boolean(row);
+  }
+
   /** Nombre de jetons émis depuis une date, pour plafonner les renvois. */
   async countIssuedSince(userId: string, purpose: EmailTokenPurpose, since: Date): Promise<number> {
     const [row] = await this.db

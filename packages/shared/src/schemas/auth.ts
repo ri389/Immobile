@@ -51,3 +51,19 @@ export interface SessionUser {
   locale: "fr" | "en";
   roles: string[];
 }
+
+export const forgotPasswordSchema = z.object({
+  email: emailSchema,
+});
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+
+/** Jeton reçu par e-mail (lien de réinitialisation). */
+export const resetTokenSchema = z.object({
+  token: z.string().trim().min(20).max(200),
+});
+export type ResetTokenInput = z.infer<typeof resetTokenSchema>;
+
+export const resetPasswordSchema = resetTokenSchema.extend({
+  password: passwordSchema,
+});
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

@@ -3,7 +3,22 @@ import type { Locale } from "@immobile/shared";
 import { ENV, type Env } from "../config/env";
 import { MAIL_TRANSPORT, type MailAddress, type MailTransport, type SentMail } from "./mail.types";
 import { accountLockedTemplate } from "./templates/account-locked";
+import { passwordChangedTemplate, resetPasswordTemplate } from "./templates/password";
 import { verifyEmailTemplate } from "./templates/verify-email";
+
+export interface ResetPasswordMail {
+  to: MailAddress;
+  displayName: string;
+  locale: Locale;
+  /** Jeton en clair, uniquement transmis dans le lien. */
+  token: string;
+}
+
+export interface PasswordChangedMail {
+  to: MailAddress;
+  displayName: string;
+  locale: Locale;
+}
 
 export interface AccountLockedMail {
   to: MailAddress;
@@ -50,6 +65,33 @@ export class MailService {
     });
     const sent = await this.transport.send({ to: mail.to, ...content, tags: ["signup"] }, this.from);
     this.logger.log(`E-mail de confirmation envoyé (${sent.messageId}).`);
+    return sent;
+  }
+
+  async sendResetPassword(mail: ResetPasswordMail): Promise<SentMail> {
+    const content = resetPasswordTemplate({
+      locale: mail.locale,
+      displayName: mail.displayName,
+      link: this.siteLink(mail.locale, "/mot-de-passe-oublie/nouveau", { token: mail.token }),
+      ttlMinutes: this.env.RESET_PASSWORD_TTL_MINUTES,
+    });
+    const sent = await this.transport.send({ to: mail.to, ...content, tags: ["password-reset"] }, this.from);
+    this.logger.log(`Lien de réinitialisation envoyé (${sent.messageId}).`);
+    return sent;
+  }
+
+  /** Confirmation de sécurité après un changement de mot de passe. */
+  async sendPasswordChanged(mail: PasswordChangedMail): Promise<SentMail> {
+    const content = passwordChangedTemplate({
+      locale: mail.locale,
+      displayName: mail.displayName,
+      link: this.siteLink(mail.locale, "/mot-de-passe-oublie"),
+    });
+    const sent = await this.transport.send(
+      { to: mail.to, ...content, tags: ["security", "password-changed"] },
+      this.from,
+    );
+    this.logger.log(`Confirmation de changement de mot de passe envoyée (${sent.messageId}).`);
     return sent;
   }
 

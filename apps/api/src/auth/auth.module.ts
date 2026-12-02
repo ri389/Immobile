@@ -3,12 +3,13 @@ import { EmailTokensModule } from "../email-tokens/email-tokens.module";
 import { AuthController } from "./auth.controller";
 import { AccessGuard } from "./access.guard";
 import { AuthService } from "./auth.service";
+import { PasswordResetService } from "./password-reset.service";
 import { SessionsService } from "./sessions.service";
 
 @Module({
   imports: [EmailTokensModule],
   controllers: [AuthController],
-  providers: [AuthService, SessionsService, AccessGuard],
+  providers: [AuthService, SessionsService, PasswordResetService, AccessGuard],
   exports: [SessionsService, AccessGuard],
 })
 export class AuthModule {}

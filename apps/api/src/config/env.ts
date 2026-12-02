@@ -23,6 +23,8 @@ export const envSchema = z
     MAIL_FROM_NAME: z.string().min(1).max(70).default("ImmoBile"),
     /** Durée de validité du lien de confirmation d'adresse, en heures. */
     EMAIL_VERIFY_TTL_HOURS: z.coerce.number().int().positive().default(24),
+    /** Durée de validité du lien de réinitialisation du mot de passe, en minutes (section 7.1 : 1 h). */
+    RESET_PASSWORD_TTL_MINUTES: z.coerce.number().int().positive().default(60),
     /**
      * Secret de signature des jetons d'accès (32 caractères minimum).
      * Obligatoire en production ; en développement, une valeur fixe sert par défaut.
