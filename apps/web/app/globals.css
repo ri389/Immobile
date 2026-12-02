@@ -651,6 +651,220 @@ img {
 .footer-soon {
   opacity: 0.8;
 }
+/* Bouton présenté comme un lien du pied de page (« Gérer les cookies »). */
+.footer-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.footer-link-button:hover {
+  color: var(--clay-dark);
+}
+
+/* ==========================================================================
+   Pages légales : conditions d'utilisation, confidentialité
+   ========================================================================== */
+.legal {
+  padding-top: 72px;
+  padding-bottom: 120px;
+}
+.legal .display {
+  margin: 12px 0 8px;
+}
+.legal-meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+.legal-draft {
+  margin: 20px 0;
+  max-width: 760px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+}
+.legal-intro {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.legal-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 760px);
+  gap: 56px;
+  margin-top: 48px;
+  align-items: start;
+}
+.legal-toc {
+  position: sticky;
+  top: 24px;
+  font-size: 14px;
+}
+.legal-toc strong {
+  display: block;
+  margin-bottom: 12px;
+}
+.legal-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.legal-toc a {
+  color: var(--ink-2);
+}
+.legal-toc a:hover {
+  color: var(--clay-dark);
+}
+.legal-body section {
+  scroll-margin-top: 24px;
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-body section:last-child {
+  border-bottom: 0;
+}
+.legal-body h2 {
+  font-size: 26px;
+  margin: 0 0 16px;
+}
+.legal-body h3 {
+  font-size: 17px;
+  margin: 20px 0 8px;
+}
+.legal-body p,
+.legal-body li {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.legal-body p {
+  margin: 0 0 12px;
+}
+.legal-body ul {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+}
+.legal-todo {
+  background: var(--sand);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.legal-table {
+  overflow-x: auto;
+  margin: 8px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.legal-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.legal-table th,
+.legal-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-table th {
+  background: var(--cream-2);
+  font-weight: 700;
+}
+.legal-table tr:last-child td {
+  border-bottom: 0;
+}
+@media (max-width: 900px) {
+  .legal-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .legal-toc {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   Bandeau cookies : « Tout refuser » et « Tout accepter » strictement identiques
+   ========================================================================== */
+.cookie-banner {
+  position: fixed;
+  z-index: 50;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  margin: 0 auto;
+  max-width: 920px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -30px rgba(36, 16, 10, 0.55);
+}
+.cookie-banner:focus {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+.cookie-banner h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.cookie-banner p {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cookie-banner a {
+  color: var(--clay-dark);
+  font-weight: 700;
+}
+.cookie-banner-current {
+  font-weight: 600;
+}
+.cookie-banner-actions {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cookie-choice {
+  min-width: 150px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+}
+.cookie-choice:hover {
+  background: var(--night);
+}
+@media (max-width: 760px) {
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px;
+  }
+  .cookie-choice {
+    min-width: 0;
+  }
+}
 .site-footer-bottom {
   padding-bottom: 32px;
   display: flex;

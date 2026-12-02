@@ -9,7 +9,9 @@
     "registerTitle": "Créer un compte",
     "confirmTitle": "Confirmez votre e-mail",
     "forgotTitle": "Mot de passe oublié",
-    "verifyTitle": "Confirmation de l’adresse e-mail"
+    "verifyTitle": "Confirmation de l’adresse e-mail",
+    "termsTitle": "Conditions générales d’utilisation",
+    "privacyTitle": "Politique de confidentialité"
   },
   "Brand": {
     "homeLabel": "Accueil Immobile"
@@ -311,9 +313,10 @@
     "report": "Signaler une annonce",
     "about": "À propos",
     "contact": "Contact",
-    "terms": "Conditions",
+    "terms": "Conditions d’utilisation",
     "legal": "© Immobile · Bénin · Version de démonstration",
-    "photoCredit": "Photos : Unsplash (licence libre)"
+    "photoCredit": "Photos : Unsplash (licence libre)",
+    "privacy": "Confidentialité"
   },
   "NotFound": {
     "title": "Cette page n’existe pas",
@@ -339,5 +342,21 @@
       "text": "Le serveur ne répond pas. Votre lien reste valable : réessayez dans un instant.",
       "cta": "Réessayer"
     }
+  },
+  "Legal": {
+    "kicker": "Informations légales",
+    "version": "Version {version} · mise à jour en {date}",
+    "draft": "Version de travail : ce texte doit être relu par un juriste et complété (passages surlignés) avant la mise en ligne publique.",
+    "toc": "Sommaire"
+  },
+  "Cookies": {
+    "title": "Vos choix sur les cookies",
+    "text": "ImmoBile utilise des cookies indispensables à la connexion et au choix de la langue. Avec votre accord, nous mesurerions aussi la fréquentation du site, de façon anonyme. Refuser n’a aucune conséquence sur votre accès au service.",
+    "details": "En savoir plus dans la <link>politique de confidentialité</link>.",
+    "refuse": "Tout refuser",
+    "accept": "Tout accepter",
+    "manage": "Gérer les cookies",
+    "currentAccepted": "Choix actuel : cookies facultatifs acceptés.",
+    "currentRefused": "Choix actuel : cookies facultatifs refusés."
   }
 }

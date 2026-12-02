@@ -9,7 +9,9 @@
     "registerTitle": "Create an account",
     "confirmTitle": "Confirm your email",
     "forgotTitle": "Forgot password",
-    "verifyTitle": "Email address confirmation"
+    "verifyTitle": "Email address confirmation",
+    "termsTitle": "Terms of use",
+    "privacyTitle": "Privacy policy"
   },
   "Brand": {
     "homeLabel": "Immobile home"
@@ -311,9 +313,10 @@
     "report": "Report a listing",
     "about": "About",
     "contact": "Contact",
-    "terms": "Terms",
+    "terms": "Terms of use",
     "legal": "© Immobile · Benin · Demonstration version",
-    "photoCredit": "Photos: Unsplash (free licence)"
+    "photoCredit": "Photos: Unsplash (free licence)",
+    "privacy": "Privacy"
   },
   "NotFound": {
     "title": "This page does not exist",
@@ -339,5 +342,21 @@
       "text": "The server isn’t responding. Your link is still valid: try again in a moment.",
       "cta": "Try again"
     }
+  },
+  "Legal": {
+    "kicker": "Legal information",
+    "version": "Version {version} · updated {date}",
+    "draft": "Working version: this text must be reviewed by a lawyer and completed (highlighted passages) before going live.",
+    "toc": "Contents"
+  },
+  "Cookies": {
+    "title": "Your cookie choices",
+    "text": "ImmoBile uses cookies that are essential for signing in and remembering your language. With your consent, we would also measure site traffic anonymously. Refusing has no effect on your access to the service.",
+    "details": "Learn more in the <link>privacy policy</link>.",
+    "refuse": "Refuse all",
+    "accept": "Accept all",
+    "manage": "Manage cookies",
+    "currentAccepted": "Current choice: optional cookies accepted.",
+    "currentRefused": "Current choice: optional cookies refused."
   }
 }

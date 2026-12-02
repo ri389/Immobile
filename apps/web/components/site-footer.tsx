@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Brand } from "./brand";
+import { CookieSettingsLink } from "./cookie-banner";
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
@@ -29,7 +30,9 @@ export function SiteFooter() {
             <strong>{t("company")}</strong>
             <span className="footer-soon">{t("about")}</span>
             <span className="footer-soon">{t("contact")}</span>
-            <span className="footer-soon">{t("terms")}</span>
+            <Link href="/cgu">{t("terms")}</Link>
+            <Link href="/confidentialite">{t("privacy")}</Link>
+            <CookieSettingsLink />
           </div>
         </div>
       </div>

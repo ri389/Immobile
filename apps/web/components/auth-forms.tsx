@@ -318,8 +318,16 @@ export function RegisterForm() {
           <input type="checkbox" name="terms" required />
           <span>
             {t.rich("terms", {
-              terms: (chunks) => <span className="inline-link">{chunks}</span>,
-              privacy: (chunks) => <span className="inline-link">{chunks}</span>,
+              terms: (chunks) => (
+                <Link className="inline-link" href="/cgu" target="_blank">
+                  {chunks}
+                </Link>
+              ),
+              privacy: (chunks) => (
+                <Link className="inline-link" href="/confidentialite" target="_blank">
+                  {chunks}
+                </Link>
+              ),
             })}
           </span>
         </label>

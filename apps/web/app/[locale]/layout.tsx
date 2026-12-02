@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { CookieBanner } from "@/components/cookie-banner";
 import { ScrollIndicator } from "@/components/scroll-indicator";
 import { routing } from "@/i18n/routing";
 import { alternatesFor, SITE_URL } from "@/lib/site";
@@ -54,7 +55,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <CookieBanner />
+        </NextIntlClientProvider>
         <ScrollIndicator />
       </body>
     </html>
