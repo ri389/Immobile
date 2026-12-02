@@ -67,3 +67,17 @@ export const resetPasswordSchema = resetTokenSchema.extend({
   password: passwordSchema,
 });
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+
+/** Appareil connecté, tel que l'API le renvoie au titulaire du compte (section 7.1, point 5). */
+export interface DeviceSession {
+  id: string;
+  /** Vrai pour l'appareil qui fait la requête. */
+  current: boolean;
+  userAgent: string | null;
+  ip: string | null;
+  /** Dates ISO : connexion, dernière activité connue (dernier renouvellement), expiration. */
+  createdAt: string;
+  lastActiveAt: string;
+  expiresAt: string;
+  remember: boolean;
+}

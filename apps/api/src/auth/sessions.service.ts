@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { Inject, Injectable, Logger } from "@nestjs/common";
-import type { SessionUser } from "@immobile/shared";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import type { DeviceSession, SessionUser } from "@immobile/shared";
+import { and, desc, eq, gt, isNull, ne, sql } from "drizzle-orm";
 import { authSecret, ENV, type Env } from "../config/env";
 import { DATABASE, type Database } from "../database/database.module";
 import { profiles, roles, sessions, userRoles, users } from "../database/schema";
@@ -196,6 +196,64 @@ export class SessionsService {
       .update(sessions)
       .set({ revokedAt: sql`now()` })
       .where(and(eq(sessions.id, sessionId), isNull(sessions.revokedAt)));
+  }
+
+  /**
+   * Le jeton d'accès reste valable jusqu'à 15 minutes après une déconnexion à distance :
+   * les actions sensibles vérifient en plus que la session est toujours ouverte.
+   */
+  async isActive(sessionId: string, userId: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: sessions.id })
+      .from(sessions)
+      .where(
+        and(
+          eq(sessions.id, sessionId),
+          eq(sessions.userId, userId),
+          isNull(sessions.revokedAt),
+          gt(sessions.expiresAt, sql`now()`),
+        ),
+      );
+    return Boolean(row);
+  }
+
+  /** Appareils où le compte est connecté : sessions ni révoquées ni expirées, la plus récente d'abord. */
+  async listForUser(userId: string, currentSessionId: string): Promise<DeviceSession[]> {
+    const rows = await this.db
+      .select()
+      .from(sessions)
+      .where(and(eq(sessions.userId, userId), isNull(sessions.revokedAt), gt(sessions.expiresAt, sql`now()`)))
+      .orderBy(desc(sql`coalesce(${sessions.rotatedAt}, ${sessions.createdAt})`));
+    return rows.map((row) => ({
+      id: row.id,
+      current: row.id === currentSessionId,
+      userAgent: row.userAgent,
+      ip: row.ip,
+      createdAt: row.createdAt.toISOString(),
+      lastActiveAt: (row.rotatedAt ?? row.createdAt).toISOString(),
+      expiresAt: row.expiresAt.toISOString(),
+      remember: row.remember,
+    }));
+  }
+
+  /** Déconnecte un appareil du titulaire. Renvoie false si la session n'est pas la sienne ou déjà fermée. */
+  async revokeOwn(userId: string, sessionId: string): Promise<boolean> {
+    const revoked = await this.db
+      .update(sessions)
+      .set({ revokedAt: sql`now()` })
+      .where(and(eq(sessions.id, sessionId), eq(sessions.userId, userId), isNull(sessions.revokedAt)))
+      .returning({ id: sessions.id });
+    return revoked.length > 0;
+  }
+
+  /** « Déconnecter les autres appareils » : garde uniquement la session en cours. */
+  async revokeOthers(userId: string, currentSessionId: string): Promise<number> {
+    const revoked = await this.db
+      .update(sessions)
+      .set({ revokedAt: sql`now()` })
+      .where(and(eq(sessions.userId, userId), ne(sessions.id, currentSessionId), isNull(sessions.revokedAt)))
+      .returning({ id: sessions.id });
+    return revoked.length;
   }
 
   /** Déconnecte tous les appareils d'un utilisateur (changement de mot de passe, compte compromis). */
