@@ -666,6 +666,131 @@ img {
 }
 
 /* ==========================================================================
+   Mon compte : sécurité et appareils connectés
+   ========================================================================== */
+.account-menu-link {
+  font-weight: 700;
+  color: var(--ink);
+}
+.account-menu-link:hover {
+  color: var(--clay-dark);
+}
+.account-page {
+  padding-top: 72px;
+  padding-bottom: 120px;
+  max-width: 920px;
+}
+.account-page .display {
+  margin: 12px 0 8px;
+}
+.account-intro {
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 680px;
+}
+.account-card {
+  margin-top: 32px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+.account-card h2 {
+  font-size: 24px;
+  margin: 0;
+}
+.devices-status {
+  color: var(--muted);
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.devices-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.device {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.device[data-current] {
+  border-color: var(--clay);
+  background: var(--cream);
+}
+.device-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--cream-2);
+  color: var(--clay-dark);
+}
+.device-name {
+  margin: 0 0 4px;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.device-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--clay);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.device-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.device-action {
+  height: 42px;
+  font-size: 14px;
+}
+.devices-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 8px;
+}
+.devices-footer p,
+.devices-footer-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  max-width: 480px;
+}
+@media (max-width: 640px) {
+  .account-card {
+    padding: 20px;
+  }
+  .device {
+    grid-template-columns: auto 1fr;
+  }
+  .device-action {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
    Pages légales : conditions d'utilisation, confidentialité
    ========================================================================== */
 .legal {

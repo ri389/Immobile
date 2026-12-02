@@ -1,4 +1,4 @@
-/** Adresse de l'API ImmoBile (ex. http://localhost:4000/api/v1). */
+/** Adresse de l'API Immobile (ex. http://localhost:4000/api/v1). */
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
 
 export type ApiResult<T> =
@@ -14,13 +14,25 @@ export type ApiResult<T> =
     };
 
 /** Envoie un corps JSON à l'API et renvoie un résultat typé, sans jamais lever d'exception. */
-export async function apiPost<T>(path: string, body: unknown): Promise<ApiResult<T>> {
+export function apiPost<T>(path: string, body: unknown): Promise<ApiResult<T>> {
+  return apiRequest<T>("POST", path, body);
+}
+
+/** Appel à l'API avec n'importe quelle méthode ; les cookies de session sont toujours envoyés. */
+export async function apiRequest<T>(
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  body?: unknown,
+): Promise<ApiResult<T>> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(body),
+      method,
+      headers: {
+        accept: "application/json",
+        ...(body === undefined ? {} : { "content-type": "application/json" }),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
       credentials: "include",
     });
   } catch {

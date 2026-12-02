@@ -210,7 +210,9 @@ export function LoginForm() {
 function safeNextPath(): string {
   const next = new URLSearchParams(window.location.search).get("next");
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/";
-  return next;
+  // Le routeur ajoute lui-même la langue : on retire un éventuel préfixe /fr ou /en.
+  const withoutLocale = next.replace(/^\/(fr|en)(?=\/|$)/, "");
+  return withoutLocale || "/";
 }
 
 export function RegisterForm() {

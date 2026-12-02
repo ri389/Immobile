@@ -38,9 +38,14 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   const name = session.user.displayName;
   if (variant === "mobile") {
     return (
-      <button type="button" className="btn btn-outline" onClick={handleSignOut} disabled={leaving}>
-        {t("signOut")}
-      </button>
+      <>
+        <Link className="btn btn-outline" href="/mon-compte/securite">
+          {t("security")}
+        </Link>
+        <button type="button" className="btn btn-outline" onClick={handleSignOut} disabled={leaving}>
+          {t("signOut")}
+        </button>
+      </>
     );
   }
   return (
@@ -51,6 +56,9 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
       </summary>
       <div className="account-menu-panel">
         <p className="account-menu-email">{session.user.email}</p>
+        <Link className="account-menu-link" href="/mon-compte/securite">
+          {t("security")}
+        </Link>
         <button type="button" className="btn btn-outline btn-block" onClick={handleSignOut} disabled={leaving}>
           {t("signOut")}
         </button>

@@ -2,7 +2,7 @@
 
 import type { SessionUser } from "@immobile/shared";
 import { useEffect, useSyncExternalStore } from "react";
-import { API_URL, apiPost } from "./api";
+import { API_URL, apiPost, apiRequest, type ApiResult } from "./api";
 
 /**
  * Session du visiteur, partagée par tous les composants de la page.
@@ -69,6 +69,31 @@ export function loadSession(): Promise<void> {
 export function signedIn(user: SessionUser) {
   loading = Promise.resolve();
   setState({ status: "authenticated", user });
+}
+
+/**
+ * Appel authentifié : si le jeton d'accès (15 min) a expiré, la session est renouvelée
+ * une fois puis l'appel est rejoué. Si elle ne peut pas l'être, le visiteur est déconnecté.
+ */
+export async function authedRequest<T>(
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  body?: unknown,
+): Promise<ApiResult<T>> {
+  const first = await apiRequest<T>(method, path, body);
+  if (first.ok || first.status !== 401 || first.code !== "unauthenticated") {
+    if (!first.ok && first.status === 401) sessionEnded();
+    return first;
+  }
+  const refreshed = await apiPost<{ user: SessionUser }>("/auth/refresh", {});
+  if (!refreshed.ok) {
+    sessionEnded();
+    return first;
+  }
+  signedIn(refreshed.data.user);
+  const retry = await apiRequest<T>(method, path, body);
+  if (!retry.ok && retry.status === 401) sessionEnded();
+  return retry;
 }
 
 /** La session a été fermée côté serveur (ex. après un changement de mot de passe). */

@@ -12,7 +12,8 @@
     "verifyTitle": "Confirmation de l’adresse e-mail",
     "termsTitle": "Conditions générales d’utilisation",
     "privacyTitle": "Politique de confidentialité",
-    "resetTitle": "Nouveau mot de passe"
+    "resetTitle": "Nouveau mot de passe",
+    "securityTitle": "Sécurité et appareils connectés"
   },
   "Brand": {
     "homeLabel": "Accueil Immobile"
@@ -33,7 +34,8 @@
     "currentLocale": "FR",
     "otherLocale": "EN",
     "signOut": "Se déconnecter",
-    "accountOf": "Compte de {name}"
+    "accountOf": "Compte de {name}",
+    "security": "Sécurité et appareils"
   },
   "SearchForm": {
     "transactionLabel": "Je souhaite",
@@ -257,7 +259,7 @@
       "invalidCredentials": "E-mail ou mot de passe incorrect.",
       "locked": "Trop de tentatives : par sécurité, la connexion est bloquée pendant {minutes} minutes. Un e-mail d’alerte a été envoyé au titulaire du compte.",
       "unverified": "Votre adresse n’est pas encore confirmée. Nous venons de vous renvoyer le lien : <link>vérifiez votre boîte mail</link>.",
-      "suspended": "Ce compte est suspendu. Si vous pensez qu’il s’agit d’une erreur, vous pouvez contester cette décision en écrivant à l’équipe ImmoBile depuis l’adresse du compte."
+      "suspended": "Ce compte est suspendu. Si vous pensez qu’il s’agit d’une erreur, vous pouvez contester cette décision en écrivant à l’équipe Immobile depuis l’adresse du compte."
     }
   },
   "Register": {
@@ -357,7 +359,7 @@
   },
   "Cookies": {
     "title": "Vos choix sur les cookies",
-    "text": "ImmoBile utilise des cookies indispensables à la connexion et au choix de la langue. Avec votre accord, nous mesurerions aussi la fréquentation du site, de façon anonyme. Refuser n’a aucune conséquence sur votre accès au service.",
+    "text": "Immobile utilise des cookies indispensables à la connexion et au choix de la langue. Avec votre accord, nous mesurerions aussi la fréquentation du site, de façon anonyme. Refuser n’a aucune conséquence sur votre accès au service.",
     "details": "En savoir plus dans la <link>politique de confidentialité</link>.",
     "refuse": "Tout refuser",
     "accept": "Tout accepter",
@@ -382,5 +384,29 @@
     "errors": {
       "tooShort": "Le mot de passe doit contenir au moins 10 caractères."
     }
+  },
+  "Devices": {
+    "kicker": "Mon compte",
+    "title": "Sécurité et appareils",
+    "intro": "Voici les appareils où votre compte est actuellement connecté. Si vous n’en reconnaissez pas un, déconnectez-le puis changez votre mot de passe.",
+    "sectionTitle": "Appareils connectés",
+    "loading": "Chargement de vos appareils…",
+    "error": "Impossible de charger vos appareils pour le moment.",
+    "retry": "Réessayer",
+    "browserOn": "{browser} sur {os}",
+    "unknownDevice": "Appareil inconnu",
+    "thisDevice": "Cet appareil",
+    "signedInAt": "Connecté le {date}",
+    "lastActive": "dernière activité le {date}",
+    "ip": "adresse IP {ip}",
+    "remembered": "Reste connecté jusqu’au {date}",
+    "shortSession": "Déconnecté à la fermeture du navigateur",
+    "revoke": "Déconnecter",
+    "signOutHere": "Se déconnecter",
+    "revokedOne": "L’appareil a été déconnecté. Il pourra encore consulter le site quelques minutes, sans pouvoir agir sur votre compte.",
+    "revokedOthers": "{count, plural, =0 {Aucun autre appareil n’était connecté.} one {# appareil a été déconnecté.} other {# appareils ont été déconnectés.}}",
+    "othersHelp": "Un appareil perdu, prêté ou que vous ne reconnaissez pas ? Déconnectez-les tous d’un coup : vous resterez connecté ici.",
+    "revokeOthers": "Déconnecter les autres appareils",
+    "onlyThis": "Votre compte n’est connecté sur aucun autre appareil."
   }
 }

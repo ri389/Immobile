@@ -12,7 +12,8 @@
     "verifyTitle": "Email address confirmation",
     "termsTitle": "Terms of use",
     "privacyTitle": "Privacy policy",
-    "resetTitle": "New password"
+    "resetTitle": "New password",
+    "securityTitle": "Security and signed-in devices"
   },
   "Brand": {
     "homeLabel": "Immobile home"
@@ -33,7 +34,8 @@
     "currentLocale": "EN",
     "otherLocale": "FR",
     "signOut": "Sign out",
-    "accountOf": "{name}’s account"
+    "accountOf": "{name}’s account",
+    "security": "Security and devices"
   },
   "SearchForm": {
     "transactionLabel": "I want to",
@@ -257,7 +259,7 @@
       "invalidCredentials": "Incorrect email or password.",
       "locked": "Too many attempts: for your security, sign-in is blocked for {minutes} minutes. A security alert has been emailed to the account holder.",
       "unverified": "Your address isn’t confirmed yet. We’ve just sent you the link again: <link>check your inbox</link>.",
-      "suspended": "This account is suspended. If you think this is a mistake, you can appeal by writing to the ImmoBile team from the account’s email address."
+      "suspended": "This account is suspended. If you think this is a mistake, you can appeal by writing to the Immobile team from the account’s email address."
     }
   },
   "Register": {
@@ -357,7 +359,7 @@
   },
   "Cookies": {
     "title": "Your cookie choices",
-    "text": "ImmoBile uses cookies that are essential for signing in and remembering your language. With your consent, we would also measure site traffic anonymously. Refusing has no effect on your access to the service.",
+    "text": "Immobile uses cookies that are essential for signing in and remembering your language. With your consent, we would also measure site traffic anonymously. Refusing has no effect on your access to the service.",
     "details": "Learn more in the <link>privacy policy</link>.",
     "refuse": "Refuse all",
     "accept": "Accept all",
@@ -382,5 +384,29 @@
     "errors": {
       "tooShort": "The password must be at least 10 characters long."
     }
+  },
+  "Devices": {
+    "kicker": "My account",
+    "title": "Security and devices",
+    "intro": "These are the devices where your account is currently signed in. If you don’t recognise one, sign it out, then change your password.",
+    "sectionTitle": "Signed-in devices",
+    "loading": "Loading your devices…",
+    "error": "We can’t load your devices right now.",
+    "retry": "Try again",
+    "browserOn": "{browser} on {os}",
+    "unknownDevice": "Unknown device",
+    "thisDevice": "This device",
+    "signedInAt": "Signed in on {date}",
+    "lastActive": "last active on {date}",
+    "ip": "IP address {ip}",
+    "remembered": "Stays signed in until {date}",
+    "shortSession": "Signed out when the browser closes",
+    "revoke": "Sign out",
+    "signOutHere": "Sign out",
+    "revokedOne": "The device has been signed out. It may still browse the site for a few minutes, but can no longer act on your account.",
+    "revokedOthers": "{count, plural, =0 {No other device was signed in.} one {# device has been signed out.} other {# devices have been signed out.}}",
+    "othersHelp": "A lost or borrowed device, or one you don’t recognise? Sign them all out at once: you’ll stay signed in here.",
+    "revokeOthers": "Sign out other devices",
+    "onlyThis": "Your account isn’t signed in on any other device."
   }
 }
