@@ -1,0 +1,5 @@
+{
+  // Même TypeScript que les commandes du projet (pnpm typecheck, 5.9), et non celui fourni avec VS Code.
+  "typescript.tsdk": "apps/api/node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
