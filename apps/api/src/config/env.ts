@@ -23,11 +23,35 @@ export const envSchema = z
     MAIL_FROM_NAME: z.string().min(1).max(70).default("ImmoBile"),
     /** Durée de validité du lien de confirmation d'adresse, en heures. */
     EMAIL_VERIFY_TTL_HOURS: z.coerce.number().int().positive().default(24),
+    /**
+     * Secret de signature des jetons d'accès (32 caractères minimum).
+     * Obligatoire en production ; en développement, une valeur fixe sert par défaut.
+     */
+    AUTH_SECRET: z.string().min(32).optional(),
+    /** Durée de vie du jeton d'accès, en minutes (section 17.1 : 15 minutes). */
+    ACCESS_TOKEN_TTL_MINUTES: z.coerce.number().int().positive().default(15),
+    /** Durée d'une session « Se souvenir de moi », en jours. */
+    SESSION_REMEMBER_DAYS: z.coerce.number().int().positive().default(30),
+    /** Durée d'une session sans « Se souvenir de moi », en heures. */
+    SESSION_SHORT_HOURS: z.coerce.number().int().positive().default(12),
+    /** Domaine des cookies (ex. « .immobile.bj » si le site et l'API sont sur deux sous-domaines). */
+    COOKIE_DOMAIN: z.string().min(1).optional(),
   })
   .refine((env) => env.MAIL_TRANSPORT !== "brevo" || env.BREVO_API_KEY, {
     path: ["BREVO_API_KEY"],
     message: "obligatoire quand MAIL_TRANSPORT=brevo.",
+  })
+  .refine((env) => env.NODE_ENV !== "production" || env.AUTH_SECRET, {
+    path: ["AUTH_SECRET"],
+    message: "obligatoire en production (32 caractères minimum).",
   });
+
+/** Secret de développement : ne protège rien, il évite seulement d'en configurer un en local. */
+export const DEV_AUTH_SECRET = "immobile-dev-secret-ne-pas-utiliser-en-production";
+
+export function authSecret(env: Env): string {
+  return env.AUTH_SECRET ?? DEV_AUTH_SECRET;
+}
 
 export type Env = z.infer<typeof envSchema>;
 

@@ -2,7 +2,16 @@ import { Inject, Injectable, Logger } from "@nestjs/common";
 import type { Locale } from "@immobile/shared";
 import { ENV, type Env } from "../config/env";
 import { MAIL_TRANSPORT, type MailAddress, type MailTransport, type SentMail } from "./mail.types";
+import { accountLockedTemplate } from "./templates/account-locked";
 import { verifyEmailTemplate } from "./templates/verify-email";
+
+export interface AccountLockedMail {
+  to: MailAddress;
+  displayName: string;
+  locale: Locale;
+  lockedMinutes: number;
+  failedAttempts: number;
+}
 
 export interface VerifyEmailMail {
   to: MailAddress;
@@ -41,6 +50,20 @@ export class MailService {
     });
     const sent = await this.transport.send({ to: mail.to, ...content, tags: ["signup"] }, this.from);
     this.logger.log(`E-mail de confirmation envoyé (${sent.messageId}).`);
+    return sent;
+  }
+
+  /** Alerte de sécurité après plusieurs échecs de connexion (RG-AUT-02). */
+  async sendAccountLocked(mail: AccountLockedMail): Promise<SentMail> {
+    const content = accountLockedTemplate({
+      locale: mail.locale,
+      displayName: mail.displayName,
+      link: this.siteLink(mail.locale, "/mot-de-passe-oublie"),
+      lockedMinutes: mail.lockedMinutes,
+      failedAttempts: mail.failedAttempts,
+    });
+    const sent = await this.transport.send({ to: mail.to, ...content, tags: ["security", "account-locked"] }, this.from);
+    this.logger.log(`Alerte de blocage envoyée (${sent.messageId}).`);
     return sent;
   }
 }

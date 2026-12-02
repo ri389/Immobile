@@ -29,6 +29,13 @@
       "when": 1796210606601,
       "tag": "0003_email_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796214612458,
+      "tag": "0004_session_rotation",
+      "breakpoints": true
     }
   ]
 }

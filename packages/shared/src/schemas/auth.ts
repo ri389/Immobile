@@ -34,3 +34,20 @@ export const resendVerificationSchema = z.object({
   email: emailSchema,
 });
 export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;
+
+export const loginSchema = z.object({
+  email: emailSchema,
+  /** Pas de longueur minimale ici : un ancien mot de passe plus court doit pouvoir être refusé proprement. */
+  password: z.string().min(1).max(PASSWORD_MAX_LENGTH),
+  remember: z.boolean().default(false),
+});
+export type LoginInput = z.infer<typeof loginSchema>;
+
+/** Utilisateur connecté, tel que renvoyé par l'API au site. */
+export interface SessionUser {
+  id: string;
+  email: string;
+  displayName: string;
+  locale: "fr" | "en";
+  roles: string[];
+}

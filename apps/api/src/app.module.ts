@@ -14,7 +14,11 @@ import { ZonesModule } from "./zones/zones.module";
     ConfigModule,
     ThrottlerModule.forRootAsync({
       inject: [ENV],
-      useFactory: (env: Env) => [{ ttl: env.THROTTLE_TTL_MS, limit: env.THROTTLE_LIMIT }],
+      useFactory: (env: Env) => ({
+        throttlers: [{ ttl: env.THROTTLE_TTL_MS, limit: env.THROTTLE_LIMIT }],
+        // Les tests automatisés enchaînent des dizaines de requêtes depuis la même adresse.
+        skipIf: () => env.NODE_ENV === "test",
+      }),
     }),
     DatabaseModule,
     MailModule,

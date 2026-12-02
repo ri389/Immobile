@@ -121,6 +121,14 @@ export const sessions = pgTable(
       .notNull()
       .references(() => users.id),
     refreshHash: text("refresh_hash").notNull(),
+    /**
+     * Empreinte précédente, acceptée quelques secondes après une rotation : deux onglets
+     * qui renouvellent en même temps ne sont pas pris pour un vol de jeton.
+     */
+    previousRefreshHash: text("previous_refresh_hash"),
+    rotatedAt: ts("rotated_at"),
+    /** « Se souvenir de moi » : détermine la durée de la session et du cookie. */
+    remember: boolean("remember").notNull().default(false),
     userAgent: text("user_agent"),
     ip: varchar("ip", { length: 45 }),
     createdAt: createdAt(),
