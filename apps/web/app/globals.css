@@ -510,6 +510,44 @@ img {
   font-weight: 700;
 }
 
+/* Menu du compte connecté */
+.account-menu {
+  position: relative;
+}
+.account-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+.account-menu summary::-webkit-details-marker {
+  display: none;
+}
+.account-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu-panel {
+  position: absolute;
+  right: 0;
+  top: 54px;
+  z-index: 20;
+  width: 260px;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 30px 60px -30px rgba(36, 16, 10, 0.6);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+.account-menu-email {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 /* Menu mobile (details/summary : fonctionne sans JavaScript) */
 .mobile-menu {
   display: none;

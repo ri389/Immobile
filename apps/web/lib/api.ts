@@ -4,7 +4,14 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000
 export type ApiResult<T> =
   | { ok: true; status: number; data: T }
   /** status 0 : l'API est injoignable (réseau, serveur arrêté). */
-  | { ok: false; status: number; code?: string; issues?: { path: string; message: string }[] };
+  | {
+      ok: false;
+      status: number;
+      code?: string;
+      issues?: { path: string; message: string }[];
+      /** Corps complet de l'erreur, pour les champs propres à une route (ex. retryAfterSeconds). */
+      body?: Record<string, unknown>;
+    };
 
 /** Envoie un corps JSON à l'API et renvoie un résultat typé, sans jamais lever d'exception. */
 export async function apiPost<T>(path: string, body: unknown): Promise<ApiResult<T>> {
@@ -26,6 +33,7 @@ export async function apiPost<T>(path: string, body: unknown): Promise<ApiResult
     status: response.status,
     code: typeof data.code === "string" ? data.code : undefined,
     issues: Array.isArray(data.issues) ? (data.issues as { path: string; message: string }[]) : undefined,
+    body: data,
   };
 }
 

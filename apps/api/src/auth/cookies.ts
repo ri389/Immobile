@@ -3,6 +3,11 @@ import type { Env } from "../config/env";
 
 export const ACCESS_COOKIE = "immobile_access";
 export const REFRESH_COOKIE = "immobile_refresh";
+/**
+ * Témoin lisible par le site (non HttpOnly, sans aucun secret) : il indique seulement
+ * qu'une session existe, pour éviter d'interroger l'API quand personne n'est connecté.
+ */
+export const SESSION_HINT_COOKIE = "immobile_session";
 /** Le jeton de renouvellement n'est envoyé qu'aux routes d'authentification. */
 const REFRESH_PATH = "/api/v1/auth";
 
@@ -51,10 +56,17 @@ export function setAuthCookies(
       // Sans « Se souvenir de moi », cookie de session : il disparaît à la fermeture du navigateur.
       ...(tokens.remember && tokens.refreshExpiresAt ? { expires: tokens.refreshExpiresAt } : {}),
     });
+    response.cookie(SESSION_HINT_COOKIE, "1", {
+      ...baseOptions(env),
+      httpOnly: false,
+      path: "/",
+      ...(tokens.remember && tokens.refreshExpiresAt ? { expires: tokens.refreshExpiresAt } : {}),
+    });
   }
 }
 
 export function clearAuthCookies(response: Response, env: Env) {
   response.clearCookie(ACCESS_COOKIE, { ...baseOptions(env), path: "/" });
   response.clearCookie(REFRESH_COOKIE, { ...baseOptions(env), path: REFRESH_PATH });
+  response.clearCookie(SESSION_HINT_COOKIE, { ...baseOptions(env), httpOnly: false, path: "/" });
 }

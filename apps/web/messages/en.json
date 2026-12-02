@@ -28,7 +28,9 @@
     "closeMenu": "Close menu",
     "switchLanguage": "Lire en français",
     "currentLocale": "EN",
-    "otherLocale": "FR"
+    "otherLocale": "FR",
+    "signOut": "Sign out",
+    "accountOf": "{name}’s account"
   },
   "SearchForm": {
     "transactionLabel": "I want to",
@@ -233,7 +235,6 @@
     "hidePassword": "Hide password",
     "backToLogin": "Back to sign in",
     "scamWarning": "Immobile will never ask for your password or for a payment by phone, SMS or WhatsApp.",
-    "demoNotice": "Demonstration: accounts will be connected to the API soon.",
     "errors": {
       "network": "We couldn’t reach the server. Check your connection and try again.",
       "rateLimit": "Too many attempts. Please wait a few minutes before trying again.",
@@ -247,7 +248,14 @@
     "remember": "Stay signed in on this device",
     "submit": "Sign in",
     "noAccount": "No account yet?",
-    "create": "Create an account"
+    "create": "Create an account",
+    "submitting": "Signing in…",
+    "errors": {
+      "invalidCredentials": "Incorrect email or password.",
+      "locked": "Too many attempts: for your security, sign-in is blocked for {minutes} minutes. A security alert has been emailed to the account holder.",
+      "unverified": "Your address isn’t confirmed yet. We’ve just sent you the link again: <link>check your inbox</link>.",
+      "suspended": "This account is suspended. If you think this is a mistake, you can appeal by writing to the ImmoBile team from the account’s email address."
+    }
   },
   "Register": {
     "title": "Create your account",

@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
+import { AccountLinks } from "./account-links";
 import { Brand } from "./brand";
 import { CloseIcon, MenuIcon } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
@@ -33,9 +34,7 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
           <Suspense>
             <LanguageSwitcher className="pill hide-sm" />
           </Suspense>
-          <Link className="pill pill-login hide-sm" href="/connexion">
-            {t("login")}
-          </Link>
+          <AccountLinks variant="header" />
           <Link className="pill pill-accent hide-md" href={{ pathname: "/", hash: "proprietaires" }}>
             {t("publish")}
           </Link>
@@ -47,9 +46,7 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
             <div className="mobile-menu-panel">
               <nav aria-label={t("mainNav")}>{links}</nav>
               <div className="mobile-menu-actions">
-                <Link className="btn btn-primary" href="/connexion">
-                  {t("login")}
-                </Link>
+                <AccountLinks variant="mobile" />
                 <Suspense>
                   <LanguageSwitcher className="btn btn-outline" />
                 </Suspense>

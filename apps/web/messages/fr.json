@@ -28,7 +28,9 @@
     "closeMenu": "Fermer le menu",
     "switchLanguage": "Read in English",
     "currentLocale": "FR",
-    "otherLocale": "EN"
+    "otherLocale": "EN",
+    "signOut": "Se déconnecter",
+    "accountOf": "Compte de {name}"
   },
   "SearchForm": {
     "transactionLabel": "Je souhaite",
@@ -233,7 +235,6 @@
     "hidePassword": "Masquer le mot de passe",
     "backToLogin": "Retour à la connexion",
     "scamWarning": "Immobile ne vous demandera jamais votre mot de passe ou un paiement par téléphone, SMS ou WhatsApp.",
-    "demoNotice": "Démonstration : les comptes seront reliés à l’API prochainement.",
     "errors": {
       "network": "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
       "rateLimit": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
@@ -247,7 +248,14 @@
     "remember": "Rester connecté sur cet appareil",
     "submit": "Se connecter",
     "noAccount": "Pas encore de compte ?",
-    "create": "Créer un compte"
+    "create": "Créer un compte",
+    "submitting": "Connexion…",
+    "errors": {
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "locked": "Trop de tentatives : par sécurité, la connexion est bloquée pendant {minutes} minutes. Un e-mail d’alerte a été envoyé au titulaire du compte.",
+      "unverified": "Votre adresse n’est pas encore confirmée. Nous venons de vous renvoyer le lien : <link>vérifiez votre boîte mail</link>.",
+      "suspended": "Ce compte est suspendu. Si vous pensez qu’il s’agit d’une erreur, vous pouvez contester cette décision en écrivant à l’équipe ImmoBile depuis l’adresse du compte."
+    }
   },
   "Register": {
     "title": "Créer votre compte",

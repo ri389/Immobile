@@ -5,7 +5,7 @@ import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppModule } from "../src/app.module";
 import { lockMinutesFor } from "../src/auth/auth.service";
-import { ACCESS_COOKIE, REFRESH_COOKIE } from "../src/auth/cookies";
+import { ACCESS_COOKIE, REFRESH_COOKIE, SESSION_HINT_COOKIE } from "../src/auth/cookies";
 import { hashPassword } from "../src/auth/password";
 import { loadEnv } from "../src/config/env";
 import { DATABASE, type Database } from "../src/database/database.module";
@@ -82,6 +82,9 @@ describe("Connexion (e2e)", () => {
     expect(cookieLine(response, REFRESH_COOKIE)).toMatch(/Path=\/api\/v1\/auth/);
     // Sans « Se souvenir de moi » : cookie de session, sans date d'expiration.
     expect(cookieLine(response, REFRESH_COOKIE)).not.toMatch(/Expires=/i);
+    // Le témoin de session est lisible par le site, mais ne contient aucun secret.
+    expect(cookieLine(response, SESSION_HINT_COOKIE)).not.toMatch(/HttpOnly/i);
+    expect(cookieValue(response, SESSION_HINT_COOKIE)).toBe("1");
 
     const access = cookieValue(response, ACCESS_COOKIE)!;
     const me = await api().get("/api/v1/auth/me").set("Cookie", `${ACCESS_COOKIE}=${access}`).expect(200);

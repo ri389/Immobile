@@ -6,13 +6,16 @@ import {
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   isLocale,
+  loginSchema,
   registerSchema,
   type Locale,
+  type SessionUser,
 } from "@immobile/shared";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { apiPost, readPendingEmail, rememberPendingEmail } from "@/lib/api";
+import { signedIn } from "@/lib/session";
 import { CheckIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "./icons";
 
 function Field({
@@ -45,11 +48,14 @@ function PasswordInput({
   onChange,
   autoComplete,
   invalid = false,
+  enforceMinLength = true,
 }: {
   value?: string;
   onChange?: (value: string) => void;
   autoComplete: string;
   invalid?: boolean;
+  /** À la connexion, la longueur n'est pas imposée : seule l'API juge le mot de passe. */
+  enforceMinLength?: boolean;
 }) {
   const t = useTranslations("Auth");
   const [visible, setVisible] = useState(false);
@@ -60,7 +66,7 @@ function PasswordInput({
         type={visible ? "text" : "password"}
         autoComplete={autoComplete}
         required
-        minLength={PASSWORD_MIN_LENGTH}
+        minLength={enforceMinLength ? PASSWORD_MIN_LENGTH : undefined}
         maxLength={PASSWORD_MAX_LENGTH}
         aria-invalid={invalid || undefined}
         value={value}
@@ -76,57 +82,6 @@ function PasswordInput({
       >
         {visible ? <EyeOffIcon /> : <EyeIcon />}
       </button>
-    </>
-  );
-}
-
-function DemoStatus({ show }: { show: boolean }) {
-  const t = useTranslations("Auth");
-  return show ? (
-    <p className="form-status" role="status">
-      {t("demoNotice")}
-    </p>
-  ) : null;
-}
-
-export function LoginForm() {
-  const t = useTranslations("Login");
-  const tAuth = useTranslations("Auth");
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
-
-  return (
-    <>
-      <div className="auth-heading">
-        <h1 className="serif">{t("title")}</h1>
-        <p>{t("subtitle")}</p>
-      </div>
-      <form className="auth-form" onSubmit={handleSubmit}>
-        <Field label={tAuth("email")} icon={<MailIcon />}>
-          <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
-        </Field>
-        <Field label={tAuth("password")} icon={<LockIcon />}>
-          <PasswordInput autoComplete="current-password" />
-        </Field>
-        <label className="checkbox">
-          <input type="checkbox" name="remember" defaultChecked />
-          {t("remember")}
-        </label>
-        <button type="submit" className="btn btn-primary btn-block">
-          {t("submit")}
-        </button>
-        <DemoStatus show={submitted} />
-      </form>
-      <p className="auth-forgot">
-        <Link href="/mot-de-passe-oublie">{t("forgot")}</Link>
-      </p>
-      <p className="auth-switch">
-        {t("noAccount")} <Link href="/inscription">{t("create")}</Link>
-      </p>
     </>
   );
 }
@@ -156,6 +111,104 @@ function ErrorStatus({ message }: { message?: string }) {
       {message}
     </p>
   ) : null;
+}
+
+export function LoginForm() {
+  const t = useTranslations("Login");
+  const tAuth = useTranslations("Auth");
+  const errorMessage = useApiErrorMessage();
+  const router = useRouter();
+  const [state, setState] = useState<RequestState | { kind: "unverified" }>({ kind: "idle" });
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (state.kind === "sending") return;
+    const form = new FormData(event.currentTarget);
+    const parsed = loginSchema.safeParse({
+      email: form.get("email"),
+      password: form.get("password"),
+      remember: form.get("remember") === "on",
+    });
+    if (!parsed.success) {
+      setState({ kind: "error", message: t("errors.invalidCredentials") });
+      return;
+    }
+
+    setState({ kind: "sending" });
+    const result = await apiPost<{ user: SessionUser }>("/auth/login", parsed.data);
+    if (result.ok) {
+      signedIn(result.data.user);
+      router.push(safeNextPath());
+      return;
+    }
+    switch (result.code) {
+      case "invalid_credentials":
+        setState({ kind: "error", message: t("errors.invalidCredentials") });
+        break;
+      case "account_locked": {
+        const seconds = Number(result.body?.retryAfterSeconds) || 15 * 60;
+        setState({ kind: "error", message: t("errors.locked", { minutes: Math.ceil(seconds / 60) }) });
+        break;
+      }
+      case "email_not_verified":
+        rememberPendingEmail(parsed.data.email);
+        setState({ kind: "unverified" });
+        break;
+      case "account_suspended":
+        setState({ kind: "error", message: t("errors.suspended") });
+        break;
+      default:
+        setState({ kind: "error", message: errorMessage(result) });
+    }
+  }
+
+  return (
+    <>
+      <div className="auth-heading">
+        <h1 className="serif">{t("title")}</h1>
+        <p>{t("subtitle")}</p>
+      </div>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <Field label={tAuth("email")} icon={<MailIcon />}>
+          <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
+        </Field>
+        <Field label={tAuth("password")} icon={<LockIcon />}>
+          <PasswordInput autoComplete="current-password" enforceMinLength={false} />
+        </Field>
+        <label className="checkbox">
+          <input type="checkbox" name="remember" defaultChecked />
+          {t("remember")}
+        </label>
+        <ErrorStatus message={state.kind === "error" ? state.message : undefined} />
+        {state.kind === "unverified" && (
+          <p className="form-status form-status-error" role="alert">
+            {t.rich("errors.unverified", {
+              link: (chunks) => <Link href="/inscription/confirmation">{chunks}</Link>,
+            })}
+          </p>
+        )}
+        <button type="submit" className="btn btn-primary btn-block" disabled={state.kind === "sending"}>
+          {state.kind === "sending" ? t("submitting") : t("submit")}
+        </button>
+      </form>
+      <p className="auth-forgot">
+        <Link href="/mot-de-passe-oublie">{t("forgot")}</Link>
+      </p>
+      <p className="auth-switch">
+        {t("noAccount")} <Link href="/inscription">{t("create")}</Link>
+      </p>
+    </>
+  );
+}
+
+/**
+ * Page à rouvrir après la connexion (?next=/recherche), limitée aux chemins internes
+ * pour qu'un lien piégé ne puisse pas renvoyer vers un autre site.
+ */
+function safeNextPath(): string {
+  const next = new URLSearchParams(window.location.search).get("next");
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/";
+  return next;
 }
 
 export function RegisterForm() {
