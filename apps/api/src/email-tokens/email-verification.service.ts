@@ -7,6 +7,8 @@ import { MailService } from "../mail/mail.service";
 import { EmailTokensService } from "./email-tokens.service";
 
 const HOUR_MS = 3_600_000;
+/** Envois du lien de confirmation autorisés par heure et par compte (inscription comprise). */
+export const RESEND_LIMIT_PER_HOUR = 3;
 
 /** Confirmation de l'adresse e-mail après l'inscription. */
 @Injectable()
@@ -41,6 +43,36 @@ export class EmailVerificationService {
       locale: user.locale,
       token,
     });
+  }
+
+  /**
+   * Renvoi demandé depuis le site, à partir de l'adresse saisie (section 7.1 : limité à 3 par heure).
+   * Ne révèle jamais si un compte existe : l'appelant répond toujours de la même façon.
+   * Renvoie true si un e-mail est réellement parti (utile aux journaux et aux tests).
+   */
+  async resendByEmail(email: string): Promise<boolean> {
+    const [user] = await this.db
+      .select({ id: users.id })
+      .from(users)
+      .where(
+        and(
+          eq(users.email, email.toLowerCase()),
+          eq(users.status, "pending"),
+          isNull(users.emailVerifiedAt),
+          isNull(users.deletedAt),
+        ),
+      );
+    if (!user) return false;
+
+    const sentLastHour = await this.tokens.countIssuedSince(
+      user.id,
+      "verify_email",
+      new Date(Date.now() - HOUR_MS),
+    );
+    if (sentLastHour >= RESEND_LIMIT_PER_HOUR) return false;
+
+    await this.sendVerification(user.id);
+    return true;
   }
 
   /** Valide le lien : confirme l'adresse et active un compte en attente. Renvoie false si le lien est invalide. */

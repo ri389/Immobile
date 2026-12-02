@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
 import type { EmailTokenPurpose } from "@immobile/shared";
-import { and, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, count, eq, gt, gte, isNull, sql } from "drizzle-orm";
 import { DATABASE, type Database } from "../database/database.module";
 import { emailTokens } from "../database/schema";
 
@@ -36,6 +36,21 @@ export class EmailTokensService {
       });
     });
     return token;
+  }
+
+  /** Nombre de jetons émis depuis une date, pour plafonner les renvois. */
+  async countIssuedSince(userId: string, purpose: EmailTokenPurpose, since: Date): Promise<number> {
+    const [row] = await this.db
+      .select({ total: count() })
+      .from(emailTokens)
+      .where(
+        and(
+          eq(emailTokens.userId, userId),
+          eq(emailTokens.purpose, purpose),
+          gte(emailTokens.createdAt, since),
+        ),
+      );
+    return row?.total ?? 0;
   }
 
   /**

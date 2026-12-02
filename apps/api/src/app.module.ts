@@ -1,10 +1,10 @@
 import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import { AuthModule } from "./auth/auth.module";
 import { ConfigModule } from "./config/config.module";
 import { ENV, type Env } from "./config/env";
 import { DatabaseModule } from "./database/database.module";
-import { EmailTokensModule } from "./email-tokens/email-tokens.module";
 import { HealthController } from "./health/health.controller";
 import { MailModule } from "./mail/mail.module";
 import { ZonesModule } from "./zones/zones.module";
@@ -18,7 +18,7 @@ import { ZonesModule } from "./zones/zones.module";
     }),
     DatabaseModule,
     MailModule,
-    EmailTokensModule,
+    AuthModule,
     ZonesModule,
   ],
   controllers: [HealthController],
