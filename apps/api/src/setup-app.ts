@@ -1,5 +1,7 @@
 import type { INestApplication } from "@nestjs/common";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { resolve } from "node:path";
+import express from "express";
 import helmet from "helmet";
 import type { Env } from "./config/env";
 
@@ -15,6 +17,21 @@ export function setupApp(app: INestApplication, env: Env) {
     }),
   );
   app.enableCors({ origin: env.WEB_ORIGIN, credentials: true });
+
+  // Photos publiques des annonces. En production, elles sont servies par le stockage objet (CDN).
+  app.use(
+    "/media",
+    express.static(resolve(env.STORAGE_DIR, "public"), {
+      immutable: true,
+      maxAge: "365d",
+      index: false,
+      fallthrough: false,
+      setHeaders: (response) => {
+        // Le site (autre origine) affiche ces images : helmet les réserverait sinon à l'API.
+        response.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+      },
+    }),
+  );
   app.enableShutdownHooks();
 
   if (env.SWAGGER_ENABLED) {

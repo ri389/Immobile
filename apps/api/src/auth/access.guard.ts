@@ -44,3 +44,10 @@ export const CurrentAuth = createParamDecorator(
   (_data: unknown, context: ExecutionContext): AccessClaims =>
     context.switchToHttp().getRequest<AuthenticatedRequest>().auth!,
 );
+
+/** Revendications si la requête porte un jeton d'accès valide, sinon null (routes publiques). */
+export async function optionalClaims(request: Request, env: Env): Promise<AccessClaims | null> {
+  const bearer = request.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
+  const token = bearer ?? readCookie(request, ACCESS_COOKIE);
+  return token ? verifyAccessToken(token, authSecret(env)) : null;
+}

@@ -36,6 +36,20 @@
       "when": 1796214612458,
       "tag": "0004_session_rotation",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796219567374,
+      "tag": "0005_listings_api",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796219754522,
+      "tag": "0006_listing_drafts",
+      "breakpoints": true
     }
   ]
 }

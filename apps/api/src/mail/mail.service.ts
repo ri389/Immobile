@@ -3,8 +3,17 @@ import type { Locale } from "@immobile/shared";
 import { ENV, type Env } from "../config/env";
 import { MAIL_TRANSPORT, type MailAddress, type MailTransport, type SentMail } from "./mail.types";
 import { accountLockedTemplate } from "./templates/account-locked";
+import { listingApprovedTemplate, listingRefusedTemplate, listingReminderTemplate } from "./templates/listing";
 import { passwordChangedTemplate, resetPasswordTemplate } from "./templates/password";
 import { verifyEmailTemplate } from "./templates/verify-email";
+
+/** Destinataire d'un e-mail lié à une annonce. */
+export interface ListingMailRecipient {
+  to: MailAddress;
+  displayName: string;
+  locale: Locale;
+  title: string;
+}
 
 export interface ResetPasswordMail {
   to: MailAddress;
@@ -93,6 +102,27 @@ export class MailService {
     );
     this.logger.log(`Confirmation de changement de mot de passe envoyée (${sent.messageId}).`);
     return sent;
+  }
+
+  /** Annonce validée par la modération (M11). */
+  async sendListingApproved(mail: ListingMailRecipient & { slug: string }): Promise<SentMail> {
+    const content = listingApprovedTemplate({ ...mail, link: this.siteLink(mail.locale, `/annonce/${mail.slug}`) });
+    return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-approved"] }, this.from);
+  }
+
+  /** Annonce refusée, avec le motif (M11). */
+  async sendListingRefused(mail: ListingMailRecipient & { listingId: string; reason: string }): Promise<SentMail> {
+    const content = listingRefusedTemplate({
+      ...mail,
+      link: this.siteLink(mail.locale, `/vendeur/annonces/${mail.listingId}`),
+    });
+    return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-refused"] }, this.from);
+  }
+
+  /** Rappel avant expiration, avec le lien « Toujours disponible » (RG-ANN-03). */
+  async sendListingReminder(mail: ListingMailRecipient & { days: number; confirmUrl: string }): Promise<SentMail> {
+    const content = listingReminderTemplate({ ...mail, link: mail.confirmUrl });
+    return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-expiry-reminder"] }, this.from);
   }
 
   /** Alerte de sécurité après plusieurs échecs de connexion (RG-AUT-02). */

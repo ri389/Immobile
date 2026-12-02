@@ -16,6 +16,12 @@ export const envSchema = z
     SWAGGER_ENABLED: booleanFromString.default(true),
     THROTTLE_LIMIT: z.coerce.number().int().positive().default(120),
     THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
+    /** Adresse publique de l'API, pour les liens signés vers les fichiers privés. */
+    API_PUBLIC_URL: z.url().default("http://localhost:4000/api/v1"),
+    /** Dossier des fichiers en local (développement) : sous-dossiers public/ et private/. */
+    STORAGE_DIR: z.string().min(1).default("storage"),
+    /** Adresse publique des photos (en local, servies par l'API sous /media). */
+    PUBLIC_MEDIA_URL: z.url().default("http://localhost:4000/media"),
     /** « console » affiche les e-mails dans le terminal ; « brevo » les envoie réellement. */
     MAIL_TRANSPORT: z.enum(["console", "brevo"]).default("console"),
     BREVO_API_KEY: z.string().min(1).optional(),

@@ -81,12 +81,16 @@ export const properties = pgTable(
     typeCode: varchar("type_code", { length: 40 })
       .notNull()
       .references(() => propertyTypes.code),
-    zoneId: uuid("zone_id")
-      .notNull()
-      .references(() => zones.id),
-    location: geographyPoint("location").notNull(),
+    /** Zone, position et repère peuvent manquer dans un brouillon ; la soumission les exige (M5). */
+    zoneId: uuid("zone_id").references(() => zones.id),
+    location: geographyPoint("location"),
+    /**
+     * Centre du cercle public (RG-CON-02), décalé une fois pour toutes de la position exacte.
+     * Un décalage recalculé à chaque affichage se moyennerait et révélerait l'adresse.
+     */
+    publicLocation: geographyPoint("public_location"),
     /** Repère textuel obligatoire, ex. « à 200 m de la pharmacie… » (M5). */
-    landmark: varchar("landmark", { length: 200 }).notNull(),
+    landmark: varchar("landmark", { length: 200 }),
     surfaceM2: numeric("surface_m2", { precision: 10, scale: 2, mode: "number" }),
     landSurfaceM2: numeric("land_surface_m2", { precision: 12, scale: 2, mode: "number" }),
     bedrooms: smallint("bedrooms"),
@@ -101,6 +105,7 @@ export const properties = pgTable(
   },
   (t) => [
     index("properties_location_gist").using("gist", t.location),
+    index("properties_public_location_gist").using("gist", t.publicLocation),
     index("properties_zone_idx").on(t.zoneId),
     index("properties_seller_idx").on(t.sellerId),
     check("properties_surface_ck", sql`${t.surfaceM2} IS NULL OR ${t.surfaceM2} > 0`),
@@ -139,7 +144,8 @@ export const listings = pgTable(
     transaction: transactionTypeEnum("transaction").notNull(),
     title: varchar("title", { length: 100 }).notNull(),
     description: text("description").notNull(),
-    priceXof: bigint("price_xof", { mode: "number" }).notNull(),
+    /** Absent seulement dans un brouillon. */
+    priceXof: bigint("price_xof", { mode: "number" }),
     rentPeriod: varchar("rent_period", { length: 10 }),
     advanceMonths: smallint("advance_months"),
     depositMonths: smallint("deposit_months"),
@@ -153,6 +159,12 @@ export const listings = pgTable(
     expiresAt: ts("expires_at"),
     /** Renseigné pour une annonce assistée (M16). */
     createdByStaffId: uuid("created_by_staff_id").references(() => users.id),
+    /** Dernier changement de statut ; sert notamment au délai d'affichage « louée / vendue » (RG-REC-04). */
+    statusChangedAt: ts("status_changed_at"),
+    /** Signaux pour la modération : doublon, prix inhabituel, photo réutilisée, mots suspects… */
+    reviewFlags: text("review_flags").array().notNull().default(sql`'{}'::text[]`),
+    /** Dernier rappel d'expiration envoyé (7 ou 3 jours avant), pour ne pas le répéter (RG-ANN-03). */
+    lastExpiryReminderDays: smallint("last_expiry_reminder_days"),
     viewCount: integer("view_count").notNull().default(0),
     trustScore: smallint("trust_score"),
     createdAt: createdAt(),
@@ -160,7 +172,7 @@ export const listings = pgTable(
     deletedAt: deletedAt(),
   },
   (t) => [
-    check("listings_price_ck", sql`${t.priceXof} > 0`),
+    check("listings_price_ck", sql`${t.priceXof} > 0 OR (${t.priceXof} IS NULL AND ${t.status} = 'draft')`),
     check("listings_agency_fee_ck", sql`${t.agencyFeeXof} IS NULL OR ${t.agencyFeeXof} >= 0`),
     check(
       "listings_title_length_ck",

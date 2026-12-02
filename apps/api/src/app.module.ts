@@ -6,7 +6,10 @@ import { ConfigModule } from "./config/config.module";
 import { ENV, type Env } from "./config/env";
 import { DatabaseModule } from "./database/database.module";
 import { HealthController } from "./health/health.controller";
+import { ListingsModule } from "./listings/listings.module";
 import { MailModule } from "./mail/mail.module";
+import { SettingsModule } from "./settings/settings.module";
+import { StorageModule } from "./storage/storage.module";
 import { ZonesModule } from "./zones/zones.module";
 
 @Module({
@@ -22,7 +25,10 @@ import { ZonesModule } from "./zones/zones.module";
     }),
     DatabaseModule,
     MailModule,
+    SettingsModule,
+    StorageModule,
     AuthModule,
+    ListingsModule,
     ZonesModule,
   ],
   controllers: [HealthController],
