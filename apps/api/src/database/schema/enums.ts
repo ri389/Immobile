@@ -4,6 +4,7 @@ import {
   BLOCKLIST_KINDS,
   CONSENT_KINDS,
   CONVERSATION_STATUSES,
+  EMAIL_TOKEN_PURPOSES,
   LISTING_EVENT_KINDS,
   LISTING_STATUSES,
   LOCALES,
@@ -61,3 +62,4 @@ export const appealStatusEnum = pgEnum("appeal_status", APPEAL_STATUSES);
 export const consentKindEnum = pgEnum("consent_kind", CONSENT_KINDS);
 export const listingEventKindEnum = pgEnum("listing_event_kind", LISTING_EVENT_KINDS);
 export const notificationCategoryEnum = pgEnum("notification_category", NOTIFICATION_CATEGORIES);
+export const emailTokenPurposeEnum = pgEnum("email_token_purpose", EMAIL_TOKEN_PURPOSES);

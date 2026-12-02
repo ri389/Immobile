@@ -151,3 +151,7 @@ export const NOTIFICATION_CATEGORIES = [
   "alert",
   "platform",
 ] as const;
+
+/** Usages des jetons envoyés par e-mail (confirmation d'adresse, réinitialisation). */
+export const EMAIL_TOKEN_PURPOSES = ["verify_email", "reset_password"] as const;
+export type EmailTokenPurpose = (typeof EMAIL_TOKEN_PURPOSES)[number];

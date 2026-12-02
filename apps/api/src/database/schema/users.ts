@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  char,
   check,
   index,
   pgTable,
@@ -12,7 +13,7 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 import { createdAt, deletedAt, id, ts, updatedAt, stampedAt } from "./columns";
-import { localeEnum, roleCodeEnum, sellerTypeEnum, userStatusEnum } from "./enums";
+import { emailTokenPurposeEnum, localeEnum, roleCodeEnum, sellerTypeEnum, userStatusEnum } from "./enums";
 import { zones } from "./catalog";
 
 /** Comptes (M1). L'e-mail est unique sans tenir compte de la casse (RG-AUT-03). */
@@ -127,4 +128,27 @@ export const sessions = pgTable(
     revokedAt: ts("revoked_at"),
   },
   (t) => [index("sessions_user_idx").on(t.userId), index("sessions_expires_idx").on(t.expiresAt)],
+);
+
+/**
+ * Jetons à usage unique envoyés par e-mail (confirmation d'adresse, mot de passe oublié).
+ * Seule l'empreinte SHA-256 est stockée : une fuite de la base ne donne aucun lien valide.
+ */
+export const emailTokens = pgTable(
+  "email_tokens",
+  {
+    id: id(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id),
+    purpose: emailTokenPurposeEnum("purpose").notNull(),
+    tokenHash: char("token_hash", { length: 64 }).notNull(),
+    createdAt: createdAt(),
+    expiresAt: ts("expires_at").notNull(),
+    usedAt: ts("used_at"),
+  },
+  (t) => [
+    uniqueIndex("email_tokens_hash_uq").on(t.tokenHash),
+    index("email_tokens_user_purpose_idx").on(t.userId, t.purpose),
+  ],
 );

@@ -15,4 +15,16 @@ describe("parseEnv", () => {
     const env = parseEnv({ DATABASE_URL: "postgresql://x", SWAGGER_ENABLED: "false" });
     expect(env.SWAGGER_ENABLED).toBe(false);
   });
+
+  it("envoie les e-mails dans la console par défaut", () => {
+    const env = parseEnv({ DATABASE_URL: "postgres://x", BREVO_API_KEY: "" });
+    expect(env).toMatchObject({ MAIL_TRANSPORT: "console", EMAIL_VERIFY_TTL_HOURS: 24 });
+    expect(env.BREVO_API_KEY).toBeUndefined();
+  });
+
+  it("exige la clé Brevo quand Brevo est choisi", () => {
+    expect(() => parseEnv({ DATABASE_URL: "postgres://x", MAIL_TRANSPORT: "brevo" })).toThrow(
+      /BREVO_API_KEY/,
+    );
+  });
 });
