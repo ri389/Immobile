@@ -8,7 +8,7 @@ import { ArrowRightIcon, LockIcon, SearchIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Link } from "@/i18n/navigation";
-import { demoListings } from "@/lib/demo-listings";
+import { featuredListings } from "@/lib/catalog";
 
 const CITIES = [
   { name: "Cotonou", hint: "cotonou" },
@@ -34,7 +34,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
   const tHeader = useTranslations("Header");
   const tCities = useTranslations("Cities");
   const tSearch = useTranslations("SearchForm");
-  const featured = demoListings.filter((listing) => listing.featured).slice(0, 3);
+  const featured = use(featuredListings());
 
   const pillars = [
     { n: "I.", title: t("pillar1Title"), text: t("pillar1Text") },
@@ -158,7 +158,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <div className="featured-grid">
             {featured.map((listing) => (
-              <FeaturedCard key={listing.slug} listing={listing} />
+              <FeaturedCard key={listing.id} listing={listing} />
             ))}
           </div>
           <p className="fine-print">{t("demoNotice")}</p>

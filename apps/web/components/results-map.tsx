@@ -13,7 +13,8 @@ export interface MapItem {
   price: string;
   shortPrice: string;
   unit: string;
-  photo: string;
+  /** Petite variante de la photo de couverture, si l'annonce en a une. */
+  photo: string | null;
   x: number;
   y: number;
 }
@@ -56,7 +57,7 @@ export function ResultsMap({ items }: { items: MapItem[] }) {
           </button>
           <Link href={`/annonce/${active.slug}`}>
             <div className="map-preview-photo">
-              <Image src={active.photo} alt="" fill sizes="240px" />
+              {active.photo && <Image src={active.photo} alt="" fill sizes="240px" unoptimized />}
             </div>
             <div className="map-preview-body">
               <strong>

@@ -70,6 +70,14 @@
       "furnished": "Furnished",
       "available": "Available",
       "seaView": "Sea view"
+    },
+    "perYear": "/ year",
+    "byYear": "per year",
+    "verifiedSeller": "Verified seller",
+    "status": {
+      "underOffer": "Under offer",
+      "rented": "Rented",
+      "sold": "Sold"
     }
   },
   "PropertyTypes": {
@@ -146,7 +154,7 @@
   },
   "Search": {
     "resultsKicker": "Search results",
-    "resultsTitle": "{count, plural, =0 {No properties} one {# property} other {# properties}} {transaction, select, rent {for rent} sale {for sale} other {}} {zone, select, all {in Benin} other {in {zone}}}",
+    "resultsTitle": "{count, plural, =0 {No properties} one {# property} other {# properties}}{transaction, select, rent { for rent} sale { for sale} other {}} {zone, select, all {in Benin} other {in {zone}}}",
     "sortLabel": "Sort by",
     "sortRelevance": "Relevance",
     "sortPriceAsc": "Price, low to high",
@@ -165,7 +173,13 @@
     "filters": "Filters",
     "clearFilters": "Clear filters",
     "showMap": "Map",
-    "showList": "List"
+    "showList": "List",
+    "unavailable": "Search is temporarily unavailable. Please try again in a moment.",
+    "pagination": "Result pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {count}",
+    "sortRecent": "Most recent"
   },
   "Map": {
     "label": "Results map",
@@ -183,10 +197,14 @@
       "bedrooms": "Bedrooms",
       "bathrooms": "Bathrooms",
       "surface": "Area",
-      "type": "Type"
+      "type": "Type",
+      "landSurface": "Plot",
+      "floor": "Floor",
+      "yearBuilt": "Built",
+      "condition": "Condition",
+      "furnished": "Furnished"
     },
     "about": "About this property",
-    "demoOffer": "Demonstration listing · fictitious offer.",
     "amenities": "Amenities",
     "checksTitle": "Immobile checks",
     "check1Title": "Owner’s identity",
@@ -209,7 +227,39 @@
     "phone": "Phone",
     "contactMasked": "Contact hidden",
     "maskedNote": "The seller’s contact details stay hidden until your visit is accepted.",
-    "requestVisit": "Request a visit"
+    "requestVisit": "Request a visit",
+    "groundFloor": "Ground floor",
+    "yes": "Yes",
+    "no": "No",
+    "conditions": {
+      "new": "New",
+      "good": "Good condition",
+      "to_refresh": "Needs refreshing",
+      "to_renovate": "Needs renovation"
+    },
+    "terms": {
+      "advance": "{count, plural, one {# month in advance} other {# months in advance}}",
+      "deposit": "{count, plural, one {# month deposit} other {# months deposit}}",
+      "agencyFee": "Agency fee: {amount}",
+      "noAgencyFee": "No agency fee"
+    },
+    "negotiable": "Price negotiable",
+    "unavailable": {
+      "rented": "This property has just been rented. The listing stays visible for a few days for information.",
+      "sold": "This property has just been sold. The listing stays visible for a few days for information.",
+      "other": "This listing is no longer available.",
+      "underOffer": "An offer is being considered for this property: you can still request a visit."
+    },
+    "publishedOn": "Published on {date}",
+    "confirmedOn": "availability confirmed on {date}",
+    "sellerTypes": {
+      "individual": "Private owner",
+      "agent": "Estate agent",
+      "agency": "Agency",
+      "developer": "Developer"
+    },
+    "memberSince": "Member since {date}",
+    "similarIn": "See properties in {zone}"
   },
   "Visit": {
     "chooseSlot": "Choose a visit slot",

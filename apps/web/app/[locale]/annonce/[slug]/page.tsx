@@ -1,32 +1,49 @@
-import { formatPriceXof, LOCALES, type Locale } from "@immobile/shared";
+import { DISPLAY_TIME_ZONE, formatPriceXof, type ListingDetail, type Locale } from "@immobile/shared";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CalendarIcon, CheckIcon, HeartIcon, LockIcon, PinIcon, ShareIcon, WarningIcon } from "@/components/icons";
+import { ListingImage } from "@/components/listing-image";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { VerifiedBadge } from "@/components/verified-badge";
+import { ViewTracker } from "@/components/view-tracker";
 import { VisitRequest } from "@/components/visit-request";
 import { Link } from "@/i18n/navigation";
-import { demoListings, findDemoListing, initials, photoUrl } from "@/lib/demo-listings";
+import { getListing, getReference, placeLabel, zoneName } from "@/lib/catalog";
 import { alternatesFor } from "@/lib/site";
 
-/** Nombre de photos annoncé tant que la galerie complète (M6) n'existe pas. */
-const PHOTO_COUNT = 12;
+/** Fiche lue une seule fois par rendu, pour les métadonnées comme pour la page. */
+async function load(slug: string): Promise<ListingDetail> {
+  const result = await getListing(slug);
+  if (!result.ok) notFound();
+  return result.data;
+}
 
-export function generateStaticParams() {
-  return LOCALES.flatMap((locale) => demoListings.map(({ slug }) => ({ locale, slug })));
+/** Initiales affichées dans la pastille du vendeur. */
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .replace(/[^\p{L}]/gu, "")
+    .slice(0, 2)
+    .toUpperCase();
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/annonce/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
-  const t = await getTranslations({ locale: locale as Locale, namespace: "Metadata" });
-  const listing = findDemoListing(slug);
+  const listing = await load(slug);
+  const description = listing.description.length > 160 ? `${listing.description.slice(0, 157)}…` : listing.description;
+  const image = listing.cover?.urls?.["1600"];
   return {
-    title: listing?.title[locale as Locale] ?? t("listingFallbackTitle"),
-    description: listing?.description[locale as Locale],
+    title: listing.title,
+    description,
     alternates: alternatesFor(locale as Locale, `/annonce/${slug}`),
+    // Image de couverture pour le partage WhatsApp (M4).
+    openGraph: { title: listing.title, description, ...(image ? { images: [{ url: image }] } : {}) },
+    // Une annonce qui n'est plus disponible reste consultable, mais n'est plus proposée aux moteurs.
+    ...(listing.available ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -34,45 +51,80 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
   const { locale: rawLocale, slug } = await params;
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
-  const listing = findDemoListing(slug);
-  if (!listing) notFound();
-
-  const [t, tListing, tTypes, tAmenities] = await Promise.all([
+  const [listing, reference, t, tListing] = await Promise.all([
+    load(slug),
+    getReference(locale),
     getTranslations("ListingPage"),
     getTranslations("Listing"),
-    getTranslations("PropertyTypes"),
-    getTranslations("Amenities"),
   ]);
-  const { property } = listing;
+
   const isRent = listing.transaction === "rent";
   const price = formatPriceXof(listing.priceXof, locale);
-  const [cover, ...gallery] = property.photos;
+  const unit = isRent ? (listing.rentPeriod === "year" ? tListing("byYear") : tListing("byMonth")) : tListing("salePrice");
+  const shortUnit = isRent ? (listing.rentPeriod === "year" ? tListing("perYear") : tListing("perMonth")) : tListing("salePrice");
+  const photos = listing.media.filter((media) => media.kind === "photo");
+  const [cover, ...gallery] = photos;
+  const thumbs = gallery.slice(0, 4);
+  const sellerVerified = listing.seller.verificationLevel >= 1;
+  const date = (iso: string | null) =>
+    iso ? new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { dateStyle: "long", timeZone: DISPLAY_TIME_ZONE }).format(new Date(iso)) : null;
+  const number = (value: number) => value.toLocaleString(locale === "en" ? "en-US" : "fr-FR");
+  const commune = listing.zonePath.find((zone) => zone.level === "commune");
 
   const facts = [
-    ...(property.bedrooms > 0 ? [{ label: t("facts.bedrooms"), value: String(property.bedrooms) }] : []),
-    ...(property.bathrooms > 0 ? [{ label: t("facts.bathrooms"), value: String(property.bathrooms) }] : []),
-    { label: t("facts.surface"), value: `${property.surfaceM2} m²` },
-    { label: t("facts.type"), value: tTypes(property.typeCode) },
-  ];
+    listing.bedrooms ? { label: t("facts.bedrooms"), value: String(listing.bedrooms) } : null,
+    listing.bathrooms ? { label: t("facts.bathrooms"), value: String(listing.bathrooms) } : null,
+    listing.surfaceM2 ? { label: t("facts.surface"), value: `${number(listing.surfaceM2)} m²` } : null,
+    listing.landSurfaceM2 ? { label: t("facts.landSurface"), value: `${number(listing.landSurfaceM2)} m²` } : null,
+    { label: t("facts.type"), value: reference.typeLabel(listing.typeCode) },
+    listing.floor !== null ? { label: t("facts.floor"), value: listing.floor === 0 ? t("groundFloor") : String(listing.floor) } : null,
+    listing.yearBuilt ? { label: t("facts.yearBuilt"), value: String(listing.yearBuilt) } : null,
+    listing.condition ? { label: t("facts.condition"), value: t(`conditions.${listing.condition}`) } : null,
+    listing.isFurnished !== null ? { label: t("facts.furnished"), value: listing.isFurnished ? t("yes") : t("no") } : null,
+  ].filter((fact): fact is { label: string; value: string } => fact !== null);
+
+  const terms = isRent
+    ? [
+        listing.advanceMonths ? t("terms.advance", { count: listing.advanceMonths }) : null,
+        listing.depositMonths ? t("terms.deposit", { count: listing.depositMonths }) : null,
+        listing.agencyFeeXof ? t("terms.agencyFee", { amount: formatPriceXof(listing.agencyFeeXof, locale) }) : t("terms.noAgencyFee"),
+      ].filter(Boolean)
+    : [];
+
   const checks = [
-    { title: t("check1Title"), text: t("check1Text") },
-    { title: t("check2Title"), text: t("check2Text") },
+    sellerVerified ? { title: t("check1Title"), text: t("check1Text") } : null,
+    listing.propertyVerified ? { title: t("check2Title"), text: t("check2Text") } : null,
     { title: t("check3Title"), text: t("check3Text") },
-  ];
+  ].filter((check): check is { title: string; text: string } => check !== null);
+
+  const statusNotice = !listing.available
+    ? listing.status === "closed"
+      ? isRent
+        ? t("unavailable.rented")
+        : t("unavailable.sold")
+      : t("unavailable.other")
+    : listing.status === "under_offer"
+      ? t("unavailable.underOffer")
+      : null;
 
   return (
     <div className="listing-page">
+      <ViewTracker listingId={listing.id} />
       <SiteHeader />
       <main className="wrap listing-main">
         <div className="listing-topbar">
           <nav aria-label={t("breadcrumb")} className="breadcrumb">
             <Link href="/recherche">{t("back")}</Link>
-            <span aria-hidden="true">·</span>
-            <span>{property.zone}</span>
+            {listing.zonePath
+              .filter((zone) => zone.level !== "department")
+              .map((zone) => (
+                <span key={zone.id} className="breadcrumb-zone">
+                  <span aria-hidden="true">›</span>
+                  <Link href={{ pathname: "/recherche", query: { zone: zone.slug } }}>{zoneName(zone, locale)}</Link>
+                </span>
+              ))}
             <span aria-hidden="true">›</span>
-            <span>{property.district}</span>
-            <span aria-hidden="true">›</span>
-            <span className="current">{tTypes(property.typeCode)}</span>
+            <span className="current">{reference.typeLabel(listing.typeCode)}</span>
           </nav>
           <div className="listing-actions">
             <button type="button" className="pill pill-outline">
@@ -86,22 +138,23 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
           </div>
         </div>
 
-        <div className="gallery">
+        {statusNotice && (
+          <p className="notice notice-warning listing-status-notice" role="status">
+            <WarningIcon />
+            <span>{statusNotice}</span>
+          </p>
+        )}
+
+        <div className={`gallery gallery-${Math.min(photos.length, 5)}`}>
           <div className="gallery-cover">
-            <Image
-              src={photoUrl(cover)}
-              alt={listing.title[locale]}
-              fill
-              sizes="(max-width: 760px) 100vw, 50vw"
-              preload
-            />
-            <span className="gallery-count show-sm">1 / {PHOTO_COUNT}</span>
+            <ListingImage media={cover} alt={listing.title} sizes="(max-width: 760px) 100vw, 50vw" priority />
+            {photos.length > 1 && <span className="gallery-count show-sm">1 / {photos.length}</span>}
           </div>
-          {gallery.map((photo, index) => (
-            <div className="gallery-thumb hide-sm" key={`${photo}-${index}`}>
-              <Image src={photoUrl(photo)} alt="" fill sizes="25vw" />
-              {index === gallery.length - 1 && (
-                <span className="gallery-more">{t("seeAllPhotos", { count: PHOTO_COUNT })}</span>
+          {thumbs.map((photo, index) => (
+            <div className="gallery-thumb hide-sm" key={photo.id}>
+              <ListingImage media={photo} alt={(locale === "en" ? photo.altEn : photo.altFr) ?? ""} sizes="25vw" />
+              {index === thumbs.length - 1 && photos.length > thumbs.length + 1 && (
+                <span className="gallery-more">{t("seeAllPhotos", { count: photos.length })}</span>
               )}
             </div>
           ))}
@@ -112,12 +165,19 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
             <div className="listing-intro">
               <div className="badges">
                 <span className="badge badge-dark">{isRent ? tListing("forRent") : tListing("forSale")}</span>
-                {listing.sellerVerified && <VerifiedBadge label={tListing("propertyVerified")} />}
+                {listing.propertyVerified && <VerifiedBadge label={tListing("propertyVerified")} />}
+                {!listing.propertyVerified && sellerVerified && <VerifiedBadge label={tListing("verifiedSeller")} />}
               </div>
-              <h1>{listing.title[locale]}</h1>
+              <h1>{listing.title}</h1>
               <p className="listing-place">
                 <PinIcon />
-                {property.district}, {property.zone} · {property.landmark[locale]}
+                {placeLabel(listing.zonePath, locale)} · {listing.landmark}
+              </p>
+              <p className="listing-dates">
+                {listing.publishedAt && t("publishedOn", { date: date(listing.publishedAt)! })}
+                {listing.confirmedAt && listing.confirmedAt !== listing.publishedAt && (
+                  <> · {t("confirmedOn", { date: date(listing.confirmedAt)! })}</>
+                )}
               </p>
             </div>
 
@@ -132,41 +192,41 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
 
             <section className="listing-section">
               <h2>{t("about")}</h2>
-              <p className="listing-description">{listing.description[locale]}</p>
-              <p className="fine-print">{t("demoOffer")}</p>
+              <p className="listing-description">{listing.description}</p>
             </section>
 
-            <section className="listing-section">
-              <h2>{t("amenities")}</h2>
-              <ul className="amenities">
-                {property.amenities.map((code) => (
-                  <li key={code}>
-                    <span className="amenity-check">
-                      <CheckIcon size={16} />
-                    </span>
-                    {tAmenities(code)}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {listing.amenities.length > 0 && (
+              <section className="listing-section">
+                <h2>{t("amenities")}</h2>
+                <ul className="amenities">
+                  {listing.amenities.map((code) => (
+                    <li key={code}>
+                      <span className="amenity-check">
+                        <CheckIcon size={16} />
+                      </span>
+                      {reference.amenityLabel(code)}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section className="listing-section">
               <h2>{t("checksTitle")}</h2>
-              {listing.sellerVerified ? (
-                <div className="checks">
-                  {checks.map((check) => (
-                    <div className="check" key={check.title}>
-                      <span className="check-dot">
-                        <CheckIcon />
-                      </span>
-                      <span>
-                        <strong>{check.title}</strong>
-                        <span>{check.text}</span>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
+              <div className="checks">
+                {checks.map((check) => (
+                  <div className="check" key={check.title}>
+                    <span className="check-dot">
+                      <CheckIcon />
+                    </span>
+                    <span>
+                      <strong>{check.title}</strong>
+                      <span>{check.text}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+              {!sellerVerified && (
                 <p className="notice notice-warning">
                   <WarningIcon />
                   <span>
@@ -209,21 +269,29 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
           <aside className="contact-card" id="visite">
             <div className="contact-price">
               <strong>{price}</strong>
-              <span>{isRent ? tListing("perMonth") : tListing("salePrice")}</span>
+              <span>{unit}</span>
             </div>
-            {isRent && <span className="contact-sub">{t("depositNote")}</span>}
+            {listing.negotiable && <span className="contact-sub">{t("negotiable")}</span>}
+            {terms.length > 0 && (
+              <ul className="contact-terms">
+                {terms.map((term) => (
+                  <li key={term}>{term}</li>
+                ))}
+              </ul>
+            )}
 
             <div className="seller">
-              <span className="seller-avatar">{initials(listing.sellerName)}</span>
+              <span className="seller-avatar">{initials(listing.seller.businessName ?? listing.seller.displayName)}</span>
               <span className="seller-info">
                 <strong>
-                  {listing.sellerName} · {t("owner")}
+                  {listing.seller.businessName ?? listing.seller.displayName} · {t(`sellerTypes.${listing.seller.sellerType}`)}
                 </strong>
-                {listing.sellerVerified ? (
+                {sellerVerified ? (
                   <VerifiedBadge label={t("identityVerified")} className="badge-plain" />
                 ) : (
                   <span className="seller-pending">{t("identityPending")}</span>
                 )}
+                <small className="seller-since">{t("memberSince", { date: date(listing.seller.memberSince)! })}</small>
               </span>
             </div>
 
@@ -235,7 +303,12 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
               <LockIcon size={20} />
             </div>
 
-            <VisitRequest sellerName={listing.sellerName} />
+            {listing.available && <VisitRequest sellerName={listing.seller.displayName} />}
+            {!listing.available && commune && (
+              <Link className="btn btn-primary btn-block" href={{ pathname: "/recherche", query: { zone: commune.slug, transaction: listing.transaction } }}>
+                {t("similarIn", { zone: zoneName(commune, locale) })}
+              </Link>
+            )}
 
             <p className="contact-note">
               <LockIcon size={16} />
@@ -246,16 +319,18 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
       </main>
 
       {/* Barre d'action fixe sur mobile (maquette PWA). */}
-      <div className="mobile-cta">
-        <span>
-          <strong>{price}</strong>
-          <small>{isRent ? tListing("byMonth") : tListing("salePrice")}</small>
-        </span>
-        <a className="btn btn-primary" href="#visite">
-          <CalendarIcon />
-          {t("requestVisit")}
-        </a>
-      </div>
+      {listing.available && (
+        <div className="mobile-cta">
+          <span>
+            <strong>{price}</strong>
+            <small>{shortUnit}</small>
+          </span>
+          <a className="btn btn-primary" href="#visite">
+            <CalendarIcon />
+            {t("requestVisit")}
+          </a>
+        </div>
+      )}
 
       <SiteFooter />
     </div>

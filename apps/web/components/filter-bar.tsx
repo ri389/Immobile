@@ -3,15 +3,13 @@
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
-import { SEARCHABLE_PROPERTY_TYPES } from "@/lib/demo-listings";
 import { toQuery } from "@/lib/search";
 import { ChevronDownIcon, ShieldCheckIcon } from "./icons";
 
 /** Filtres rapides sous la barre de recherche ; tout est reflété dans l'URL (RG-REC-03). */
-export function FilterBar() {
+export function FilterBar({ types }: { types: { code: string; label: string }[] }) {
   const t = useTranslations("Search");
   const tForm = useTranslations("SearchForm");
-  const tTypes = useTranslations("PropertyTypes");
   const router = useRouter();
   const searchParams = useSearchParams();
   const current = Object.fromEntries(searchParams.entries());
@@ -47,9 +45,9 @@ export function FilterBar() {
         <span className="visually-hidden">{tForm("propertyType")}</span>
         <select value={current.type ?? ""} onChange={(event) => apply({ type: event.target.value || undefined })}>
           <option value="">{t("allTypes")}</option>
-          {SEARCHABLE_PROPERTY_TYPES.map((code) => (
+          {types.map(({ code, label }) => (
             <option key={code} value={code}>
-              {tTypes(code)}
+              {label}
             </option>
           ))}
         </select>
@@ -111,6 +109,7 @@ export function SortSelect() {
         aria-label={t("sortLabel")}
       >
         <option value="relevance">{t("sortRelevance")}</option>
+        <option value="recent">{t("sortRecent")}</option>
         <option value="price_asc">{t("sortPriceAsc")}</option>
         <option value="price_desc">{t("sortPriceDesc")}</option>
       </select>

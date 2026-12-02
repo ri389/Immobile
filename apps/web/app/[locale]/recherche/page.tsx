@@ -1,18 +1,19 @@
-import { formatPriceXof, type Locale } from "@immobile/shared";
+import { formatPriceXof, type ListingCard as ListingCardData, type Locale } from "@immobile/shared";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { AccountLinks } from "@/components/account-links";
 import { Brand } from "@/components/brand";
 import { FilterBar, SortSelect } from "@/components/filter-bar";
-import { SearchIcon, WarningIcon } from "@/components/icons";
+import { ArrowLeftIcon, ArrowRightIcon, SearchIcon, WarningIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ListingCard } from "@/components/listing-card";
 import { ResultsLayout } from "@/components/results-layout";
 import { ResultsMap, type MapItem } from "@/components/results-map";
 import { SearchForm } from "@/components/search-form";
 import { Link } from "@/i18n/navigation";
-import { demoListings, photoUrl } from "@/lib/demo-listings";
-import { filterDemoListings, parseSearchParams } from "@/lib/search";
+import { getReference, placeLabel, searchListings } from "@/lib/catalog";
+import { parseSearchParams, toQuery } from "@/lib/search";
 import { alternatesFor } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/recherche">): Promise<Metadata> {
@@ -28,28 +29,49 @@ function shortPrice(amount: number, locale: Locale) {
   return `${nf.format(Math.round(amount / 1000))} k`;
 }
 
+/**
+ * Position des épingles sur la carte stylisée, en pourcentage du rectangle qui contient
+ * les résultats (positions publiques floutées). Remplacé par la carte MapLibre ensuite.
+ */
+function mapPositions(items: ListingCardData[]) {
+  const lats = items.map((item) => item.area.center.lat);
+  const lngs = items.map((item) => item.area.center.lng);
+  const [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
+  const scale = (value: number, min: number, max: number) => (max - min < 1e-6 ? 50 : ((value - min) / (max - min)) * 76 + 12);
+  return new Map(
+    items.map((item) => [
+      item.id,
+      { x: scale(item.area.center.lng, minLng, maxLng), y: 100 - scale(item.area.center.lat, minLat, maxLat) },
+    ]),
+  );
+}
+
 export default async function SearchPage({ params, searchParams }: PageProps<"/[locale]/recherche">) {
-  const [{ locale: rawLocale }, query] = await Promise.all([params, searchParams]);
+  const [{ locale: rawLocale }, rawQuery] = await Promise.all([params, searchParams]);
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
-  const [t, tHeader, tListing] = await Promise.all([
+  const parsed = parseSearchParams(rawQuery);
+  const [t, tListing, reference, result] = await Promise.all([
     getTranslations("Search"),
-    getTranslations("Header"),
     getTranslations("Listing"),
+    getReference(locale),
+    searchListings(parsed.query),
   ]);
 
-  const parsed = parseSearchParams(query);
-  const results = filterDemoListings(demoListings, parsed.criteria, { verifiedOnly: parsed.verifiedOnly });
-  const mapItems: MapItem[] = results.map((listing) => ({
+  const items = result.ok ? result.data.items : [];
+  const total = result.ok ? result.data.total : 0;
+  const page = parsed.criteria.page;
+  const pageCount = result.ok ? Math.max(1, Math.ceil(total / result.data.pageSize)) : 1;
+  const positions = mapPositions(items);
+  const mapItems: MapItem[] = items.map((listing) => ({
     slug: listing.slug,
-    title: listing.title[locale],
-    place: `${listing.property.district}, ${listing.property.zone}`,
+    title: listing.title,
+    place: placeLabel(listing.zonePath, locale),
     price: formatPriceXof(listing.priceXof, locale),
     shortPrice: shortPrice(listing.priceXof, locale),
-    unit: listing.transaction === "rent" ? tListing("perMonth") : "",
-    photo: photoUrl(listing.property.photos[0]),
-    x: listing.property.mapPosition.x,
-    y: listing.property.mapPosition.y,
+    unit: listing.transaction === "rent" ? (listing.rentPeriod === "year" ? tListing("perYear") : tListing("perMonth")) : "",
+    photo: listing.cover?.urls?.["320"] ?? null,
+    ...positions.get(listing.id)!,
   }));
 
   const list = (
@@ -59,7 +81,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
           <span className="results-kicker">{t("resultsKicker")}</span>
           <h1>
             {t("resultsTitle", {
-              count: results.length,
+              count: total,
               transaction: parsed.criteria.transaction ?? "any",
               zone: parsed.criteria.zone || "all",
             })}
@@ -80,26 +102,56 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
           <span>{t("invalidCriteria", { details: parsed.errors.join(" ") })}</span>
         </p>
       )}
-
-      {results.length > 0 ? (
-        <div className="results-grid">
-          {results.map((listing, index) => (
-            <ListingCard key={listing.slug} listing={listing} priority={index < 2} />
-          ))}
-        </div>
-      ) : (
-        <div className="empty-state">
-          <span className="empty-icon">
-            <SearchIcon size={24} />
-          </span>
-          <h2>{t("emptyTitle")}</h2>
-          <p>{t("emptyText")}</p>
-          <Link className="btn btn-outline" href="/recherche">
-            {t("clearFilters")}
-          </Link>
-        </div>
+      {!result.ok && (
+        <p className="notice notice-warning" role="alert">
+          <WarningIcon />
+          <span>{t("unavailable")}</span>
+        </p>
       )}
-      <p className="fine-print center">{t("demoNotice")}</p>
+
+      {items.length > 0 ? (
+        <>
+          <div className="results-grid">
+            {items.map((listing, index) => (
+              <ListingCard key={listing.id} listing={listing} typeLabel={reference.typeLabel(listing.typeCode)} priority={index < 2} />
+            ))}
+          </div>
+          {pageCount > 1 && (
+            <nav className="pagination" aria-label={t("pagination")}>
+              {page > 1 ? (
+                <Link className="pill pill-outline" href={{ pathname: "/recherche", query: toQuery(rawQuery, { page: String(page - 1) }) }}>
+                  <ArrowLeftIcon size={16} />
+                  {t("previous")}
+                </Link>
+              ) : (
+                <span />
+              )}
+              <span className="pagination-status">{t("pageOf", { page, count: pageCount })}</span>
+              {page < pageCount ? (
+                <Link className="pill pill-outline" href={{ pathname: "/recherche", query: toQuery(rawQuery, { page: String(page + 1) }) }}>
+                  {t("next")}
+                  <ArrowRightIcon size={16} />
+                </Link>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )}
+        </>
+      ) : (
+        result.ok && (
+          <div className="empty-state">
+            <span className="empty-icon">
+              <SearchIcon size={24} />
+            </span>
+            <h2>{t("emptyTitle")}</h2>
+            <p>{t("emptyText")}</p>
+            <Link className="btn btn-outline" href="/recherche">
+              {t("clearFilters")}
+            </Link>
+          </div>
+        )
+      )}
     </main>
   );
 
@@ -109,19 +161,23 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
         <div className="search-header-top">
           <Brand />
           <Suspense>
-            <SearchForm initial={parsed.criteria} />
+            <SearchForm
+              initial={{
+                zone: parsed.criteria.zone,
+                transaction: parsed.criteria.transaction,
+                maxPrice: parsed.criteria.maxPrice,
+              }}
+            />
           </Suspense>
           <div className="header-actions">
             <Suspense>
               <LanguageSwitcher className="pill pill-outline hide-sm" />
             </Suspense>
-            <Link className="pill pill-outline" href="/connexion">
-              {tHeader("login")}
-            </Link>
+            <AccountLinks variant="header" />
           </div>
         </div>
         <Suspense>
-          <FilterBar />
+          <FilterBar types={reference.types.map(({ code, label }) => ({ code, label }))} />
         </Suspense>
       </header>
 

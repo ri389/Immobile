@@ -1,5 +1,6 @@
 import type {
   ListingStatus,
+  PROPERTY_CONDITIONS,
   PropertyCategory,
   SellerType,
   TransactionType,
@@ -107,7 +108,7 @@ export interface ListingDetail extends ListingCard {
   agencyFeeXof: number | null;
   floor: number | null;
   yearBuilt: number | null;
-  condition: string | null;
+  condition: (typeof PROPERTY_CONDITIONS)[number] | null;
   landmark: string;
   amenities: string[];
   media: MediaDto[];

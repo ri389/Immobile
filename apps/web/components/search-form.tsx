@@ -1,6 +1,5 @@
 "use client";
 
-import type { ListingSearch } from "@immobile/shared";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
@@ -8,7 +7,7 @@ import { useRouter } from "@/i18n/navigation";
 import { SearchIcon } from "./icons";
 
 /** Barre de recherche compacte (Où ? · Je souhaite · Budget max.) de la page résultats. */
-export function SearchForm({ initial }: { initial?: Partial<ListingSearch> }) {
+export function SearchForm({ initial }: { initial?: { zone?: string; transaction?: string; maxPrice?: number } }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const t = useTranslations("SearchForm");
