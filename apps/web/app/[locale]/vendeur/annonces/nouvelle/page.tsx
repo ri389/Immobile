@@ -1,6 +1,7 @@
 import type { Locale } from "@immobile/shared";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageBanner } from "@/components/page-banner";
 import { NewListing } from "@/components/seller/new-listing";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -19,8 +20,7 @@ export default async function Page({ params }: PageProps<"/[locale]/vendeur/anno
     <div className="listing-page">
       <SiteHeader />
       <main className="wrap account-page seller-page">
-        <span className="kicker">{t("kicker")}</span>
-        <h1 className="serif display">{t("newListing")}</h1>
+        <PageBanner image="/photos/villa-jardin.jpg" kicker={t("kicker")} title={t("newListing")} />
         <NewListing />
       </main>
       <SiteFooter />

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { sellerApi, type SellerAction, type SellerProfile } from "@/lib/seller-api";
 import { ListingImage } from "../listing-image";
+import { EmptyPhoto } from "../page-banner";
 import { SellerGate } from "./seller-gate";
 
 /** Actions proposées selon le statut (cycle de vie de la section 7.5). */
@@ -101,6 +102,7 @@ function Dashboard({ profile, reload }: { profile: SellerProfile; reload: () => 
         <p className="seller-status">{t("loading")}</p>
       ) : sorted.length === 0 ? (
         <div className="empty-state">
+          <EmptyPhoto image="/photos/maison-jardin.jpg" />
           <h2>{t("empty.title")}</h2>
           <p>{t("empty.text")}</p>
           <Link className="btn btn-primary" href="/vendeur/annonces/nouvelle">

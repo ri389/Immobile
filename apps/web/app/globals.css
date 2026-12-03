@@ -791,6 +791,65 @@ img {
 }
 
 /* ==========================================================================
+   Bandeau photo en tête des pages sans visuel propre
+   ========================================================================== */
+.page-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 260px;
+  margin-bottom: 32px;
+  padding: 36px 40px;
+  border-radius: 24px;
+  background: var(--night);
+  color: var(--white);
+}
+.page-banner-img {
+  z-index: -2;
+  object-fit: cover;
+}
+/* Plus sombre en bas, sous le texte : le blanc reste lisible quelle que soit la photo. */
+.page-banner-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(36, 16, 9, 0.15) 0%, rgba(36, 16, 9, 0.55) 55%, rgba(36, 16, 9, 0.88) 100%);
+}
+.page-banner-copy {
+  display: grid;
+  gap: 10px;
+  max-width: 680px;
+}
+.page-banner .page-banner-copy .display {
+  margin: 0;
+  color: var(--white);
+}
+.page-banner .page-banner-copy p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 248, 241, 0.9);
+}
+.account-page:has(> .page-banner),
+.legal:has(> .page-banner),
+.not-found:has(> .page-banner) {
+  padding-top: 32px;
+}
+.not-found > .page-banner {
+  align-self: stretch;
+  margin-bottom: 8px;
+}
+@media (max-width: 640px) {
+  .page-banner {
+    min-height: 200px;
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================================================
    Espace vendeur : tableau de bord et assistant de saisie
    ========================================================================== */
 .seller-page {
@@ -2757,6 +2816,19 @@ img {
 }
 .empty-state p {
   color: var(--muted);
+}
+/* Photo des états vides. */
+.empty-photo {
+  position: relative;
+  width: min(280px, 100%);
+  aspect-ratio: 16 / 10;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--peach);
+}
+.empty-photo img {
+  object-fit: cover;
 }
 .empty-icon {
   width: 56px;

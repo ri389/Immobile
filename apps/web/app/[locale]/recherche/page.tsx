@@ -5,9 +5,10 @@ import { Suspense } from "react";
 import { AccountLinks } from "@/components/account-links";
 import { Brand } from "@/components/brand";
 import { FilterBar, SortSelect } from "@/components/filter-bar";
-import { ArrowLeftIcon, ArrowRightIcon, SearchIcon, WarningIcon } from "@/components/icons";
+import { ArrowLeftIcon, ArrowRightIcon, WarningIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ListingCard } from "@/components/listing-card";
+import { EmptyPhoto } from "@/components/page-banner";
 import { ResultsLayout } from "@/components/results-layout";
 import { SearchForm } from "@/components/search-form";
 import { SearchMap } from "@/components/search-map";
@@ -109,9 +110,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
       ) : (
         result.ok && (
           <div className="empty-state">
-            <span className="empty-icon">
-              <SearchIcon size={24} />
-            </span>
+            <EmptyPhoto image="/photos/piscine-palmiers.jpg" />
             <h2>{t("emptyTitle")}</h2>
             <p>{t("emptyText")}</p>
             <Link className="btn btn-outline" href="/recherche">

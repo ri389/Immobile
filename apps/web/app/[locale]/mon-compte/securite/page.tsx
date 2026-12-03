@@ -1,6 +1,7 @@
 import type { Locale } from "@immobile/shared";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageBanner } from "@/components/page-banner";
 import { DevicesPanel } from "@/components/devices-panel";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -19,9 +20,9 @@ export default async function Page({ params }: PageProps<"/[locale]/mon-compte/s
     <div className="listing-page">
       <SiteHeader />
       <main className="wrap account-page">
-        <span className="kicker">{t("kicker")}</span>
-        <h1 className="serif display">{t("title")}</h1>
-        <p className="account-intro">{t("intro")}</p>
+        <PageBanner image="/photos/sejour.jpg" kicker={t("kicker")} title={t("title")}>
+          <p>{t("intro")}</p>
+        </PageBanner>
         <section className="account-card" aria-labelledby="devices-title">
           <h2 id="devices-title" className="serif">
             {t("sectionTitle")}

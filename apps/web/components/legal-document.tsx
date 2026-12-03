@@ -2,6 +2,7 @@ import { LEGAL_DOCUMENTS_VERSION, type Locale } from "@immobile/shared";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { LegalBlock, LegalDocumentContent } from "@/lib/legal/types";
+import { PageBanner } from "./page-banner";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
@@ -59,7 +60,7 @@ function Block({ block }: { block: LegalBlock }) {
 }
 
 /** Mise en page commune des conditions d'utilisation et de la politique de confidentialité. */
-export function LegalDocument({ content, locale }: { content: LegalDocumentContent; locale: Locale }) {
+export function LegalDocument({ content, locale, image }: { content: LegalDocumentContent; locale: Locale; image: string }) {
   const t = useTranslations("Legal");
   const [year, month] = LEGAL_DOCUMENTS_VERSION.split("-").map(Number);
   const updated = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
@@ -71,9 +72,9 @@ export function LegalDocument({ content, locale }: { content: LegalDocumentConte
     <div className="listing-page">
       <SiteHeader />
       <main className="wrap legal">
-        <span className="kicker">{t("kicker")}</span>
-        <h1 className="serif display">{content.title}</h1>
-        <p className="legal-meta">{t("version", { version: LEGAL_DOCUMENTS_VERSION, date: updated })}</p>
+        <PageBanner image={image} kicker={t("kicker")} title={content.title}>
+          <p>{t("version", { version: LEGAL_DOCUMENTS_VERSION, date: updated })}</p>
+        </PageBanner>
         <p className="notice legal-draft">{t("draft")}</p>
         <p className="legal-intro">{content.intro}</p>
         <div className="legal-layout">

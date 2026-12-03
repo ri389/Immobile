@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { PageBanner } from "@/components/page-banner";
 import { ListingEditor } from "@/components/seller/listing-editor";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -25,8 +26,7 @@ export default async function Page({ params }: PageProps<"/[locale]/vendeur/anno
     <div className="listing-page">
       <SiteHeader />
       <main className="wrap account-page seller-page">
-        <span className="kicker">{t("kicker")}</span>
-        <h1 className="serif display">{t("editor.pageTitle")}</h1>
+        <PageBanner image="/photos/salon.jpg" kicker={t("kicker")} title={t("editor.pageTitle")} />
         <Suspense>
           <ListingEditor listingId={id} />
         </Suspense>

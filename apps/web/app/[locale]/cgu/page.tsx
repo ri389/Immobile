@@ -14,5 +14,5 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cgu">): 
 export default async function Page({ params }: PageProps<"/[locale]/cgu">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  return <LegalDocument content={TERMS[locale]} locale={locale} />;
+  return <LegalDocument content={TERMS[locale]} locale={locale} image="/photos/rue-maisons.jpg" />;
 }

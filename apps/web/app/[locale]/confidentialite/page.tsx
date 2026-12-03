@@ -14,5 +14,5 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/confiden
 export default async function Page({ params }: PageProps<"/[locale]/confidentialite">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  return <LegalDocument content={PRIVACY[locale]} locale={locale} />;
+  return <LegalDocument content={PRIVACY[locale]} locale={locale} image="/photos/porto-novo.jpg" />;
 }
