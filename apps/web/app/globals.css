@@ -2849,7 +2849,10 @@ img {
   overflow: hidden;
   background: #eee9df;
 }
-.map-canvas-live {
+/* Double classe : la feuille de MapLibre, parfois chargée après celle-ci, remet
+   « .maplibregl-map » en position relative, ce qui réduirait la carte à 0 px de haut. */
+.map-canvas-live,
+.map-canvas-live.maplibregl-map {
   position: absolute;
   inset: 0;
 }
