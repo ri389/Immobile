@@ -21,13 +21,13 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { fetchReference, sellerApi, type Labeled, type SellerProfile } from "@/lib/seller-api";
 import { CheckIcon, WarningIcon } from "../icons";
 import { LocationPicker, ZonePicker } from "./location-picker";
-import { TransactionChoice, TypeChoice, type PropertyType } from "./new-listing";
+import { EditorSteps, LISTING_STEPS, TransactionChoice, TypeChoice, type ListingStep, type PropertyType } from "./new-listing";
 import { PhotoManager } from "./photo-manager";
 import { ProofManager } from "./proof-manager";
 import { SellerGate } from "./seller-gate";
 
-const STEPS = ["type", "location", "details", "price", "photos", "proofs", "summary"] as const;
-type Step = (typeof STEPS)[number];
+const STEPS = LISTING_STEPS;
+type Step = ListingStep;
 /** Étape où se corrige chaque champ manquant renvoyé par l'API. */
 const STEP_OF: Record<string, Step> = {
   zoneId: "location",
@@ -156,7 +156,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   const isRent = (fields.transaction ?? listing.transaction) === "rent";
   const isDraft = listing.status === "draft" || listing.status === "refused";
   const isLive = listing.status === "published" || listing.status === "under_offer";
-  const missingSteps = new Set(listing.missing.map((field) => STEP_OF[field]).filter(Boolean));
+  const missingSteps = new Set(listing.missing.map((field) => STEP_OF[field]).filter((name): name is Step => Boolean(name)));
   const text = `${fields.title ?? ""}\n${fields.description ?? ""}`;
   const contacts = detectContactDetails(text);
   const numberField = (key: keyof ListingDraftInput, label: string, options: { min?: number; max?: number; step?: number; suffix?: string; help?: string } = {}) => (
@@ -206,21 +206,17 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
         </p>
       )}
 
-      <nav className="editor-steps" aria-label={tEditor("stepsLabel")}>
-        <ol>
-          {STEPS.map((name, index) => (
-            <li key={name}>
-              <button type="button" aria-current={step === name ? "step" : undefined} onClick={() => goTo(name)}>
-                <span className={`step-dot${missingSteps.has(name) ? " is-missing" : ""}`}>{missingSteps.has(name) ? "!" : index + 1}</span>
-                <span className="step-name">{tEditor(`steps.${name}`)}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <EditorSteps current={step} missing={missingSteps} onSelect={goTo} />
 
       <section className="account-card editor-card">
-        <h2 className="serif">{tEditor(`steps.${step}`)}</h2>
+        {step === "type" ? (
+          <header className="editor-card-head">
+            <h2 className="serif">{tEditor("steps.type")}</h2>
+            <p>{tEditor("typeIntro")}</p>
+          </header>
+        ) : (
+          <h2 className="serif">{tEditor(`steps.${step}`)}</h2>
+        )}
 
         {step === "type" && (
           <>

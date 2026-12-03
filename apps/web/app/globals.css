@@ -1203,54 +1203,170 @@ img {
   padding-top: 8px;
   border-top: 1px solid var(--line);
 }
-.type-choice {
+.editor-card-head {
   display: grid;
-  gap: 16px;
+  gap: 6px;
 }
-.type-choice fieldset {
-  border: 0;
+.editor-card-head p {
   margin: 0;
-  padding: 0;
-}
-.type-choice legend {
-  font-size: 13px;
-  font-weight: 700;
   color: var(--muted);
-  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 62ch;
 }
-.choice-grid {
+.editor-nav-hint {
+  align-self: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.editor-steps button:disabled {
+  cursor: default;
+  color: var(--muted);
+  background: transparent;
+}
+/* Transaction : deux cartes avec icône, texte d'aide et pastille de sélection. */
+.transaction-choice {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
-}
-.choice-grid-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-.choice {
-  padding: 14px;
+.transaction-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
   border: 1px solid var(--line-2);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--white);
-  font: 600 15px var(--sans);
+  font: inherit;
   color: var(--ink);
+  text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
-.choice-lg {
-  padding: 20px;
-  font-size: 17px;
+.transaction-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--cream-2);
+  color: var(--clay-dark);
+  transition: background 0.2s, color 0.2s;
 }
-.choice:hover {
+.transaction-text {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.transaction-text strong {
+  font-size: 16px;
+}
+.transaction-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.transaction-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-2);
+  color: var(--white);
+}
+.transaction-card:hover:not(:disabled) {
   border-color: var(--clay);
 }
-.choice[aria-pressed="true"] {
+.transaction-card[aria-pressed="true"] {
   border-color: var(--clay);
   background: var(--cream);
   box-shadow: inset 0 0 0 1px var(--clay);
 }
-.choice:disabled {
+.transaction-card[aria-pressed="true"] .transaction-icon {
+  background: var(--clay);
+  color: var(--white);
+}
+.transaction-card[aria-pressed="true"] .transaction-check {
+  border-color: var(--clay);
+  background: var(--clay);
+}
+.transaction-card:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+/* Type de bien : une ligne par catégorie, types en pastilles. */
+.type-choice {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.type-group {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 0;
+}
+.type-group + .type-group {
+  border-top: 1px solid var(--line);
+}
+/* La légende est sortie du flux pour se placer dans la grille. */
+.type-group-label {
+  float: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.type-group-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--cream-2);
+  color: var(--clay-dark);
+}
+.type-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--white);
+  font: 600 14px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.type-pill:hover {
+  border-color: var(--clay);
+}
+.type-pill[aria-pressed="true"] {
+  border-color: var(--clay);
+  background: var(--clay);
+  color: var(--white);
+}
+.transaction-card:focus-visible,
+.type-pill:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
 }
 .form-grid {
   display: grid;
@@ -1486,8 +1602,12 @@ img {
   .seller-listing-photo {
     height: 160px;
   }
-  .choice-grid-2 {
+  .transaction-choice {
     grid-template-columns: 1fr;
+  }
+  .type-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
   .inline-form {
     flex-direction: column;

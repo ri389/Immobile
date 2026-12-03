@@ -2,12 +2,55 @@
 
 import type { Locale } from "@immobile/shared";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { fetchReference, sellerApi, type Labeled } from "@/lib/seller-api";
+import { ArrowRightIcon, BuildingIcon, CheckIcon, HomeIcon, KeyIcon, LandIcon, StoreIcon, TagIcon } from "../icons";
 import { SellerGate } from "./seller-gate";
 
 export type PropertyType = Labeled & { category: string };
+
+export const LISTING_STEPS = ["type", "location", "details", "price", "photos", "proofs", "summary"] as const;
+export type ListingStep = (typeof LISTING_STEPS)[number];
+
+const CATEGORY_ICONS: Record<string, (props: { size?: number }) => ReactNode> = {
+  residential: HomeIcon,
+  commercial: StoreIcon,
+  office: BuildingIcon,
+  land: LandIcon,
+};
+
+/** Fil des étapes de l'assistant ; sans `onSelect`, les étapes suivantes restent inaccessibles. */
+export function EditorSteps({
+  current,
+  missing = new Set(),
+  onSelect,
+}: {
+  current: ListingStep;
+  missing?: Set<ListingStep>;
+  onSelect?: (step: ListingStep) => void;
+}) {
+  const t = useTranslations("Seller.editor");
+  return (
+    <nav className="editor-steps" aria-label={t("stepsLabel")}>
+      <ol>
+        {LISTING_STEPS.map((name, index) => (
+          <li key={name}>
+            <button
+              type="button"
+              aria-current={current === name ? "step" : undefined}
+              disabled={!onSelect && current !== name}
+              onClick={() => onSelect?.(name)}
+            >
+              <span className={`step-dot${missing.has(name) ? " is-missing" : ""}`}>{missing.has(name) ? "!" : index + 1}</span>
+              <span className="step-name">{t(`steps.${name}`)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
 
 /** Types de biens regroupés par catégorie (résidentiel, commercial, bureaux, terrain). */
 export function TypeChoice({
@@ -24,20 +67,29 @@ export function TypeChoice({
   const categories = [...new Set(types.map((type) => type.category))];
   return (
     <div className="type-choice">
-      {categories.map((category) => (
-        <fieldset key={category}>
-          <legend>{t(`categories.${category}` as "categories.residential")}</legend>
-          <div className="choice-grid">
-            {types
-              .filter((type) => type.category === category)
-              .map((type) => (
-                <button key={type.code} type="button" className="choice" aria-pressed={value === type.code} onClick={() => onChange(type.code)}>
-                  {locale === "en" ? type.labelEn : type.labelFr}
-                </button>
-              ))}
-          </div>
-        </fieldset>
-      ))}
+      {categories.map((category) => {
+        const CategoryIcon = CATEGORY_ICONS[category] ?? HomeIcon;
+        return (
+          <fieldset key={category} className="type-group">
+            <legend className="type-group-label">
+              <span className="type-group-icon">
+                <CategoryIcon size={18} />
+              </span>
+              {t(`categories.${category}` as "categories.residential")}
+            </legend>
+            <div className="type-pills">
+              {types
+                .filter((type) => type.category === category)
+                .map((type) => (
+                  <button key={type.code} type="button" className="type-pill" aria-pressed={value === type.code} onClick={() => onChange(type.code)}>
+                    {value === type.code && <CheckIcon size={15} />}
+                    {locale === "en" ? type.labelEn : type.labelFr}
+                  </button>
+                ))}
+            </div>
+          </fieldset>
+        );
+      })}
     </div>
   );
 }
@@ -53,12 +105,22 @@ export function TransactionChoice({
 }) {
   const t = useTranslations("Seller");
   return (
-    <div className="choice-grid choice-grid-2" role="group" aria-label={t("editor.transaction")}>
-      {(["rent", "sale"] as const).map((option) => (
-        <button key={option} type="button" className="choice choice-lg" aria-pressed={value === option} disabled={disabled} onClick={() => onChange(option)}>
-          {t(`transactions.${option}`)}
-        </button>
-      ))}
+    <div className="transaction-choice" role="group" aria-label={t("editor.transaction")}>
+      {(["rent", "sale"] as const).map((option) => {
+        const OptionIcon = option === "rent" ? KeyIcon : TagIcon;
+        return (
+          <button key={option} type="button" className="transaction-card" aria-pressed={value === option} disabled={disabled} onClick={() => onChange(option)}>
+            <span className="transaction-icon">
+              <OptionIcon size={22} />
+            </span>
+            <span className="transaction-text">
+              <strong>{t(`transactions.${option}`)}</strong>
+              <span>{t(`editor.transactionHints.${option}`)}</span>
+            </span>
+            <span className="transaction-check">{value === option && <CheckIcon size={14} />}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -83,25 +145,33 @@ function NewListingForm() {
     else setState("error");
   }
 
+  const ready = Boolean(transaction && typeCode);
   return (
-    <section className="account-card">
-      <h2 className="serif">{t("editor.steps.type")}</h2>
-      <h3 className="editor-subtitle">{t("editor.transaction")}</h3>
-      <TransactionChoice value={transaction} onChange={setTransaction} />
-      <h3 className="editor-subtitle">{t("editor.propertyType")}</h3>
-      <TypeChoice types={types} value={typeCode} onChange={setTypeCode} />
-      {state === "error" && (
-        <p className="form-status form-status-error" role="alert">
-          {t("errors.generic")}
-        </p>
-      )}
-      <div className="editor-nav">
-        <span />
-        <button type="button" className="btn btn-primary" disabled={!transaction || !typeCode || state === "sending"} onClick={create}>
-          {state === "sending" ? t("editor.creating") : t("editor.next")}
-        </button>
-      </div>
-    </section>
+    <div className="editor">
+      <EditorSteps current="type" />
+      <section className="account-card editor-card">
+        <header className="editor-card-head">
+          <h2 className="serif">{t("editor.steps.type")}</h2>
+          <p>{t("editor.typeIntro")}</p>
+        </header>
+        <h3 className="editor-subtitle">{t("editor.transaction")}</h3>
+        <TransactionChoice value={transaction} onChange={setTransaction} />
+        <h3 className="editor-subtitle">{t("editor.propertyType")}</h3>
+        <TypeChoice types={types} value={typeCode} onChange={setTypeCode} />
+        {state === "error" && (
+          <p className="form-status form-status-error" role="alert">
+            {t("errors.generic")}
+          </p>
+        )}
+        <div className="editor-nav">
+          <span className="editor-nav-hint">{!ready && t("editor.nextHint")}</span>
+          <button type="button" className="btn btn-primary" disabled={!ready || state === "sending"} onClick={create}>
+            {state === "sending" ? t("editor.creating") : t("editor.next")}
+            {state !== "sending" && <ArrowRightIcon size={18} />}
+          </button>
+        </div>
+      </section>
+    </div>
   );
 }
 

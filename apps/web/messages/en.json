@@ -591,9 +591,9 @@
     },
     "editor": {
       "pageTitle": "My listing",
-      "transaction": "Type of transaction",
+      "transaction": "What would you like to do?",
       "transactionLocked": "The type of transaction can no longer change after submission.",
-      "propertyType": "Type of property",
+      "propertyType": "What are you offering?",
       "creating": "Creating…",
       "next": "Next",
       "previous": "Back",
@@ -700,7 +700,13 @@
         "generic": "Submission failed. Please try again in a moment."
       },
       "submit": "Submit the listing",
-      "submitting": "Sending…"
+      "submitting": "Sending…",
+      "typeIntro": "These two choices shape the rest of the form. You can change them until the listing is submitted.",
+      "transactionHints": {
+        "rent": "Find a tenant",
+        "sale": "Find a buyer"
+      },
+      "nextHint": "Choose a transaction and a property type to continue."
     },
     "photos": {
       "help": "At least {min} photos, 20 at most. The first one is the cover. Sharp, bright photos, ideally taken in daylight.",

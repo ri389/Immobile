@@ -591,9 +591,9 @@
     },
     "editor": {
       "pageTitle": "Mon annonce",
-      "transaction": "Type de transaction",
+      "transaction": "Que souhaitez-vous faire ?",
       "transactionLocked": "Le type de transaction ne change plus après la soumission.",
-      "propertyType": "Type de bien",
+      "propertyType": "Quel bien proposez-vous ?",
       "creating": "Création…",
       "next": "Suivant",
       "previous": "Précédent",
@@ -700,7 +700,13 @@
         "generic": "La soumission n’a pas abouti. Réessayez dans un instant."
       },
       "submit": "Soumettre l’annonce",
-      "submitting": "Envoi…"
+      "submitting": "Envoi…",
+      "typeIntro": "Ces deux choix orientent la suite du formulaire. Vous pourrez les modifier tant que l’annonce n’est pas soumise.",
+      "transactionHints": {
+        "rent": "Trouver un locataire",
+        "sale": "Trouver un acheteur"
+      },
+      "nextHint": "Choisissez une transaction et un type de bien pour continuer."
     },
     "photos": {
       "help": "Au moins {min} photos, 20 au maximum. La première est la couverture. Photos nettes et lumineuses, de jour de préférence.",
