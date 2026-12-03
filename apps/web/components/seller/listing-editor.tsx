@@ -19,9 +19,24 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { fetchReference, sellerApi, type Labeled, type SellerProfile } from "@/lib/seller-api";
-import { CheckIcon, WarningIcon } from "../icons";
+import {
+  AreaIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  KeyIcon,
+  ListIcon,
+  MapIcon,
+  PencilIcon,
+  PinIcon,
+  ShieldCheckIcon,
+  SignpostIcon,
+  SparkleIcon,
+  TagIcon,
+  WarningIcon,
+} from "../icons";
 import { LocationPicker, ZonePicker } from "./location-picker";
-import { EditorSteps, LISTING_STEPS, TransactionChoice, TypeChoice, type ListingStep, type PropertyType } from "./new-listing";
+import { EditorSection, EditorSteps, LISTING_STEPS, OptionPills, TransactionChoice, TypeChoice, type ListingStep, type PropertyType } from "./new-listing";
 import { PhotoManager } from "./photo-manager";
 import { ProofManager } from "./proof-manager";
 import { SellerGate } from "./seller-gate";
@@ -209,14 +224,10 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
       <EditorSteps current={step} missing={missingSteps} onSelect={goTo} />
 
       <section className="account-card editor-card">
-        {step === "type" ? (
-          <header className="editor-card-head">
-            <h2 className="serif">{tEditor("steps.type")}</h2>
-            <p>{tEditor("typeIntro")}</p>
-          </header>
-        ) : (
+        <header className="editor-card-head">
           <h2 className="serif">{tEditor(`steps.${step}`)}</h2>
-        )}
+          <p>{tEditor(`intros.${step}`)}</p>
+        </header>
 
         {step === "type" && (
           <>
@@ -230,152 +241,166 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
 
         {step === "location" && (
           <>
-            <ZonePicker
-              value={listing.zonePath.at(-1) ?? null}
-              onChange={(zone) => {
-                setListing({ ...listing, zonePath: [zone], zone });
-                patch({ zoneId: zone.id });
-              }}
-            />
-            <LocationPicker value={fields.location ?? null} onChange={(location) => patch({ location })} />
-            <label className="field">
-              <span className="field-label">{tEditor("landmark")}</span>
-              <textarea
-                className="textarea"
-                rows={2}
-                maxLength={LANDMARK_MAX}
-                value={fields.landmark ?? ""}
-                placeholder={tEditor("landmarkPlaceholder")}
-                onChange={(event) => patch({ landmark: event.target.value })}
+            <EditorSection icon={<PinIcon size={18} />} title={tEditor("sections.zone")} hint={tEditor("zoneHelp")}>
+              <ZonePicker
+                value={listing.zonePath.at(-1) ?? null}
+                onChange={(zone) => {
+                  setListing({ ...listing, zonePath: [zone], zone });
+                  patch({ zoneId: zone.id });
+                }}
               />
-              <span className="field-help">{tEditor("landmarkHelp")}</span>
-            </label>
+            </EditorSection>
+            <EditorSection icon={<MapIcon size={18} />} title={tEditor("sections.map")} hint={tEditor("sections.mapHint")}>
+              <LocationPicker value={fields.location ?? null} onChange={(location) => patch({ location })} />
+            </EditorSection>
+            <EditorSection icon={<SignpostIcon size={18} />} title={tEditor("sections.landmark")} hint={tEditor("landmarkHelp")}>
+              <label className="field">
+                <span className="visually-hidden">{tEditor("landmark")}</span>
+                <textarea
+                  className="textarea"
+                  rows={2}
+                  maxLength={LANDMARK_MAX}
+                  value={fields.landmark ?? ""}
+                  placeholder={tEditor("landmarkPlaceholder")}
+                  onChange={(event) => patch({ landmark: event.target.value })}
+                />
+              </label>
+            </EditorSection>
           </>
         )}
 
         {step === "details" && (
           <>
-            <label className="field">
-              <span className="field-label">{tEditor("title")}</span>
-              <span className="field-input">
-                <input value={fields.title ?? ""} maxLength={LISTING_TITLE_MAX} onChange={(event) => patch({ title: event.target.value })} placeholder={tEditor("titlePlaceholder")} />
-              </span>
-              <span className={`field-help${(fields.title ?? "").trim().length < LISTING_TITLE_MIN ? " is-warn" : ""}`}>
-                {tEditor("titleCount", { count: (fields.title ?? "").trim().length, min: LISTING_TITLE_MIN, max: LISTING_TITLE_MAX })}
-              </span>
-            </label>
-            <label className="field">
-              <span className="field-label">{tEditor("description")}</span>
-              <textarea
-                className="textarea"
-                rows={7}
-                maxLength={LISTING_DESCRIPTION_MAX}
-                value={fields.description ?? ""}
-                placeholder={tEditor("descriptionPlaceholder")}
-                onChange={(event) => patch({ description: event.target.value })}
-              />
-              <span className={`field-help${(fields.description ?? "").trim().length < LISTING_DESCRIPTION_MIN ? " is-warn" : ""}`}>
-                {tEditor("descriptionCount", { count: (fields.description ?? "").trim().length, min: LISTING_DESCRIPTION_MIN })}
-              </span>
-            </label>
-            {contacts.length > 0 && (
-              <p className="notice notice-warning" role="alert">
-                <WarningIcon />
-                <span>{tEditor("contactWarning", { kinds: contacts.map((kind) => t(`contactKinds.${kind}`)).join(", ") })}</span>
-              </p>
+            <EditorSection icon={<PencilIcon size={18} />} title={tEditor("sections.text")} hint={tEditor("sections.textHint")}>
+              <label className="field">
+                <span className="field-label">{tEditor("title")}</span>
+                <span className="field-input">
+                  <input value={fields.title ?? ""} maxLength={LISTING_TITLE_MAX} onChange={(event) => patch({ title: event.target.value })} placeholder={tEditor("titlePlaceholder")} />
+                </span>
+                <span className={`field-help${(fields.title ?? "").trim().length < LISTING_TITLE_MIN ? " is-warn" : ""}`}>
+                  {tEditor("titleCount", { count: (fields.title ?? "").trim().length, min: LISTING_TITLE_MIN, max: LISTING_TITLE_MAX })}
+                </span>
+              </label>
+              <label className="field">
+                <span className="field-label">{tEditor("description")}</span>
+                <textarea
+                  className="textarea"
+                  rows={7}
+                  maxLength={LISTING_DESCRIPTION_MAX}
+                  value={fields.description ?? ""}
+                  placeholder={tEditor("descriptionPlaceholder")}
+                  onChange={(event) => patch({ description: event.target.value })}
+                />
+                <span className={`field-help${(fields.description ?? "").trim().length < LISTING_DESCRIPTION_MIN ? " is-warn" : ""}`}>
+                  {tEditor("descriptionCount", { count: (fields.description ?? "").trim().length, min: LISTING_DESCRIPTION_MIN })}
+                </span>
+              </label>
+              {contacts.length > 0 && (
+                <p className="notice notice-warning" role="alert">
+                  <WarningIcon />
+                  <span>{tEditor("contactWarning", { kinds: contacts.map((kind) => t(`contactKinds.${kind}`)).join(", ") })}</span>
+                </p>
+              )}
+            </EditorSection>
+
+            <EditorSection icon={<AreaIcon size={18} />} title={tEditor("sections.size")} hint={tEditor("sections.sizeHint")}>
+              <div className="form-grid">
+                {category !== "land" && numberField("surfaceM2", tEditor("surface"), { suffix: "m²", min: 1 })}
+                {numberField("landSurfaceM2", tEditor("landSurface"), { suffix: "m²", min: 1, help: category === "land" ? undefined : tEditor("optional") })}
+                {!ROOM_FREE_CATEGORIES.has(category) && (
+                  <>
+                    {numberField("bedrooms", tEditor("bedrooms"), { max: 50 })}
+                    {numberField("bathrooms", tEditor("bathrooms"), { max: 50 })}
+                    {numberField("floor", tEditor("floor"), { min: -5, max: 100, help: tEditor("floorHelp") })}
+                    {numberField("yearBuilt", tEditor("yearBuilt"), { min: 1850, max: 2100 })}
+                  </>
+                )}
+              </div>
+            </EditorSection>
+
+            {!ROOM_FREE_CATEGORIES.has(category) && (
+              <EditorSection icon={<SparkleIcon size={18} />} title={tEditor("sections.state")}>
+                <OptionPills
+                  label={tEditor("condition")}
+                  clearable
+                  value={fields.condition ?? null}
+                  options={PROPERTY_CONDITIONS.map((condition) => ({ value: condition, label: tEditor(`conditions.${condition}`) }))}
+                  onChange={(condition) => patch({ condition })}
+                />
+                <OptionPills
+                  label={tEditor("furnished")}
+                  clearable
+                  value={fields.isFurnished === null || fields.isFurnished === undefined ? null : fields.isFurnished ? "true" : "false"}
+                  options={[
+                    { value: "true", label: tEditor("yes") },
+                    { value: "false", label: tEditor("no") },
+                  ]}
+                  onChange={(furnished) => patch({ isFurnished: furnished === null ? null : furnished === "true" })}
+                />
+              </EditorSection>
             )}
 
-            <div className="form-grid">
-              {category !== "land" && numberField("surfaceM2", tEditor("surface"), { suffix: "m²", min: 1 })}
-              {numberField("landSurfaceM2", tEditor("landSurface"), { suffix: "m²", min: 1, help: category === "land" ? undefined : tEditor("optional") })}
-              {!ROOM_FREE_CATEGORIES.has(category) && (
-                <>
-                  {numberField("bedrooms", tEditor("bedrooms"), { max: 50 })}
-                  {numberField("bathrooms", tEditor("bathrooms"), { max: 50 })}
-                  {numberField("floor", tEditor("floor"), { min: -5, max: 100, help: tEditor("floorHelp") })}
-                  {numberField("yearBuilt", tEditor("yearBuilt"), { min: 1850, max: 2100 })}
-                  <label className="field">
-                    <span className="field-label">{tEditor("condition")}</span>
-                    <span className="field-input">
-                      <select value={fields.condition ?? ""} onChange={(event) => patch({ condition: (event.target.value || null) as ListingDraftInput["condition"] })}>
-                        <option value="">—</option>
-                        {PROPERTY_CONDITIONS.map((condition) => (
-                          <option key={condition} value={condition}>
-                            {tEditor(`conditions.${condition}`)}
-                          </option>
-                        ))}
-                      </select>
-                    </span>
-                  </label>
-                  <label className="field">
-                    <span className="field-label">{tEditor("furnished")}</span>
-                    <span className="field-input">
-                      <select
-                        value={fields.isFurnished === null || fields.isFurnished === undefined ? "" : String(fields.isFurnished)}
-                        onChange={(event) => patch({ isFurnished: event.target.value === "" ? null : event.target.value === "true" })}
-                      >
-                        <option value="">—</option>
-                        <option value="true">{tEditor("yes")}</option>
-                        <option value="false">{tEditor("no")}</option>
-                      </select>
-                    </span>
-                  </label>
-                </>
-              )}
-            </div>
-
-            <fieldset className="amenity-choices">
-              <legend className="field-label">{tEditor("amenities")}</legend>
-              {amenities.map((amenity) => {
-                const checked = (fields.amenities ?? []).includes(amenity.code);
-                return (
-                  <label key={amenity.code} className="checkbox checkbox-small">
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() =>
+            <EditorSection icon={<ListIcon size={18} />} title={tEditor("sections.amenities")} hint={tEditor("sections.amenitiesHint")}>
+              <div className="type-pills" role="group" aria-label={tEditor("amenities")}>
+                {amenities.map((amenity) => {
+                  const checked = (fields.amenities ?? []).includes(amenity.code);
+                  return (
+                    <button
+                      key={amenity.code}
+                      type="button"
+                      className="type-pill"
+                      aria-pressed={checked}
+                      onClick={() =>
                         patch({
-                          amenities: checked
-                            ? (fields.amenities ?? []).filter((code) => code !== amenity.code)
-                            : [...(fields.amenities ?? []), amenity.code],
+                          amenities: checked ? (fields.amenities ?? []).filter((code) => code !== amenity.code) : [...(fields.amenities ?? []), amenity.code],
                         })
                       }
-                    />
-                    <span>{locale === "en" ? amenity.labelEn : amenity.labelFr}</span>
-                  </label>
-                );
-              })}
-            </fieldset>
+                    >
+                      {checked && <CheckIcon size={15} />}
+                      {locale === "en" ? amenity.labelEn : amenity.labelFr}
+                    </button>
+                  );
+                })}
+              </div>
+            </EditorSection>
           </>
         )}
 
         {step === "price" && (
           <>
-            <div className="form-grid">
-              {numberField("priceXof", isRent ? tEditor("rent") : tEditor("salePrice"), {
-                min: 1,
-                suffix: "FCFA",
-                help: fields.priceXof ? formatPriceXof(fields.priceXof, locale) : tEditor("priceHelp"),
-              })}
+            <EditorSection icon={<TagIcon size={18} />} title={tEditor("sections.price")} hint={tEditor("priceHelp")}>
+              <div className="form-grid">
+                {numberField("priceXof", isRent ? tEditor("rent") : tEditor("salePrice"), {
+                  min: 1,
+                  suffix: "FCFA",
+                  help: fields.priceXof ? formatPriceXof(fields.priceXof, locale) : undefined,
+                })}
+              </div>
               {isRent && (
-                <label className="field">
-                  <span className="field-label">{tEditor("rentPeriod")}</span>
-                  <span className="field-input">
-                    <select value={fields.rentPeriod ?? "month"} onChange={(event) => patch({ rentPeriod: event.target.value as "month" | "year" })}>
-                      <option value="month">{tEditor("perMonth")}</option>
-                      <option value="year">{tEditor("perYear")}</option>
-                    </select>
-                  </span>
-                </label>
+                <OptionPills
+                  label={tEditor("rentPeriod")}
+                  value={fields.rentPeriod ?? "month"}
+                  options={[
+                    { value: "month", label: tEditor("perMonth") },
+                    { value: "year", label: tEditor("perYear") },
+                  ]}
+                  onChange={(rentPeriod) => rentPeriod && patch({ rentPeriod })}
+                />
               )}
-              {isRent && numberField("advanceMonths", tEditor("advanceMonths"), { max: 36, suffix: tEditor("months") })}
-              {isRent && numberField("depositMonths", tEditor("depositMonths"), { max: 36, suffix: tEditor("months") })}
-              {numberField("agencyFeeXof", tEditor("agencyFee"), { suffix: "FCFA", help: tEditor("agencyFeeHelp") })}
-            </div>
-            <label className="checkbox">
-              <input type="checkbox" checked={fields.negotiable ?? false} onChange={(event) => patch({ negotiable: event.target.checked })} />
-              {tEditor("negotiable")}
-            </label>
+              <div className="type-pills">
+                <button type="button" className="type-pill" aria-pressed={fields.negotiable ?? false} onClick={() => patch({ negotiable: !(fields.negotiable ?? false) })}>
+                  {fields.negotiable && <CheckIcon size={15} />}
+                  {tEditor("negotiable")}
+                </button>
+              </div>
+            </EditorSection>
+            <EditorSection icon={<KeyIcon size={18} />} title={tEditor("sections.terms")} hint={isRent ? tEditor("sections.termsHintRent") : tEditor("sections.termsHintSale")}>
+              <div className="form-grid">
+                {isRent && numberField("advanceMonths", tEditor("advanceMonths"), { max: 36, suffix: tEditor("months") })}
+                {isRent && numberField("depositMonths", tEditor("depositMonths"), { max: 36, suffix: tEditor("months") })}
+                {numberField("agencyFeeXof", tEditor("agencyFee"), { suffix: "FCFA", help: tEditor("agencyFeeHelp") })}
+              </div>
+            </EditorSection>
             <p className="notice notice-soft">
               <WarningIcon />
               <span>{tEditor("noPaymentReminder")}</span>
@@ -398,40 +423,49 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
         {step === "proofs" && <ProofManager listingId={listingId} />}
 
         {step === "summary" && (
-          <div className="summary">
-            {listing.missing.length > 0 ? (
-              <div className="notice notice-warning">
-                <WarningIcon />
-                <span>
-                  <strong>{tEditor("missingTitle")}</strong>
-                  <ul className="missing-list">
-                    {listing.missing.map((field) => (
-                      <li key={field}>
-                        <button type="button" className="link-button" onClick={() => goTo(STEP_OF[field] ?? "type")}>
-                          {tEditor(`missing.${field}` as "missing.title")}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </span>
-              </div>
-            ) : (
-              <p className="form-status">
-                <CheckIcon /> {tEditor("complete")}
-              </p>
-            )}
-            {listing.warnings.includes("duplicate_same_seller") && <p className="notice notice-warning">{tEditor("duplicateWarning")}</p>}
+          <>
+            <EditorSection icon={<ListIcon size={18} />} title={tEditor("sections.check")}>
+              <ul className="step-checklist">
+                {STEPS.filter((name) => name !== "summary").map((name) => {
+                  const missingHere = listing.missing.filter((field) => STEP_OF[field] === name);
+                  const state = missingHere.length > 0 ? "missing" : name === "proofs" ? "optional" : "complete";
+                  return (
+                    <li key={name} className={`step-check is-${state}`}>
+                      <span className="step-check-dot">{state === "missing" ? "!" : state === "complete" ? <CheckIcon size={14} /> : null}</span>
+                      <span className="step-check-text">
+                        <strong>{tEditor(`steps.${name}`)}</strong>
+                        <span>
+                          {state === "missing"
+                            ? tEditor("stepMissing", { items: missingHere.map((field) => tEditor(`missing.${field}` as "missing.title")).join(", ") })
+                            : state === "optional"
+                              ? tEditor("stepOptional")
+                              : tEditor("stepComplete")}
+                        </span>
+                      </span>
+                      <button type="button" className="link-button" onClick={() => goTo(name)}>
+                        {tEditor("stepEdit")}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {listing.warnings.includes("duplicate_same_seller") && (
+                <p className="notice notice-warning">
+                  <WarningIcon />
+                  <span>{tEditor("duplicateWarning")}</span>
+                </p>
+              )}
+            </EditorSection>
 
             {listing.status === "pending" && <p className="form-status">{tEditor("pendingInfo")}</p>}
             {isLive && (
               <p className="form-status">
-                {tEditor("publishedInfo")}{" "}
-                <Link href={`/annonce/${listing.slug}`}>{tEditor("viewListing")}</Link>
+                {tEditor("publishedInfo")} <Link href={`/annonce/${listing.slug}`}>{tEditor("viewListing")}</Link>
               </p>
             )}
 
             {isDraft && (
-              <>
+              <EditorSection icon={<ShieldCheckIcon size={18} />} title={tEditor("sections.submit")}>
                 <ul className="summary-points">
                   <li>{profile.verificationLevel >= 1 ? tEditor("reviewVerified") : tEditor("reviewFirst")}</li>
                   <li>{tEditor("reviewPrivacy")}</li>
@@ -444,22 +478,27 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
                     )}
                   </p>
                 )}
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  disabled={submitState.kind === "sending" || listing.missing.length > 0 || contacts.length > 0}
-                  onClick={submit}
-                >
-                  {submitState.kind === "sending" ? tEditor("submitting") : tEditor("submit")}
-                </button>
-              </>
+                <div className="editor-submit">
+                  {listing.missing.length > 0 && <span className="editor-nav-hint">{tEditor("submitErrors.listing_incomplete")}</span>}
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    disabled={submitState.kind === "sending" || listing.missing.length > 0 || contacts.length > 0}
+                    onClick={submit}
+                  >
+                    {submitState.kind === "sending" ? tEditor("submitting") : tEditor("submit")}
+                    {submitState.kind !== "sending" && <ArrowRightIcon size={18} />}
+                  </button>
+                </div>
+              </EditorSection>
             )}
-          </div>
+          </>
         )}
 
         <div className="editor-nav">
           {STEPS.indexOf(step) > 0 ? (
             <button type="button" className="btn btn-outline" onClick={() => goTo(STEPS[STEPS.indexOf(step) - 1]!)}>
+              <ArrowLeftIcon size={18} />
               {tEditor("previous")}
             </button>
           ) : (
@@ -468,6 +507,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
           {STEPS.indexOf(step) < STEPS.length - 1 && (
             <button type="button" className="btn btn-primary" onClick={() => goTo(STEPS[STEPS.indexOf(step) + 1]!)}>
               {tEditor("next")}
+              <ArrowRightIcon size={18} />
             </button>
           )}
         </div>

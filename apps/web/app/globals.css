@@ -1406,17 +1406,6 @@ img {
   border-color: var(--clay);
   box-shadow: 0 0 0 3px rgba(201, 71, 29, 0.1);
 }
-.amenity-choices {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 10px 16px;
-}
-.amenity-choices legend {
-  margin-bottom: 10px;
-}
 .zone-picker {
   position: relative;
 }
@@ -1425,7 +1414,7 @@ img {
   z-index: 10;
   left: 0;
   right: 0;
-  top: 78px;
+  top: 56px;
   list-style: none;
   margin: 0;
   padding: 6px;
@@ -1469,17 +1458,10 @@ img {
 .location-picker-map {
   height: 340px;
 }
-.photo-upload {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-.photo-upload .is-disabled {
-  opacity: 0.6;
-  pointer-events: none;
-}
 .photo-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 14px;
   font-weight: 600;
   color: var(--clay-dark);
@@ -1577,17 +1559,167 @@ img {
   border-radius: 12px;
   font-size: 14px;
 }
+.proof-list svg {
+  color: var(--clay-dark);
+}
 .proof-list .link-button {
   margin-left: auto;
 }
-.summary {
+/* Blocs encadrés des étapes : icône, question, aide, puis les champs. */
+.editor-section {
   display: grid;
-  gap: 14px;
-  justify-items: start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
 }
-.missing-list {
-  margin: 6px 0 0;
-  padding-left: 18px;
+.editor-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.editor-section-head .type-group-icon {
+  flex: none;
+}
+.editor-section-head h3 {
+  margin: 5px 0 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+.editor-section-head p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.option-field {
+  display: grid;
+  gap: 8px;
+}
+.option-field .field-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+/* Zone de dépôt de fichiers (photos, justificatifs). */
+.dropzone {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 28px 20px;
+  border: 1.5px dashed var(--line-2);
+  border-radius: 16px;
+  background: var(--cream);
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.dropzone strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+.dropzone:hover,
+.dropzone.is-dragging {
+  border-color: var(--clay);
+  background: var(--cream-2);
+}
+.dropzone.is-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.dropzone-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--clay-dark);
+}
+.dropzone-formats {
+  font-size: 12.5px;
+}
+.dropzone-compact {
+  padding: 20px;
+}
+.dropzone.has-file {
+  border-style: solid;
+  border-color: var(--clay);
+}
+.dropzone.has-file .dropzone-icon {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--white);
+}
+.visually-hidden:focus-visible + .dropzone {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+/* Récapitulatif : une ligne par étape avec son état. */
+.step-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.step-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.step-check + .step-check {
+  border-top: 1px solid var(--line);
+}
+.step-check-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-2);
+  font-size: 13px;
+  font-weight: 800;
+}
+.step-check.is-complete .step-check-dot {
+  border-color: #2f7a4f;
+  background: #2f7a4f;
+  color: var(--white);
+}
+.step-check.is-missing .step-check-dot {
+  border-color: var(--clay);
+  background: var(--clay);
+  color: var(--white);
+}
+.step-check-text {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.step-check-text strong {
+  font-size: 15px;
+}
+.step-check-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.step-check.is-missing .step-check-text span {
+  color: var(--clay-dark);
+}
+.editor-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.editor-submit .editor-nav-hint {
+  flex: 1;
 }
 .summary-points {
   margin: 0;
@@ -1608,6 +1740,9 @@ img {
   .type-group {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+  .editor-section {
+    padding: 16px;
   }
   .inline-form {
     flex-direction: column;

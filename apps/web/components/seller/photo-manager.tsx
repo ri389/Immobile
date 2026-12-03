@@ -4,8 +4,9 @@ import type { MediaDto } from "@immobile/shared";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { compressPhoto, sellerApi } from "@/lib/seller-api";
-import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from "../icons";
+import { ArrowLeftIcon, ArrowRightIcon, CameraIcon, CheckIcon, CloseIcon, UploadIcon, VideoIcon } from "../icons";
 import { ListingImage } from "../listing-image";
+import { EditorSection } from "./new-listing";
 
 const KNOWN_ERRORS = ["invalid_image", "unsupported_format", "file_too_large", "media_limit_reached", "listing_not_editable"];
 
@@ -29,6 +30,7 @@ export function PhotoManager({
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [messages, setMessages] = useState<{ kind: "warn" | "error"; text: string }[]>([]);
   const [busy, setBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const video = media.find((item) => item.kind === "video_link");
   const [videoUrl, setVideoUrl] = useState(video?.externalUrl ?? "");
   const photos = media.filter((item) => item.kind === "photo");
@@ -97,8 +99,7 @@ export function PhotoManager({
 
   return (
     <div className="photo-manager">
-      <p className="field-help">{t("help", { min: minPhotos })}</p>
-      <div className="photo-upload">
+      <EditorSection icon={<CameraIcon size={18} />} title={t("photosTitle")} hint={t("help", { min: minPhotos })}>
         <input
           ref={input}
           id="photo-input"
@@ -109,67 +110,89 @@ export function PhotoManager({
           onChange={(event) => void upload(event.target.files)}
           disabled={progress !== null}
         />
-        <label htmlFor="photo-input" className={`btn btn-outline${progress ? " is-disabled" : ""}`}>
-          {progress ? t("uploading", progress) : t("add")}
-        </label>
-        <span className={`photo-count${photos.length >= minPhotos ? " is-ok" : ""}`}>{t("count", { count: photos.length, min: minPhotos })}</span>
-      </div>
-      {messages.length > 0 && (
-        <ul className="photo-messages" role="status">
-          {messages.map((message, index) => (
-            <li key={index} className={message.kind === "error" ? "is-error" : undefined}>
-              {message.text}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {ordered.length > 0 && (
-        <ol className="photo-grid">
-          {ordered.map((item, index) => (
-            <li key={item.id} className="photo-item">
-              <div className="photo-thumb">
-                <ListingImage media={item} alt="" sizes="200px" />
-                {index === 0 && item.kind === "photo" && <span className="photo-cover">{t("cover")}</span>}
-                {item.kind === "plan" && <span className="photo-cover">{t("plan")}</span>}
-              </div>
-              <div className="photo-actions">
-                <button type="button" onClick={() => move(index, -1)} disabled={busy || index === 0} aria-label={t("moveLeft")}>
-                  <ArrowLeftIcon size={16} />
-                </button>
-                <button type="button" onClick={() => move(index, 1)} disabled={busy || index === ordered.length - 1} aria-label={t("moveRight")}>
-                  <ArrowRightIcon size={16} />
-                </button>
-                <button type="button" onClick={() => remove(item.id)} disabled={busy} aria-label={t("remove")}>
-                  <CloseIcon size={16} />
-                </button>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <div className="field">
-        <label className="field-label" htmlFor="video-url">
-          {t("video")}
-        </label>
-        <div className="inline-form">
-          <span className="field-input">
-            <input
-              id="video-url"
-              type="url"
-              inputMode="url"
-              placeholder="https://www.youtube.com/watch?v=…"
-              value={videoUrl}
-              onChange={(event) => setVideoUrl(event.target.value)}
-            />
+        <label
+          htmlFor="photo-input"
+          className={`dropzone${dragging ? " is-dragging" : ""}${progress ? " is-disabled" : ""}`}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(event) => {
+            event.preventDefault();
+            setDragging(false);
+            if (!progress) void upload(event.dataTransfer.files);
+          }}
+        >
+          <span className="dropzone-icon">
+            <UploadIcon size={22} />
           </span>
-          <button type="button" className="btn btn-outline" onClick={saveVideo} disabled={busy || (videoUrl.trim() === (video?.externalUrl ?? ""))}>
-            {t("saveVideo")}
-          </button>
+          <strong>{progress ? t("uploading", progress) : t("drop")}</strong>
+          {!progress && <span>{t("dropOr")}</span>}
+          <span className="dropzone-formats">{t("formats")}</span>
+        </label>
+        <span className={`photo-count${photos.length >= minPhotos ? " is-ok" : ""}`}>
+          {photos.length >= minPhotos && <CheckIcon size={15} />}
+          {t("count", { count: photos.length, min: minPhotos })}
+        </span>
+        {messages.length > 0 && (
+          <ul className="photo-messages" role="status">
+            {messages.map((message, index) => (
+              <li key={index} className={message.kind === "error" ? "is-error" : undefined}>
+                {message.text}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {ordered.length > 0 && (
+          <ol className="photo-grid">
+            {ordered.map((item, index) => (
+              <li key={item.id} className="photo-item">
+                <div className="photo-thumb">
+                  <ListingImage media={item} alt="" sizes="200px" />
+                  {index === 0 && item.kind === "photo" && <span className="photo-cover">{t("cover")}</span>}
+                  {item.kind === "plan" && <span className="photo-cover">{t("plan")}</span>}
+                </div>
+                <div className="photo-actions">
+                  <button type="button" onClick={() => move(index, -1)} disabled={busy || index === 0} aria-label={t("moveLeft")}>
+                    <ArrowLeftIcon size={16} />
+                  </button>
+                  <button type="button" onClick={() => move(index, 1)} disabled={busy || index === ordered.length - 1} aria-label={t("moveRight")}>
+                    <ArrowRightIcon size={16} />
+                  </button>
+                  <button type="button" onClick={() => remove(item.id)} disabled={busy} aria-label={t("remove")}>
+                    <CloseIcon size={16} />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </EditorSection>
+
+      <EditorSection icon={<VideoIcon size={18} />} title={t("videoTitle")} hint={t("videoHelp")}>
+        <div className="field">
+          <label className="visually-hidden" htmlFor="video-url">
+            {t("video")}
+          </label>
+          <div className="inline-form">
+            <span className="field-input">
+              <input
+                id="video-url"
+                type="url"
+                inputMode="url"
+                placeholder="https://www.youtube.com/watch?v=…"
+                value={videoUrl}
+                onChange={(event) => setVideoUrl(event.target.value)}
+              />
+            </span>
+            <button type="button" className="btn btn-outline" onClick={saveVideo} disabled={busy || videoUrl.trim() === (video?.externalUrl ?? "")}>
+              {t("saveVideo")}
+            </button>
+          </div>
         </div>
-        <span className="field-help">{t("videoHelp")}</span>
-      </div>
+      </EditorSection>
     </div>
   );
 }

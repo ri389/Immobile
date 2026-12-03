@@ -701,12 +701,43 @@
       },
       "submit": "Submit the listing",
       "submitting": "Sending…",
-      "typeIntro": "These two choices shape the rest of the form. You can change them until the listing is submitted.",
       "transactionHints": {
         "rent": "Find a tenant",
         "sale": "Find a buyer"
       },
-      "nextHint": "Choose a transaction and a property type to continue."
+      "nextHint": "Choose a transaction and a property type to continue.",
+      "intros": {
+        "type": "These two choices shape the rest of the form. You can change them until the listing is submitted.",
+        "location": "Help visitors place the property. Its exact position stays private until the visit.",
+        "details": "A precise listing attracts serious visits and avoids wasted trips.",
+        "price": "Set the price and the terms required on move-in.",
+        "photos": "Photos are the first thing visitors look at.",
+        "proofs": "Optional but recommended: a document reassures visitors.",
+        "summary": "Check each step before sending your listing."
+      },
+      "sections": {
+        "zone": "Which neighbourhood?",
+        "map": "Where exactly?",
+        "mapHint": "The public only sees an area of about 300 m around the pin.",
+        "landmark": "How do people find it?",
+        "text": "Describe the property",
+        "textHint": "A clear title and a complete description, without contact details.",
+        "size": "Surfaces and rooms",
+        "sizeHint": "Fill in what you know.",
+        "state": "Condition and furnishing",
+        "amenities": "Amenities",
+        "amenitiesHint": "Select everything the property offers.",
+        "price": "What price are you asking?",
+        "terms": "Terms and fees",
+        "termsHintRent": "Months of advance and deposit required on move-in, any agency fee.",
+        "termsHintSale": "Any agency fee.",
+        "check": "Where does your listing stand?",
+        "submit": "Send for review"
+      },
+      "stepComplete": "Complete",
+      "stepOptional": "Optional",
+      "stepEdit": "Edit",
+      "stepMissing": "Missing: {items}"
     },
     "photos": {
       "help": "At least {min} photos, 20 at most. The first one is the cover. Sharp, bright photos, ideally taken in daylight.",
@@ -733,7 +764,12 @@
         "listing_not_editable": "This listing can no longer be edited.",
         "generic": "“{name}” could not be uploaded. Please try again.",
         "video": "Link refused: use a YouTube or Vimeo link."
-      }
+      },
+      "photosTitle": "Your photos",
+      "drop": "Drop your photos here",
+      "dropOr": "or click to choose them",
+      "formats": "JPEG, PNG, WebP or HEIC. 10 MB max per photo.",
+      "videoTitle": "A video?"
     },
     "proofs": {
       "privacy": "These documents are private: only the verification team sees them. They are never published.",
@@ -758,7 +794,11 @@
         "pending": "Pending",
         "approved": "Accepted",
         "rejected": "Refused"
-      }
+      },
+      "addTitle": "Add a document",
+      "sentTitle": "Documents sent",
+      "drop": "Choose a file",
+      "chosen": "Selected file: {name}"
     }
   }
 }

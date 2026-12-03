@@ -52,6 +52,57 @@ export function EditorSteps({
   );
 }
 
+/** Bloc encadré d'une étape : icône, question, aide, puis les champs. */
+export function EditorSection({ icon, title, hint, children }: { icon: ReactNode; title: string; hint?: string; children: ReactNode }) {
+  return (
+    <section className="editor-section">
+      <header className="editor-section-head">
+        <span className="type-group-icon">{icon}</span>
+        <div>
+          <h3>{title}</h3>
+          {hint && <p>{hint}</p>}
+        </div>
+      </header>
+      {children}
+    </section>
+  );
+}
+
+/** Choix unique en pastilles ; un second clic sur la pastille choisie l'efface si `clearable`. */
+export function OptionPills<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  clearable = false,
+}: {
+  label: string;
+  options: { value: T; label: string }[];
+  value: T | null;
+  onChange: (value: T | null) => void;
+  clearable?: boolean;
+}) {
+  return (
+    <div className="option-field">
+      <span className="field-label">{label}</span>
+      <div className="type-pills" role="group" aria-label={label}>
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className="type-pill"
+            aria-pressed={value === option.value}
+            onClick={() => onChange(value === option.value && clearable ? null : option.value)}
+          >
+            {value === option.value && <CheckIcon size={15} />}
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Types de biens regroupés par catégorie (résidentiel, commercial, bureaux, terrain). */
 export function TypeChoice({
   types,
@@ -152,7 +203,7 @@ function NewListingForm() {
       <section className="account-card editor-card">
         <header className="editor-card-head">
           <h2 className="serif">{t("editor.steps.type")}</h2>
-          <p>{t("editor.typeIntro")}</p>
+          <p>{t("editor.intros.type")}</p>
         </header>
         <h3 className="editor-subtitle">{t("editor.transaction")}</h3>
         <TransactionChoice value={transaction} onChange={setTransaction} />

@@ -46,7 +46,7 @@ export function ZonePicker({ value, onChange }: { value: ZoneRef | null; onChang
   return (
     <div className="zone-picker">
       <label className="field">
-        <span className="field-label">{t("editor.zone")}</span>
+        <span className="visually-hidden">{t("editor.zone")}</span>
         <span className="field-input">
           <PinIcon />
           <input
@@ -64,7 +64,6 @@ export function ZonePicker({ value, onChange }: { value: ZoneRef | null; onChang
             onChange={(event) => setQuery(event.target.value)}
           />
         </span>
-        <span className="field-help">{t("editor.zoneHelp")}</span>
       </label>
       {open && visible.length > 0 && (
         <ul id={listId} role="listbox" className="zone-suggestions">
@@ -193,7 +192,7 @@ export function LocationPicker({ value, onChange }: { value: Point | null; onCha
   return (
     <div className="location-picker">
       <div className="location-picker-head">
-        <span className="field-label">{t("editor.pin")}</span>
+        <span className="field-help">{value ? t("editor.pinPlaced") : t("editor.pinHelp")}</span>
         <button type="button" className="pill pill-outline" onClick={useMyPosition} disabled={gps === "locating"}>
           <PinIcon size={16} />
           {gps === "locating" ? t("editor.locating") : t("editor.useGps")}
@@ -208,7 +207,6 @@ export function LocationPicker({ value, onChange }: { value: Point | null; onCha
           <div ref={container} className="map-canvas-live" />
         </div>
       )}
-      <p className="field-help">{value ? t("editor.pinPlaced") : t("editor.pinHelp")}</p>
     </div>
   );
 }

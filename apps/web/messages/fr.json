@@ -701,12 +701,43 @@
       },
       "submit": "Soumettre l’annonce",
       "submitting": "Envoi…",
-      "typeIntro": "Ces deux choix orientent la suite du formulaire. Vous pourrez les modifier tant que l’annonce n’est pas soumise.",
       "transactionHints": {
         "rent": "Trouver un locataire",
         "sale": "Trouver un acheteur"
       },
-      "nextHint": "Choisissez une transaction et un type de bien pour continuer."
+      "nextHint": "Choisissez une transaction et un type de bien pour continuer.",
+      "intros": {
+        "type": "Ces deux choix orientent la suite du formulaire. Vous pourrez les modifier tant que l’annonce n’est pas soumise.",
+        "location": "Aidez les visiteurs à situer le bien. Sa position exacte reste privée jusqu’à la visite.",
+        "details": "Une annonce précise attire des visites sérieuses et évite les déplacements inutiles.",
+        "price": "Indiquez le prix et les conditions demandées à l’entrée.",
+        "photos": "Les photos sont la première chose que les visiteurs regardent.",
+        "proofs": "Facultatif, mais recommandé : un justificatif rassure les visiteurs.",
+        "summary": "Vérifiez chaque étape avant d’envoyer votre annonce."
+      },
+      "sections": {
+        "zone": "Dans quel quartier ?",
+        "map": "Où exactement ?",
+        "mapHint": "Le public ne voit qu’une zone d’environ 300 m autour de l’épingle.",
+        "landmark": "Comment le trouver ?",
+        "text": "Présentez le bien",
+        "textHint": "Un titre clair et une description complète, sans coordonnées.",
+        "size": "Surfaces et pièces",
+        "sizeHint": "Renseignez ce que vous connaissez.",
+        "state": "État et ameublement",
+        "amenities": "Équipements",
+        "amenitiesHint": "Sélectionnez tout ce que le bien propose.",
+        "price": "Quel prix demandez-vous ?",
+        "terms": "Conditions et frais",
+        "termsHintRent": "Mois d’avance et de caution demandés à l’entrée, frais d’agence éventuels.",
+        "termsHintSale": "Frais d’agence éventuels.",
+        "check": "Où en est votre annonce ?",
+        "submit": "Envoyer pour vérification"
+      },
+      "stepComplete": "Complet",
+      "stepOptional": "Facultatif",
+      "stepEdit": "Modifier",
+      "stepMissing": "À compléter : {items}"
     },
     "photos": {
       "help": "Au moins {min} photos, 20 au maximum. La première est la couverture. Photos nettes et lumineuses, de jour de préférence.",
@@ -733,7 +764,12 @@
         "listing_not_editable": "Cette annonce n’est plus modifiable.",
         "generic": "« {name} » n’a pas pu être envoyée. Réessayez.",
         "video": "Lien refusé : utilisez un lien YouTube ou Vimeo."
-      }
+      },
+      "photosTitle": "Vos photos",
+      "drop": "Glissez vos photos ici",
+      "dropOr": "ou cliquez pour les choisir",
+      "formats": "JPEG, PNG, WebP ou HEIC. 10 Mo maximum par photo.",
+      "videoTitle": "Une vidéo ?"
     },
     "proofs": {
       "privacy": "Ces documents sont privés : seule l’équipe de vérification les consulte. Ils ne sont jamais publiés.",
@@ -758,7 +794,11 @@
         "pending": "En attente",
         "approved": "Accepté",
         "rejected": "Refusé"
-      }
+      },
+      "addTitle": "Ajouter un justificatif",
+      "sentTitle": "Documents envoyés",
+      "drop": "Choisissez un fichier",
+      "chosen": "Fichier choisi : {name}"
     }
   }
 }

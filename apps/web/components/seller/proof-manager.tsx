@@ -4,14 +4,15 @@ import { OWNERSHIP_PROOF_TYPES } from "@immobile/shared";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { sellerApi, type OwnershipProof } from "@/lib/seller-api";
-import { LockIcon } from "../icons";
+import { CheckIcon, FileIcon, LockIcon, ShieldCheckIcon, UploadIcon } from "../icons";
+import { EditorSection, OptionPills } from "./new-listing";
 
 /** Justificatif du droit de proposer le bien (étape 6) : privé, jamais publié, vu par la modération seule. */
 export function ProofManager({ listingId }: { listingId: string }) {
   const t = useTranslations("Seller.proofs");
   const input = useRef<HTMLInputElement>(null);
   const [proofs, setProofs] = useState<OwnershipProof[] | null>(null);
-  const [docType, setDocType] = useState<string>(OWNERSHIP_PROOF_TYPES[0]);
+  const [docType, setDocType] = useState<(typeof OWNERSHIP_PROOF_TYPES)[number]>(OWNERSHIP_PROOF_TYPES[0]);
   const [file, setFile] = useState<File | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
 
@@ -48,57 +49,56 @@ export function ProofManager({ listingId }: { listingId: string }) {
         <LockIcon />
         <span>{t("privacy")}</span>
       </p>
-      <p className="field-help">{t("help")}</p>
 
-      <div className="form-grid">
-        <label className="field">
-          <span className="field-label">{t("type")}</span>
-          <span className="field-input">
-            <select value={docType} onChange={(event) => setDocType(event.target.value)}>
-              {OWNERSHIP_PROOF_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {t(`types.${type}`)}
-                </option>
-              ))}
-            </select>
-          </span>
+      <EditorSection icon={<FileIcon size={18} />} title={t("addTitle")} hint={t("help")}>
+        <OptionPills
+          label={t("type")}
+          value={docType}
+          options={OWNERSHIP_PROOF_TYPES.map((type) => ({ value: type, label: t(`types.${type}`) }))}
+          onChange={(type) => type && setDocType(type)}
+        />
+        <input
+          ref={input}
+          id="proof-input"
+          type="file"
+          accept="application/pdf,image/jpeg,image/png"
+          className="visually-hidden"
+          onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+        />
+        <label htmlFor="proof-input" className={`dropzone dropzone-compact${file ? " has-file" : ""}`}>
+          <span className="dropzone-icon">{file ? <CheckIcon size={20} /> : <UploadIcon size={20} />}</span>
+          <strong>{file ? t("chosen", { name: file.name }) : t("drop")}</strong>
+          <span className="dropzone-formats">{t("formats")}</span>
         </label>
-        <label className="field">
-          <span className="field-label">{t("file")}</span>
-          <span className="field-input">
-            <input
-              ref={input}
-              type="file"
-              accept="application/pdf,image/jpeg,image/png"
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-            />
-          </span>
-          <span className="field-help">{t("formats")}</span>
-        </label>
-      </div>
-      {state === "error" && (
-        <p className="form-status form-status-error" role="alert">
-          {t("error")}
-        </p>
-      )}
-      <button type="button" className="btn btn-outline" onClick={send} disabled={!file || state === "sending"}>
-        {state === "sending" ? t("sending") : t("send")}
-      </button>
+        {state === "error" && (
+          <p className="form-status form-status-error" role="alert">
+            {t("error")}
+          </p>
+        )}
+        <div>
+          <button type="button" className="btn btn-primary" onClick={send} disabled={!file || state === "sending"}>
+            {state === "sending" ? t("sending") : t("send")}
+          </button>
+        </div>
+      </EditorSection>
 
       {proofs && proofs.length > 0 && (
-        <ul className="proof-list">
-          {proofs.map((proof) => (
-            <li key={proof.id}>
-              <span>{t(`types.${proof.docType}` as "types.land_title")}</span>
-              <span className={`status-badge proof-${proof.status}`}>{t(`status.${proof.status}`)}</span>
-              {proof.status === "pending" && (
-                <button type="button" className="link-button" onClick={() => remove(proof.id)}>
-                  {t("remove")}
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
+        <EditorSection icon={<ShieldCheckIcon size={18} />} title={t("sentTitle")}>
+          <ul className="proof-list">
+            {proofs.map((proof) => (
+              <li key={proof.id}>
+                <FileIcon size={18} />
+                <span>{t(`types.${proof.docType}` as "types.land_title")}</span>
+                <span className={`status-badge proof-${proof.status}`}>{t(`status.${proof.status}`)}</span>
+                {proof.status === "pending" && (
+                  <button type="button" className="link-button" onClick={() => remove(proof.id)}>
+                    {t("remove")}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </EditorSection>
       )}
     </div>
   );
