@@ -172,6 +172,10 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   const isDraft = listing.status === "draft" || listing.status === "refused";
   const isLive = listing.status === "published" || listing.status === "under_offer";
   const missingSteps = new Set(listing.missing.map((field) => STEP_OF[field]).filter((name): name is Step => Boolean(name)));
+  // Un brouillon neuf a tout à remplir : on ne signale une étape qu'une fois dépassée,
+  // ou partout après une soumission échouée ou un refus.
+  const flagAll = listing.status === "refused" || submitState.kind === "error";
+  const flaggedSteps = new Set([...missingSteps].filter((name) => flagAll || STEPS.indexOf(name) < STEPS.indexOf(step)));
   const text = `${fields.title ?? ""}\n${fields.description ?? ""}`;
   const contacts = detectContactDetails(text);
   const numberField = (key: keyof ListingDraftInput, label: string, options: { min?: number; max?: number; step?: number; suffix?: string; help?: string } = {}) => (
@@ -221,7 +225,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
         </p>
       )}
 
-      <EditorSteps current={step} missing={missingSteps} onSelect={goTo} />
+      <EditorSteps current={step} missing={flaggedSteps} onSelect={goTo} />
 
       <section className="account-card editor-card">
         <header className="editor-card-head">
