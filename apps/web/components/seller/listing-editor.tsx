@@ -176,6 +176,8 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   // ou partout après une soumission échouée ou un refus.
   const flagAll = listing.status === "refused" || submitState.kind === "error";
   const flaggedSteps = new Set([...missingSteps].filter((name) => flagAll || STEPS.indexOf(name) < STEPS.indexOf(step)));
+  const passed = (name: Step) => STEPS.indexOf(name) < STEPS.indexOf(step);
+  const completeSteps = new Set(STEPS.filter((name) => name !== "summary" && !missingSteps.has(name) && (flagAll || passed(name))));
   const text = `${fields.title ?? ""}\n${fields.description ?? ""}`;
   const contacts = detectContactDetails(text);
   const numberField = (key: keyof ListingDraftInput, label: string, options: { min?: number; max?: number; step?: number; suffix?: string; help?: string } = {}) => (
@@ -225,7 +227,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
         </p>
       )}
 
-      <EditorSteps current={step} missing={flaggedSteps} onSelect={goTo} />
+      <EditorSteps current={step} missing={flaggedSteps} complete={completeSteps} onSelect={goTo} />
 
       <section className="account-card editor-card">
         <header className="editor-card-head">
@@ -373,30 +375,32 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
         {step === "price" && (
           <>
             <EditorSection icon={<TagIcon size={18} />} title={tEditor("sections.price")} hint={tEditor("priceHelp")}>
-              <div className="form-grid">
+              <div className="price-row">
                 {numberField("priceXof", isRent ? tEditor("rent") : tEditor("salePrice"), {
                   min: 1,
                   suffix: "FCFA",
                   help: fields.priceXof ? formatPriceXof(fields.priceXof, locale) : undefined,
                 })}
+                {isRent && (
+                  <OptionPills
+                    label={tEditor("rentPeriod")}
+                    value={fields.rentPeriod ?? "month"}
+                    options={[
+                      { value: "month", label: tEditor("perMonth") },
+                      { value: "year", label: tEditor("perYear") },
+                    ]}
+                    onChange={(rentPeriod) => rentPeriod && patch({ rentPeriod })}
+                  />
+                )}
               </div>
-              {isRent && (
-                <OptionPills
-                  label={tEditor("rentPeriod")}
-                  value={fields.rentPeriod ?? "month"}
-                  options={[
-                    { value: "month", label: tEditor("perMonth") },
-                    { value: "year", label: tEditor("perYear") },
-                  ]}
-                  onChange={(rentPeriod) => rentPeriod && patch({ rentPeriod })}
-                />
-              )}
-              <div className="type-pills">
-                <button type="button" className="type-pill" aria-pressed={fields.negotiable ?? false} onClick={() => patch({ negotiable: !(fields.negotiable ?? false) })}>
-                  {fields.negotiable && <CheckIcon size={15} />}
-                  {tEditor("negotiable")}
-                </button>
-              </div>
+              <label className="switch-row">
+                <input type="checkbox" role="switch" checked={fields.negotiable ?? false} onChange={(event) => patch({ negotiable: event.target.checked })} />
+                <span className="switch-track" aria-hidden="true" />
+                <span className="switch-text">
+                  <strong>{tEditor("negotiable")}</strong>
+                  <span>{tEditor("negotiableHint")}</span>
+                </span>
+              </label>
             </EditorSection>
             <EditorSection icon={<KeyIcon size={18} />} title={tEditor("sections.terms")} hint={isRent ? tEditor("sections.termsHintRent") : tEditor("sections.termsHintSale")}>
               <div className="form-grid">

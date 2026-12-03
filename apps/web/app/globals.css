@@ -1244,9 +1244,15 @@ img {
   font-size: 12px;
   font-weight: 800;
 }
-.step-dot.is-missing {
-  background: var(--clay);
+/* Étape terminée : coche verte. Étape à compléter : point d'attention discret, pas une erreur. */
+.editor-steps .is-done .step-dot {
+  background: #2f7a4f;
   color: var(--white);
+}
+.editor-steps .is-missing .step-dot {
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px #d9822b;
+  color: #b4641a;
 }
 .editor-card {
   gap: 20px;
@@ -1624,6 +1630,79 @@ img {
 .proof-list .link-button {
   margin-left: auto;
 }
+/* Prix : montant et périodicité côte à côte, hauteurs alignées. */
+.price-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) auto;
+  justify-content: start;
+  align-items: start;
+  gap: 16px 24px;
+}
+.price-row .type-pill {
+  min-height: 50px;
+  padding: 0 20px;
+}
+/* Interrupteur avec intitulé et aide. */
+.switch-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--cream);
+  cursor: pointer;
+}
+.switch-row input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.switch-track {
+  flex: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--line-2);
+  transition: background 0.2s;
+}
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(58, 29, 18, 0.25);
+  transition: transform 0.2s var(--ease);
+}
+.switch-row input:checked + .switch-track {
+  background: var(--clay);
+}
+.switch-row input:checked + .switch-track::after {
+  transform: translateX(18px);
+}
+.switch-row input:focus-visible + .switch-track {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+.switch-text {
+  display: grid;
+  gap: 2px;
+}
+.switch-text strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+.switch-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
 /* Blocs encadrés des étapes : icône, question, aide, puis les champs. */
 .editor-section {
   display: grid;
@@ -1802,6 +1881,9 @@ img {
   }
   .editor-section {
     padding: 16px;
+  }
+  .price-row {
+    grid-template-columns: 1fr;
   }
   .inline-form {
     flex-direction: column;

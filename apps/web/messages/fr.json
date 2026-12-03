@@ -737,7 +737,10 @@
       "stepComplete": "Complet",
       "stepOptional": "Facultatif",
       "stepEdit": "Modifier",
-      "stepMissing": "À compléter : {items}"
+      "stepMissing": "À compléter : {items}",
+      "stepToComplete": "À compléter",
+      "stepDone": "Terminé",
+      "negotiableHint": "Les visiteurs verront que le prix peut se discuter."
     },
     "photos": {
       "help": "Au moins {min} photos, 20 au maximum. La première est la couverture. Photos nettes et lumineuses, de jour de préférence.",

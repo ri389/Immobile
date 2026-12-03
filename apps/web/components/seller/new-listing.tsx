@@ -20,33 +20,45 @@ const CATEGORY_ICONS: Record<string, (props: { size?: number }) => ReactNode> = 
   land: LandIcon,
 };
 
-/** Fil des étapes de l'assistant ; sans `onSelect`, les étapes suivantes restent inaccessibles. */
+/**
+ * Fil des étapes de l'assistant ; sans `onSelect`, les étapes suivantes restent inaccessibles.
+ * `complete` : étapes terminées (coche) ; `missing` : étapes à compléter (point d'attention discret).
+ */
 export function EditorSteps({
   current,
   missing = new Set(),
+  complete = new Set(),
   onSelect,
 }: {
   current: ListingStep;
   missing?: Set<ListingStep>;
+  complete?: Set<ListingStep>;
   onSelect?: (step: ListingStep) => void;
 }) {
   const t = useTranslations("Seller.editor");
   return (
     <nav className="editor-steps" aria-label={t("stepsLabel")}>
       <ol>
-        {LISTING_STEPS.map((name, index) => (
-          <li key={name}>
-            <button
-              type="button"
-              aria-current={current === name ? "step" : undefined}
-              disabled={!onSelect && current !== name}
-              onClick={() => onSelect?.(name)}
-            >
-              <span className={`step-dot${missing.has(name) ? " is-missing" : ""}`}>{missing.has(name) ? "!" : index + 1}</span>
-              <span className="step-name">{t(`steps.${name}`)}</span>
-            </button>
-          </li>
-        ))}
+        {LISTING_STEPS.map((name, index) => {
+          const state = current === name ? "current" : missing.has(name) ? "missing" : complete.has(name) ? "done" : "todo";
+          const note = state === "missing" ? t("stepToComplete") : state === "done" ? t("stepDone") : undefined;
+          return (
+            <li key={name}>
+              <button
+                type="button"
+                className={`is-${state}`}
+                aria-current={current === name ? "step" : undefined}
+                disabled={!onSelect && current !== name}
+                title={note}
+                onClick={() => onSelect?.(name)}
+              >
+                <span className="step-dot">{state === "done" ? <CheckIcon size={13} /> : state === "missing" ? "!" : index + 1}</span>
+                <span className="step-name">{t(`steps.${name}`)}</span>
+                {note && <span className="visually-hidden">({note})</span>}
+              </button>
+            </li>
+          );
+        })}
       </ol>
     </nav>
   );

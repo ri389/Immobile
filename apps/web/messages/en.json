@@ -737,7 +737,10 @@
       "stepComplete": "Complete",
       "stepOptional": "Optional",
       "stepEdit": "Edit",
-      "stepMissing": "Missing: {items}"
+      "stepMissing": "Missing: {items}",
+      "stepToComplete": "To complete",
+      "stepDone": "Done",
+      "negotiableHint": "Visitors will see that the price is open to discussion."
     },
     "photos": {
       "help": "At least {min} photos, 20 at most. The first one is the cover. Sharp, bright photos, ideally taken in daylight.",
