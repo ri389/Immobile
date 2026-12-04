@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { moderationApi } from "@/lib/moderation-api";
 import { fetchReference, type Labeled } from "@/lib/seller-api";
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, FileIcon, ListIcon, PinIcon, ShieldCheckIcon, UserIcon, WarningIcon } from "../icons";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, FileIcon, ListIcon, PinIcon, ShieldCheckIcon, TrashIcon, UserIcon, WarningIcon } from "../icons";
 import { ListingImage } from "../listing-image";
 import { EditorSection, type PropertyType } from "../seller/new-listing";
 import { factSlots, profileOf } from "../seller/property-profile";
@@ -56,6 +56,12 @@ export function ModerationReview({ listingId }: { listingId: string }) {
       active = false;
     };
   }, [listingId]);
+
+  function openReason(next: "reject" | "suspend" | "delete") {
+    setReason("");
+    setNotice(null);
+    setMode(next);
+  }
 
   async function decide(decision: Decision) {
     setSending(true);
@@ -325,47 +331,43 @@ export function ModerationReview({ listingId }: { listingId: string }) {
                 </div>
               </div>
             ) : (
-              <div className="review-actions review-actions-stack">
-                {listing.status === "pending" && (
-                  <button type="button" className="btn btn-primary btn-block" onClick={() => decide("approve")} disabled={sending}>
+              <div className="decision">
+                {notice?.kind === "done" && nextId && (
+                  <Link className="btn btn-primary btn-block decision-btn" href={`/admin/annonces/${nextId}`}>
+                    {t("nextInQueue")}
+                    <ArrowRightIcon size={18} />
+                  </Link>
+                )}
+                {(listing.status === "pending" || listing.status === "suspended") && (
+                  <button
+                    type="button"
+                    className={`btn ${notice?.kind === "done" && nextId ? "btn-outline" : "btn-primary"} btn-block decision-btn`}
+                    onClick={() => decide(listing.status === "pending" ? "approve" : "reinstate")}
+                    disabled={sending}
+                  >
                     <CheckIcon size={18} />
-                    {sending ? t("actions.sending") : t("actions.approve")}
+                    {sending ? t("actions.sending") : listing.status === "pending" ? t("actions.approve") : t("actions.reinstate")}
                   </button>
                 )}
-                {listing.status === "suspended" && (
-                  <button type="button" className="btn btn-primary btn-block" onClick={() => decide("reinstate")} disabled={sending}>
-                    {sending ? t("actions.sending") : t("actions.reinstate")}
-                  </button>
+                {(canReject || canSuspend) && (
+                  <div className="decision-secondary">
+                    {canReject && (
+                      <button type="button" className="btn btn-outline decision-btn-sm" onClick={() => openReason("reject")} disabled={sending}>
+                        {t("actions.reject")}
+                      </button>
+                    )}
+                    {canSuspend && (
+                      <button type="button" className="btn btn-outline decision-btn-sm" onClick={() => openReason("suspend")} disabled={sending}>
+                        {t("actions.suspend")}
+                      </button>
+                    )}
+                  </div>
                 )}
-                {canReject && (
-                  <button type="button" className="btn btn-outline btn-block" onClick={() => {
-                      setReason("");
-                      setMode("reject");
-                    }} disabled={sending}>
-                    {t("actions.reject")}
-                  </button>
-                )}
-                {canSuspend && (
-                  <button type="button" className="btn btn-outline btn-block" onClick={() => {
-                      setReason("");
-                      setMode("suspend");
-                    }} disabled={sending}>
-                    {t("actions.suspend")}
-                  </button>
-                )}
-                <button type="button" className="btn btn-danger-outline btn-block" onClick={() => {
-                    setReason("");
-                    setMode("delete");
-                  }} disabled={sending}>
+                <button type="button" className="decision-danger" onClick={() => openReason("delete")} disabled={sending}>
+                  <TrashIcon size={16} />
                   {t("actions.delete")}
                 </button>
               </div>
-            )}
-            {notice?.kind === "done" && nextId && (
-              <Link className="btn btn-outline btn-block" href={`/admin/annonces/${nextId}`}>
-                {t("nextInQueue")}
-                <ArrowRightIcon size={18} />
-              </Link>
             )}
           </EditorSection>
 

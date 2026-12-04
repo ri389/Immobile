@@ -1128,8 +1128,47 @@ img {
   justify-content: flex-end;
   gap: 10px;
 }
-.review-actions-stack {
+/* Colonne de décision : action principale, actions secondaires côte à côte, suppression à part. */
+.decision {
   display: grid;
+  gap: 10px;
+}
+.decision-btn {
+  height: 48px;
+  font-size: 15px;
+}
+.decision-secondary {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.decision-btn-sm {
+  height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.decision-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 12px 0 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font: 700 13.5px var(--sans);
+  color: #a3301b;
+  cursor: pointer;
+}
+.decision-danger:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.decision-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 /* Motif ouvert : « Annuler » et « Confirmer » plus petits, côte à côte. */
 .review-reason .review-actions {
@@ -1231,15 +1270,6 @@ img {
 .btn-danger:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-.btn-danger-outline {
-  background: var(--white);
-  border: 1px solid #e2b6a8;
-  color: #a3301b;
-}
-.btn-danger-outline:hover:not(:disabled) {
-  border-color: #a3301b;
-  background: var(--warn-bg);
 }
 @media (max-width: 960px) {
   .review-layout {

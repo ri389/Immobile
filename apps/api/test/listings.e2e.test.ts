@@ -315,7 +315,8 @@ describe("Annonces (e2e)", () => {
     const third = await readyListing(seller, 0.03);
     const refused = await api().post(`/api/v1/seller/listings/${third}/submit`).set("Cookie", seller.cookie).expect(409);
     expect(refused.body).toMatchObject({ code: "listing_limit_reached", limit: 2 });
-  });
+    // Plusieurs publications avec envoi de photos : plus lent que la limite par défaut (5 s).
+  }, 20_000);
 
   it("publie directement l'annonce suivante d'un vendeur vérifié (RG-ANN-01)", async () => {
     const seller = await createSeller();
@@ -422,7 +423,12 @@ describe("Annonces (e2e)", () => {
   it("suspension par la modération : le vendeur ne peut pas la lever", async () => {
     const seller = await createSeller();
     const id = await publish(seller, 0.09);
+    send.mockClear();
     await api().post(`/api/v1/moderation/listings/${id}/suspend`).set("Cookie", moderator).send({ reason: "Litige foncier signalé." }).expect(200);
+    const [mail] = mailsTagged("listing-suspended");
+    expect(mail?.subject).toBe("Votre annonce a été suspendue");
+    expect(mail?.text).toContain("Litige foncier signalé.");
+    expect(mail?.text).toContain("/vendeur/annonces/nouvelle");
     const blocked = await api().post(`/api/v1/seller/listings/${id}/resume`).set("Cookie", seller.cookie).expect(403);
     expect(blocked.body.code).toBe("suspended_by_moderation");
     const back = await api().post(`/api/v1/moderation/listings/${id}/reinstate`).set("Cookie", moderator).expect(200);

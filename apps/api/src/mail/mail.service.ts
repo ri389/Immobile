@@ -3,7 +3,7 @@ import type { Locale } from "@immobile/shared";
 import { ENV, type Env } from "../config/env";
 import { MAIL_TRANSPORT, type MailAddress, type MailTransport, type SentMail } from "./mail.types";
 import { accountLockedTemplate } from "./templates/account-locked";
-import { listingApprovedTemplate, listingRefusedTemplate, listingReminderTemplate, listingRemovedTemplate } from "./templates/listing";
+import { listingApprovedTemplate, listingRefusedTemplate, listingReminderTemplate, listingRemovedTemplate, listingSuspendedTemplate } from "./templates/listing";
 import { passwordChangedTemplate, resetPasswordTemplate } from "./templates/password";
 import { verifyEmailTemplate } from "./templates/verify-email";
 
@@ -117,6 +117,12 @@ export class MailService {
       link: this.siteLink(mail.locale, `/vendeur/annonces/${mail.listingId}`),
     });
     return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-refused"] }, this.from);
+  }
+
+  /** Annonce suspendue par la modération : motif, et invitation à publier une nouvelle annonce (M15). */
+  async sendListingSuspended(mail: ListingMailRecipient & { reason: string }): Promise<SentMail> {
+    const content = listingSuspendedTemplate({ ...mail, link: this.siteLink(mail.locale, "/vendeur/annonces/nouvelle") });
+    return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-suspended"] }, this.from);
   }
 
   /** Annonce supprimée par la modération, avec le motif (M15). */

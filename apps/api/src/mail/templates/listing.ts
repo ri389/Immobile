@@ -100,6 +100,37 @@ const REMINDER: Copy<ListingMailData & { days: number }> = {
   }),
 };
 
+const SUSPENDED: Copy<ListingMailData & { reason: string }> = {
+  fr: ({ displayName, title, link, reason }) => ({
+    subject: "Votre annonce a été suspendue",
+    preheader: `« ${title} » n'est plus visible sur Immobile.`,
+    heading: "Votre annonce a été suspendue",
+    paragraphs: [
+      `Bonjour ${displayName},`,
+      `Votre annonce « ${title} » a été suspendue par l'équipe de modération : elle n'est plus visible sur le site. Motif indiqué :`,
+      reason,
+      "Vous ne pouvez pas la remettre en ligne vous-même. Si le bien est toujours disponible, publiez une nouvelle annonce qui tient compte de ce motif : elle sera examinée rapidement.",
+    ],
+    button: { label: "Publier une nouvelle annonce", url: link },
+    notes: ["Une question sur cette décision ? Répondez à l'équipe depuis votre espace vendeur."],
+    linkHint: HINT.fr,
+  }),
+  en: ({ displayName, title, link, reason }) => ({
+    subject: "Your listing has been suspended",
+    preheader: `“${title}” is no longer visible on Immobile.`,
+    heading: "Your listing has been suspended",
+    paragraphs: [
+      `Hello ${displayName},`,
+      `Your listing “${title}” was suspended by the moderation team: it is no longer visible on the site. Reason given:`,
+      reason,
+      "You cannot put it back online yourself. If the property is still available, publish a new listing that takes this reason into account: it will be reviewed quickly.",
+    ],
+    button: { label: "Publish a new listing", url: link },
+    notes: ["A question about this decision? Reply to the team from your seller space."],
+    linkHint: HINT.en,
+  }),
+};
+
 const REMOVED: Copy<ListingMailData & { reason: string }> = {
   fr: ({ displayName, title, link, reason }) => ({
     subject: "Votre annonce a été supprimée",
@@ -129,3 +160,4 @@ export const listingApprovedTemplate = (data: ListingMailData) => render(APPROVE
 export const listingRefusedTemplate = (data: ListingMailData & { reason: string }) => render(REFUSED, data);
 export const listingReminderTemplate = (data: ListingMailData & { days: number }) => render(REMINDER, data);
 export const listingRemovedTemplate = (data: ListingMailData & { reason: string }) => render(REMOVED, data);
+export const listingSuspendedTemplate = (data: ListingMailData & { reason: string }) => render(SUSPENDED, data);

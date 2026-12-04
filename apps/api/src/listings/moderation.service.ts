@@ -172,6 +172,13 @@ export class ModerationService {
       })
       .where(eq(listings.id, id));
     await this.audit(actor, "listing.suspend", "listing", id, { status: row.status }, { status: "suspended", reason });
+    // Une suspension déjà en place (motif complété) ne renvoie pas d'e-mail.
+    if (row.status !== "suspended") {
+      const contact = await this.sellerContact(row.sellerId);
+      await this.mail
+        .sendListingSuspended({ to: { email: contact.email, name: contact.displayName }, ...contact, title: row.title, reason })
+        .catch((error: unknown) => this.logger.error(`E-mail « annonce suspendue » non envoyé : ${(error as Error).message}`));
+    }
     return this.get(id);
   }
 
