@@ -682,7 +682,10 @@
         "landSurfaceM2": "the plot size",
         "priceXof": "the price",
         "rentPeriod": "the rent period",
-        "photos": "at least 3 photos"
+        "photos": "at least 3 photos",
+        "transaction": "the type of transaction",
+        "typeCode": "the type of property",
+        "contacts": "remove the contact details from the text"
       },
       "complete": "Your listing is complete.",
       "duplicateWarning": "You already have a very similar listing (same type, place and size). If it is the same property, edit the existing listing instead.",
@@ -795,7 +798,9 @@
         "advanceMonths": "E.g. 3",
         "depositMonths": "E.g. 2",
         "agencyFee": "E.g. 50000"
-      }
+      },
+      "nextBlocked": "To continue, complete: {items}.",
+      "stepLocked": "Finish the previous steps first"
     },
     "photos": {
       "help": "At least {min} photos, 20 at most. The first one is the cover. Sharp, bright photos, ideally taken in daylight.",

@@ -682,7 +682,10 @@
         "landSurfaceM2": "la surface du terrain",
         "priceXof": "le prix",
         "rentPeriod": "la périodicité du loyer",
-        "photos": "au moins 3 photos"
+        "photos": "au moins 3 photos",
+        "transaction": "le type de transaction",
+        "typeCode": "le type de bien",
+        "contacts": "retirez les coordonnées du texte"
       },
       "complete": "Votre annonce est complète.",
       "duplicateWarning": "Vous avez déjà une annonce très proche (même type, même endroit, même surface). S’il s’agit du même bien, modifiez plutôt l’annonce existante.",
@@ -795,7 +798,9 @@
         "advanceMonths": "Ex. 3",
         "depositMonths": "Ex. 2",
         "agencyFee": "Ex. 50000"
-      }
+      },
+      "nextBlocked": "Pour continuer, complétez : {items}.",
+      "stepLocked": "Terminez d’abord les étapes précédentes"
     },
     "photos": {
       "help": "Au moins {min} photos, 20 au maximum. La première est la couverture. Photos nettes et lumineuses, de jour de préférence.",

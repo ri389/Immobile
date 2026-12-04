@@ -28,11 +28,14 @@ export function EditorSteps({
   current,
   missing = new Set(),
   complete = new Set(),
+  reachable,
   onSelect,
 }: {
   current: ListingStep;
   missing?: Set<ListingStep>;
   complete?: Set<ListingStep>;
+  /** Étapes accessibles depuis le fil ; par défaut, toutes si `onSelect` est fourni. */
+  reachable?: (step: ListingStep) => boolean;
   onSelect?: (step: ListingStep) => void;
 }) {
   const t = useTranslations("Seller.editor");
@@ -41,14 +44,15 @@ export function EditorSteps({
       <ol>
         {LISTING_STEPS.map((name, index) => {
           const state = current === name ? "current" : missing.has(name) ? "missing" : complete.has(name) ? "done" : "todo";
-          const note = state === "missing" ? t("stepToComplete") : state === "done" ? t("stepDone") : undefined;
+          const locked = current !== name && (!onSelect || (reachable ? !reachable(name) : false));
+          const note = locked && onSelect ? t("stepLocked") : state === "missing" ? t("stepToComplete") : state === "done" ? t("stepDone") : undefined;
           return (
             <li key={name}>
               <button
                 type="button"
                 className={`is-${state}`}
                 aria-current={current === name ? "step" : undefined}
-                disabled={!onSelect && current !== name}
+                disabled={locked}
                 title={note}
                 onClick={() => onSelect?.(name)}
               >

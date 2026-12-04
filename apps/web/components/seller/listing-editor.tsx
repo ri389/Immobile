@@ -82,7 +82,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const stepParam = Number(searchParams.get("etape") ?? "1");
-  const step: Step = STEPS[Math.min(Math.max(stepParam, 1), STEPS.length) - 1]!;
+  const requestedStep: Step = STEPS[Math.min(Math.max(stepParam, 1), STEPS.length) - 1]!;
 
   useEffect(() => {
     let active = true;
@@ -134,6 +134,8 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   }
 
   async function goTo(target: Step) {
+    // La périodicité affichée par défaut (« par mois ») n'est enregistrée qu'ici si rien n'a été choisi.
+    if ((fields.transaction ?? listing?.transaction) === "rent" && !fields.rentPeriod) patch({ rentPeriod: "month" });
     await flush();
     router.replace(`/vendeur/annonces/${listingId}?etape=${STEPS.indexOf(target) + 1}`, { scroll: true });
   }
@@ -177,12 +179,41 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   const missingSteps = new Set(listing.missing.map((field) => STEP_OF[field]).filter((name): name is Step => Boolean(name)));
   // Un brouillon neuf a tout à remplir : on ne signale une étape qu'une fois dépassée,
   // ou partout après une soumission échouée ou un refus.
+  const text = `${fields.title ?? ""}\n${fields.description ?? ""}`;
+  const contacts = detectContactDetails(text);
   const flagAll = listing.status === "refused" || submitState.kind === "error";
+
+  /** Ce qui manque pour quitter une étape (mêmes règles que l'API à la soumission). */
+  const gapsOf = (name: Step): string[] => {
+    const gaps: string[] = [];
+    if (name === "type") {
+      if (!fields.transaction) gaps.push("transaction");
+      if (!fields.typeCode) gaps.push("typeCode");
+    } else if (name === "location") {
+      if (!listing.zonePath.at(-1)) gaps.push("zoneId");
+      if (!fields.location) gaps.push("location");
+      if (!fields.landmark?.trim()) gaps.push("landmark");
+    } else if (name === "details") {
+      const title = (fields.title ?? "").trim().length;
+      if (title < LISTING_TITLE_MIN || title > LISTING_TITLE_MAX) gaps.push("title");
+      if ((fields.description ?? "").trim().length < LISTING_DESCRIPTION_MIN) gaps.push("description");
+      if (category === "land" ? !fields.landSurfaceM2 && !fields.surfaceM2 : !fields.surfaceM2) gaps.push(category === "land" ? "landSurfaceM2" : "surfaceM2");
+      if (contacts.length > 0) gaps.push("contacts");
+    } else if (name === "price") {
+      if (!fields.priceXof) gaps.push("priceXof");
+    } else if (name === "photos") {
+      if (listing.media.filter((item) => item.kind === "photo").length < MIN_PHOTOS) gaps.push("photos");
+    }
+    return gaps;
+  };
+  const firstIncomplete = STEPS.findIndex((name) => gapsOf(name).length > 0);
+  const lastReachable = firstIncomplete === -1 ? STEPS.length - 1 : firstIncomplete;
+  // Une adresse qui saute des étapes incomplètes ramène à la première d'entre elles.
+  const step: Step = STEPS[Math.min(STEPS.indexOf(requestedStep), lastReachable)]!;
+  const currentGaps = gapsOf(step);
   const flaggedSteps = new Set([...missingSteps].filter((name) => flagAll || STEPS.indexOf(name) < STEPS.indexOf(step)));
   const passed = (name: Step) => STEPS.indexOf(name) < STEPS.indexOf(step);
   const completeSteps = new Set(STEPS.filter((name) => name !== "summary" && !missingSteps.has(name) && (flagAll || passed(name))));
-  const text = `${fields.title ?? ""}\n${fields.description ?? ""}`;
-  const contacts = detectContactDetails(text);
   const numberField = (key: keyof ListingDraftInput, label: string, options: { min?: number; max?: number; step?: number; suffix?: string; help?: string; placeholder?: string } = {}) => (
     <label className="field">
       <span className="field-label">{label}</span>
@@ -231,7 +262,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
         </p>
       )}
 
-      <EditorSteps current={step} missing={flaggedSteps} complete={completeSteps} onSelect={goTo} />
+      <EditorSteps current={step} missing={flaggedSteps} complete={completeSteps} reachable={(name) => STEPS.indexOf(name) <= lastReachable} onSelect={goTo} />
 
       <section className="account-card editor-card">
         <header className="editor-card-head">
@@ -528,8 +559,13 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
           ) : (
             <span />
           )}
+          {STEPS.indexOf(step) < STEPS.length - 1 && currentGaps.length > 0 && (
+            <span className="editor-nav-hint editor-nav-blocked" role="status">
+              {tEditor("nextBlocked", { items: currentGaps.map((gap) => tEditor(`missing.${gap}` as "missing.title")).join(", ") })}
+            </span>
+          )}
           {STEPS.indexOf(step) < STEPS.length - 1 && (
-            <button type="button" className="btn btn-primary" onClick={() => goTo(STEPS[STEPS.indexOf(step) + 1]!)}>
+            <button type="button" className="btn btn-primary" disabled={currentGaps.length > 0} onClick={() => goTo(STEPS[STEPS.indexOf(step) + 1]!)}>
               {tEditor("next")}
               <ArrowRightIcon size={18} />
             </button>

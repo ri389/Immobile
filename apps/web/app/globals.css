@@ -1284,6 +1284,14 @@ img {
   font-size: 13px;
   color: var(--muted);
 }
+.editor-nav-blocked {
+  flex: 1;
+  text-align: right;
+  color: var(--clay-dark);
+}
+.editor-nav .btn:disabled {
+  cursor: not-allowed;
+}
 .editor-steps button:disabled {
   cursor: default;
   color: var(--muted);
