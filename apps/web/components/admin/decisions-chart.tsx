@@ -4,6 +4,7 @@ import { MODERATION_STATS_PERIODS, type ModerationStats } from "@immobile/shared
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { moderationStatsApi } from "@/lib/moderation-api";
+import { BarChartIcon, ChevronDownIcon, TableIcon } from "../icons";
 
 /** Séries empilées de bas en haut ; couleurs validées (contraste et daltonisme) sur fond blanc. */
 const SERIES = [
@@ -91,21 +92,29 @@ export function DecisionsChart() {
       <header className="admin-panel-head chart-head">
         <div>
           <h2>{t("chart.title")}</h2>
-          <p>{t("chart.subtitle", { days })}</p>
+          <p>{t("chart.subtitle")}</p>
         </div>
         <div className="chart-filters">
-          <div className="segmented-control chart-segmented" role="group" aria-label={t("chart.period")}>
-            {MODERATION_STATS_PERIODS.map((period) => (
-              <button key={period} type="button" aria-pressed={days === period} onClick={() => setDays(period)}>
-                {t("chart.days", { count: period })}
-              </button>
-            ))}
-          </div>
-          <div className="segmented-control chart-segmented" role="group" aria-label={t("chart.view")}>
+          <label className="chart-period">
+            <span className="visually-hidden">{t("chart.period")}</span>
+            <span className="pager-select">
+              <select value={days} onChange={(event) => setDays(Number(event.target.value))}>
+                {MODERATION_STATS_PERIODS.map((period) => (
+                  <option key={period} value={period}>
+                    {t("chart.days", { count: period })}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon size={14} />
+            </span>
+          </label>
+          <div className="view-toggle" role="group" aria-label={t("chart.view")}>
             <button type="button" aria-pressed={view === "chart"} onClick={() => setView("chart")}>
+              <BarChartIcon size={16} />
               {t("chart.viewChart")}
             </button>
             <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")}>
+              <TableIcon size={16} />
               {t("chart.viewTable")}
             </button>
           </div>

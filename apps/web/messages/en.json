@@ -1061,9 +1061,9 @@
     "queueTitle": "Listing moderation",
     "chart": {
       "title": "Moderation decisions",
-      "subtitle": "Per day, over the last {days} days",
+      "subtitle": "Approved, refused and removed, day by day.",
       "period": "Period",
-      "days": "{count} d",
+      "days": "Last {count} days",
       "view": "View",
       "viewChart": "Chart",
       "viewTable": "Table",

@@ -1061,9 +1061,9 @@
     "queueTitle": "Modération des annonces",
     "chart": {
       "title": "Décisions de modération",
-      "subtitle": "Par jour, sur les {days} derniers jours",
+      "subtitle": "Validées, refusées et retirées, jour par jour.",
       "period": "Période",
-      "days": "{count} j",
+      "days": "{count} derniers jours",
       "view": "Affichage",
       "viewChart": "Graphique",
       "viewTable": "Tableau",
