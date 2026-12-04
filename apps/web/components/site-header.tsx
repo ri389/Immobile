@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
-import { AccountLinks } from "./account-links";
+import { AccountLinks, HeaderCta } from "./account-links";
 import { Brand } from "./brand";
 import { CloseIcon, MenuIcon } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
@@ -35,9 +35,7 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
             <LanguageSwitcher className="pill hide-sm" />
           </Suspense>
           <AccountLinks variant="header" />
-          <Link className="pill pill-accent hide-md" href="/vendeur">
-            {t("publish")}
-          </Link>
+          <HeaderCta className="pill pill-accent hide-md" />
           <details className="mobile-menu">
             <summary className="pill pill-icon" aria-label={t("menu")}>
               <MenuIcon className="when-closed" />

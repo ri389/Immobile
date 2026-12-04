@@ -40,7 +40,7 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   if (variant === "mobile") {
     return (
       <>
-        {session.user.roles.some((role) => MODERATION_ROLES.includes(role)) && (
+        {isStaff(session.user.roles) && (
           <Link className="btn btn-outline" href="/admin">
             {t("backOffice")}
           </Link>
@@ -62,12 +62,13 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
       </summary>
       <div className="account-menu-panel">
         <p className="account-menu-email">{session.user.email}</p>
-        <Link className="account-menu-link" href="/vendeur">
-          {t("sellerSpace")}
-        </Link>
-        {session.user.roles.some((role) => MODERATION_ROLES.includes(role)) && (
+        {isStaff(session.user.roles) ? (
           <Link className="account-menu-link" href="/admin">
             {t("backOffice")}
+          </Link>
+        ) : (
+          <Link className="account-menu-link" href="/vendeur">
+            {t("sellerSpace")}
           </Link>
         )}
         <Link className="account-menu-link" href="/mon-compte/securite">
@@ -78,5 +79,28 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
         </button>
       </div>
     </details>
+  );
+}
+
+/** Comptes de l'équipe de modération : ils jugent les annonces et n'en publient pas. */
+function isStaff(roles: string[]) {
+  return roles.some((role) => MODERATION_ROLES.includes(role));
+}
+
+/** Bouton principal de l'en-tête : « Publier un bien », ou « Back-office » pour l'équipe de modération. */
+export function HeaderCta({ className }: { className: string }) {
+  const t = useTranslations("Header");
+  const session = useSession();
+  if (session.status === "authenticated" && isStaff(session.user.roles)) {
+    return (
+      <Link className={className} href="/admin">
+        {t("backOffice")}
+      </Link>
+    );
+  }
+  return (
+    <Link className={className} href="/vendeur">
+      {t("publish")}
+    </Link>
   );
 }
