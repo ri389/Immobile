@@ -335,6 +335,20 @@ describe("Annonces (e2e)", () => {
     expect(queued.body.flags).toContain("critical_change");
   });
 
+  it("garde au moins 3 photos sur une annonce soumise ou en ligne", async () => {
+    const seller = await createSeller();
+    const id = await publish(seller, 0.11);
+    const listing = await api().get(`/api/v1/seller/listings/${id}`).set("Cookie", seller.cookie).expect(200);
+    const photo = (listing.body.media as { id: string; kind: string }[]).find((item) => item.kind === "photo")!;
+    const refused = await api().delete(`/api/v1/seller/listings/${id}/media/${photo.id}`).set("Cookie", seller.cookie).expect(409);
+    expect(refused.body).toMatchObject({ code: "min_photos_required", min: 3 });
+
+    // Avec une photo de plus, le retrait redevient possible.
+    await api().post(`/api/v1/seller/listings/${id}/photos`).set("Cookie", seller.cookie).attach("file", await image(), "p.jpg").expect(201);
+    const kept = await api().delete(`/api/v1/seller/listings/${id}/media/${photo.id}`).set("Cookie", seller.cookie).expect(200);
+    expect((kept.body as { kind: string }[]).filter((item) => item.kind === "photo")).toHaveLength(3);
+  });
+
   it("refus avec motif, correction puis nouvelle soumission", async () => {
     const seller = await createSeller();
     const id = await readyListing(seller, 0.07);

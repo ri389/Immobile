@@ -468,6 +468,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
             listingId={listingId}
             media={listing.media}
             minPhotos={MIN_PHOTOS}
+            keepMinimum={!["draft", "refused"].includes(listing.status)}
             onChange={(media: MediaDto[]) => {
               setListing((current) => (current ? { ...current, media, photoCount: media.filter((m) => m.kind === "photo").length } : current));
               void sellerApi.listing(listingId).then((result) => result.ok && setListing(result.data));

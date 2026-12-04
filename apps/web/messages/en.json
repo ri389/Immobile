@@ -827,13 +827,15 @@
         "media_limit_reached": "You have reached the maximum number of photos.",
         "listing_not_editable": "This listing can no longer be edited.",
         "generic": "“{name}” could not be uploaded. Please try again.",
-        "video": "Link refused: use a YouTube or Vimeo link."
+        "video": "Link refused: use a YouTube or Vimeo link.",
+        "min_photos_required": "This photo cannot be removed: the listing must keep at least {min} photos."
       },
       "photosTitle": "Your photos",
       "drop": "Drop your photos here",
       "dropOr": "or click to choose them",
       "formats": "JPEG, PNG, WebP or HEIC. 10 MB max per photo.",
-      "videoTitle": "A video?"
+      "videoTitle": "A video?",
+      "keepMinimum": "A submitted or live listing keeps at least {min} photos: add one before removing another."
     },
     "proofs": {
       "privacy": "These documents are private: only the verification team sees them. They are never published.",

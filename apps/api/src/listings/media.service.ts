@@ -18,6 +18,8 @@ const MAX_PLANS = 5;
 const PROOF_MAX_BYTES = 10 * 1024 * 1024;
 /** Luminosité moyenne (0-255) en dessous de laquelle la photo est jugée trop sombre. */
 const DARK_THRESHOLD = 45;
+/** Statuts où l'annonce n'a pas encore été soumise (ou doit l'être à nouveau) : photos libres. */
+const DRAFT_STATUSES: readonly string[] = ["draft", "refused"];
 
 export interface UploadedFile {
   buffer: Buffer;
@@ -198,6 +200,19 @@ export class MediaService {
   async remove(userId: string, listingId: string, mediaId: string) {
     const row = await this.editable(userId, listingId);
     const item = await this.ownedMedia(row, mediaId);
+    // Une annonce soumise ou en ligne garde toujours le minimum de photos exigé à la soumission.
+    if (item.kind === "photo" && !DRAFT_STATUSES.includes(row.status)) {
+      const minPhotos = await this.settings.get("listing.photos.min");
+      const [{ photos }] = await this.db
+        .select({ photos: count() })
+        .from(media)
+        .where(and(eq(media.propertyId, row.propertyId), eq(media.kind, "photo"), isNull(media.deletedAt)));
+      if (photos <= minPhotos) {
+        throw apiError(HttpStatus.CONFLICT, "min_photos_required", `Une annonce soumise ou en ligne doit garder au moins ${minPhotos} photos.`, {
+          min: minPhotos,
+        });
+      }
+    }
     const previousCover = await this.coverId(row.propertyId);
     await this.db.update(media).set({ deletedAt: new Date() }).where(eq(media.id, item.id));
     for (const key of Object.values((item.variants ?? {}) as Record<string, string>)) await this.storage.deletePublic(key);

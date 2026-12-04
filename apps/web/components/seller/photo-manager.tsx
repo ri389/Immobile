@@ -18,11 +18,14 @@ export function PhotoManager({
   listingId,
   media,
   minPhotos,
+  keepMinimum = false,
   onChange,
 }: {
   listingId: string;
   media: MediaDto[];
   minPhotos: number;
+  /** Annonce soumise ou en ligne : on ne descend pas sous le minimum de photos (règle de l'API). */
+  keepMinimum?: boolean;
   onChange: (media: MediaDto[]) => void;
 }) {
   const t = useTranslations("Seller.photos");
@@ -35,6 +38,7 @@ export function PhotoManager({
   const [videoUrl, setVideoUrl] = useState(video?.externalUrl ?? "");
   const photos = media.filter((item) => item.kind === "photo");
   const ordered = media.filter((item) => item.kind !== "video_link");
+  const atMinimum = keepMinimum && photos.length <= minPhotos;
 
   async function upload(files: FileList | null) {
     if (!files?.length) return;
@@ -78,6 +82,7 @@ export function PhotoManager({
     const result = await sellerApi.removeMedia(listingId, id);
     setBusy(false);
     if (result.ok) onChange(result.data);
+    else if (result.code === "min_photos_required") setMessages([{ kind: "error", text: t("errors.min_photos_required", { min: minPhotos }) }]);
   }
 
   async function saveVideo() {
@@ -135,6 +140,7 @@ export function PhotoManager({
           {photos.length >= minPhotos && <CheckIcon size={15} />}
           {t("count", { count: photos.length, min: minPhotos })}
         </span>
+        {atMinimum && <p className="field-help">{t("keepMinimum", { min: minPhotos })}</p>}
         {messages.length > 0 && (
           <ul className="photo-messages" role="status">
             {messages.map((message, index) => (
@@ -161,7 +167,13 @@ export function PhotoManager({
                   <button type="button" onClick={() => move(index, 1)} disabled={busy || index === ordered.length - 1} aria-label={t("moveRight")}>
                     <ArrowRightIcon size={16} />
                   </button>
-                  <button type="button" onClick={() => remove(item.id)} disabled={busy} aria-label={t("remove")}>
+                  <button
+                    type="button"
+                    onClick={() => remove(item.id)}
+                    disabled={busy || (atMinimum && item.kind === "photo")}
+                    aria-label={t("remove")}
+                    title={atMinimum && item.kind === "photo" ? t("keepMinimum", { min: minPhotos }) : undefined}
+                  >
                     <CloseIcon size={16} />
                   </button>
                 </div>

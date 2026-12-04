@@ -827,13 +827,15 @@
         "media_limit_reached": "Vous avez atteint le maximum de photos.",
         "listing_not_editable": "Cette annonce n’est plus modifiable.",
         "generic": "« {name} » n’a pas pu être envoyée. Réessayez.",
-        "video": "Lien refusé : utilisez un lien YouTube ou Vimeo."
+        "video": "Lien refusé : utilisez un lien YouTube ou Vimeo.",
+        "min_photos_required": "Impossible de retirer cette photo : l’annonce doit garder au moins {min} photos."
       },
       "photosTitle": "Vos photos",
       "drop": "Glissez vos photos ici",
       "dropOr": "ou cliquez pour les choisir",
       "formats": "JPEG, PNG, WebP ou HEIC. 10 Mo maximum par photo.",
-      "videoTitle": "Une vidéo ?"
+      "videoTitle": "Une vidéo ?",
+      "keepMinimum": "Une annonce soumise ou en ligne garde au moins {min} photos : ajoutez-en une avant d’en retirer."
     },
     "proofs": {
       "privacy": "Ces documents sont privés : seule l’équipe de vérification les consulte. Ils ne sont jamais publiés.",

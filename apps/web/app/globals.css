@@ -3508,14 +3508,7 @@ img {
   position: relative;
   background: var(--peach);
 }
-/* Moins de 5 photos : les vignettes occupent toute la place restante, sans case vide. */
-.gallery-1 .gallery-cover {
-  grid-column: 1 / -1;
-}
-.gallery-2 .gallery-thumb {
-  grid-column: span 2;
-  grid-row: span 2;
-}
+/* 3 ou 4 photos (3 au minimum, garanti par l'API) : les vignettes remplissent la place restante. */
 .gallery-3 .gallery-thumb {
   grid-column: span 2;
 }
