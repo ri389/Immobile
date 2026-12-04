@@ -21,7 +21,7 @@ pnpm map:download                     # facultatif : fond de carte du Bénin (qu
 pnpm dev                              # site sur :3000, API sur :4000
 ```
 
-- Site : http://localhost:3000 (redirige vers `/fr` ou `/en` selon le navigateur).
+- Site : http://localhost:3001 (redirige vers `/fr` ou `/en` selon le navigateur).
 - API : http://localhost:4000/api/v1/health, documentation OpenAPI à http://localhost:4000/api/docs.
 
 ## Commandes utiles

@@ -3,7 +3,7 @@ import { LOCALES } from "@immobile/shared";
 import type { Metadata } from "next";
 
 /** URL publique du site, utilisée pour les liens absolus (hreflang, Open Graph). */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001";
 
 /**
  * Balises hreflang d'une page (M17) : `path` est le chemin sans la langue,
