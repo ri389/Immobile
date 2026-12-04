@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
+import { MODERATION_ROLES } from "@/lib/moderation-api";
 import { signOut, useSession } from "@/lib/session";
 import { UserIcon } from "./icons";
 
@@ -39,6 +40,11 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   if (variant === "mobile") {
     return (
       <>
+        {session.user.roles.some((role) => MODERATION_ROLES.includes(role)) && (
+          <Link className="btn btn-outline" href="/admin">
+            {t("backOffice")}
+          </Link>
+        )}
         <Link className="btn btn-outline" href="/mon-compte/securite">
           {t("security")}
         </Link>
@@ -59,6 +65,11 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
         <Link className="account-menu-link" href="/vendeur">
           {t("sellerSpace")}
         </Link>
+        {session.user.roles.some((role) => MODERATION_ROLES.includes(role)) && (
+          <Link className="account-menu-link" href="/admin">
+            {t("backOffice")}
+          </Link>
+        )}
         <Link className="account-menu-link" href="/mon-compte/securite">
           {t("security")}
         </Link>

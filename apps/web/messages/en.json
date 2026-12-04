@@ -36,7 +36,8 @@
     "signOut": "Sign out",
     "accountOf": "{name}’s account",
     "security": "Security and devices",
-    "sellerSpace": "Seller space"
+    "sellerSpace": "Seller space",
+    "backOffice": "Back office"
   },
   "SearchForm": {
     "transactionLabel": "I want to",
@@ -863,5 +864,123 @@
       "drop": "Choose a file",
       "chosen": "Selected file: {name}"
     }
+  },
+  "Admin": {
+    "kicker": "Back office",
+    "title": "Listing moderation",
+    "intro": "Review each listing before it goes live. The oldest are at the top of the queue.",
+    "reviewTitle": "Listing review",
+    "loading": "Loading…",
+    "error": "Could not load the data. Try again.",
+    "retry": "Try again",
+    "forbiddenTitle": "Restricted access",
+    "forbiddenText": "This page is reserved for the moderation team.",
+    "backHome": "Back to home",
+    "tabs": {
+      "pending": "To review",
+      "published": "Live",
+      "suspended": "Suspended",
+      "refused": "Refused"
+    },
+    "empty": {
+      "pending": "No listing waiting. The queue is empty.",
+      "published": "No live listing.",
+      "suspended": "No suspended listing.",
+      "refused": "No refused listing."
+    },
+    "review": "Review",
+    "updated": "Updated on {date}",
+    "photos": "{count, plural, one {# photo} other {# photos}}",
+    "flagsCount": "{count, plural, one {# signal} other {# signals}}",
+    "noFlags": "No signal",
+    "page": "Page {page} of {count}",
+    "previous": "Previous",
+    "next": "Next",
+    "backToQueue": "Back to the queue",
+    "sections": {
+      "description": "Description",
+      "facts": "Features",
+      "amenities": "Amenities",
+      "price": "Price and terms",
+      "location": "Exact position",
+      "locationHint": "Private position: the public only sees an area of about 300 m.",
+      "landmark": "Landmark",
+      "video": "Video",
+      "decision": "Decision",
+      "flags": "Automatic signals",
+      "flagsHint": "They block nothing: they show what to check first.",
+      "seller": "Seller",
+      "proofs": "Ownership documents",
+      "proofsHint": "Private links valid for 5 minutes. Reload the page if they have expired."
+    },
+    "noProofs": "No document sent.",
+    "openProof": "Open",
+    "acceptProof": "Accept",
+    "rejectProof": "Reject",
+    "proofStatus": {
+      "pending": "Pending",
+      "approved": "Accepted",
+      "rejected": "Rejected"
+    },
+    "sellerLevel": {
+      "0": "Not verified",
+      "1": "Identity verified",
+      "2": "Verified level 2"
+    },
+    "memberSince": "Member since {date}",
+    "flags": {
+      "burst": "Many listings created within 24 h",
+      "duplicate_other_seller": "Likely duplicate of another seller",
+      "duplicate_same_seller": "Likely duplicate from the same seller",
+      "first_listing": "Seller’s first listing",
+      "fraud_keywords": "Suspicious words in the text",
+      "price_high": "Price far above the market",
+      "price_low": "Price far below the market",
+      "reused_photo": "Photo already used on another listing",
+      "zone_mismatch": "Pin outside the chosen neighbourhood",
+      "critical_change": "Major change to a live listing",
+      "moderation_suspended": "Suspended by moderation"
+    },
+    "actions": {
+      "approve": "Approve and publish",
+      "reject": "Refuse",
+      "suspend": "Suspend",
+      "reinstate": "Reinstate and republish",
+      "confirmReject": "Confirm refusal",
+      "confirmSuspend": "Confirm suspension",
+      "cancel": "Cancel",
+      "sending": "Sending…"
+    },
+    "decisionHelp": {
+      "pending": "Publish the listing, or refuse it with a reason emailed to the seller.",
+      "live": "The listing is live. Suspend it in case of dispute or reports.",
+      "suspended": "The listing is suspended: the seller cannot put it back online themselves.",
+      "other": "No decision is possible in this state."
+    },
+    "reasonLabel": "Reason (sent to the seller)",
+    "reasonPlaceholder": "Explain to the seller what to fix.",
+    "reasonHelp": "At least 5 characters.",
+    "reasonPresets": "Common reasons",
+    "presets": [
+      "The photos do not match the property described.",
+      "The photos are blurry, too dark or do not show the property.",
+      "The description is too vague or incomplete.",
+      "The price seems wrong or inconsistent with the property.",
+      "The map position does not match the stated neighbourhood.",
+      "The text contains contact details or a payment request.",
+      "This property is already published in another listing."
+    ],
+    "done": {
+      "approve": "Listing published. The seller was notified by email.",
+      "reject": "Listing refused. The reason was sent to the seller.",
+      "suspend": "Listing suspended.",
+      "reinstate": "Listing reinstated and republished."
+    },
+    "errors": {
+      "invalid_transition": "This decision is no longer possible: the listing changed state. The page was reloaded.",
+      "generic": "The decision was not saved. Try again."
+    },
+    "nextInQueue": "Next listing",
+    "viewPublic": "View public page"
   }
 }

@@ -36,7 +36,8 @@
     "signOut": "Se déconnecter",
     "accountOf": "Compte de {name}",
     "security": "Sécurité et appareils",
-    "sellerSpace": "Espace vendeur"
+    "sellerSpace": "Espace vendeur",
+    "backOffice": "Back-office"
   },
   "SearchForm": {
     "transactionLabel": "Je souhaite",
@@ -863,5 +864,123 @@
       "drop": "Choisissez un fichier",
       "chosen": "Fichier choisi : {name}"
     }
+  },
+  "Admin": {
+    "kicker": "Back-office",
+    "title": "Modération des annonces",
+    "intro": "Vérifiez chaque annonce avant sa publication. Les plus anciennes sont en tête de file.",
+    "reviewTitle": "Examen de l’annonce",
+    "loading": "Chargement…",
+    "error": "Impossible de charger les données. Réessayez.",
+    "retry": "Réessayer",
+    "forbiddenTitle": "Accès réservé",
+    "forbiddenText": "Cette page est réservée à l’équipe de modération.",
+    "backHome": "Retour à l’accueil",
+    "tabs": {
+      "pending": "À vérifier",
+      "published": "En ligne",
+      "suspended": "Suspendues",
+      "refused": "Refusées"
+    },
+    "empty": {
+      "pending": "Aucune annonce en attente. La file est vide.",
+      "published": "Aucune annonce en ligne.",
+      "suspended": "Aucune annonce suspendue.",
+      "refused": "Aucune annonce refusée."
+    },
+    "review": "Examiner",
+    "updated": "Mise à jour le {date}",
+    "photos": "{count, plural, one {# photo} other {# photos}}",
+    "flagsCount": "{count, plural, one {# signal} other {# signaux}}",
+    "noFlags": "Aucun signal",
+    "page": "Page {page} sur {count}",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "backToQueue": "Retour à la file",
+    "sections": {
+      "description": "Description",
+      "facts": "Caractéristiques",
+      "amenities": "Équipements",
+      "price": "Prix et conditions",
+      "location": "Position exacte",
+      "locationHint": "Position privée : le public ne voit qu’une zone d’environ 300 m.",
+      "landmark": "Repère",
+      "video": "Vidéo",
+      "decision": "Décision",
+      "flags": "Signaux automatiques",
+      "flagsHint": "Ils ne bloquent rien : ils indiquent quoi vérifier en priorité.",
+      "seller": "Vendeur",
+      "proofs": "Justificatifs de propriété",
+      "proofsHint": "Liens privés valables 5 minutes. Rechargez la page s’ils ont expiré."
+    },
+    "noProofs": "Aucun justificatif envoyé.",
+    "openProof": "Ouvrir",
+    "acceptProof": "Accepter",
+    "rejectProof": "Refuser",
+    "proofStatus": {
+      "pending": "En attente",
+      "approved": "Accepté",
+      "rejected": "Refusé"
+    },
+    "sellerLevel": {
+      "0": "Non vérifié",
+      "1": "Identité vérifiée",
+      "2": "Vérifié niveau 2"
+    },
+    "memberSince": "Membre depuis {date}",
+    "flags": {
+      "burst": "Nombreuses annonces créées en 24 h",
+      "duplicate_other_seller": "Doublon probable d’un autre vendeur",
+      "duplicate_same_seller": "Doublon probable du même vendeur",
+      "first_listing": "Première annonce du vendeur",
+      "fraud_keywords": "Mots suspects dans le texte",
+      "price_high": "Prix très au-dessus du marché",
+      "price_low": "Prix très en dessous du marché",
+      "reused_photo": "Photo déjà utilisée sur une autre annonce",
+      "zone_mismatch": "Épingle hors du quartier choisi",
+      "critical_change": "Modification importante d’une annonce en ligne",
+      "moderation_suspended": "Suspendue par la modération"
+    },
+    "actions": {
+      "approve": "Valider et publier",
+      "reject": "Refuser",
+      "suspend": "Suspendre",
+      "reinstate": "Rétablir et republier",
+      "confirmReject": "Confirmer le refus",
+      "confirmSuspend": "Confirmer la suspension",
+      "cancel": "Annuler",
+      "sending": "Envoi…"
+    },
+    "decisionHelp": {
+      "pending": "Publier l’annonce, ou la refuser avec un motif envoyé au vendeur par e-mail.",
+      "live": "L’annonce est en ligne. Suspendez-la en cas de litige ou de signalements.",
+      "suspended": "L’annonce est suspendue : le vendeur ne peut pas la remettre en ligne lui-même.",
+      "other": "Aucune décision possible dans cet état."
+    },
+    "reasonLabel": "Motif (envoyé au vendeur)",
+    "reasonPlaceholder": "Expliquez au vendeur ce qu’il doit corriger.",
+    "reasonHelp": "5 caractères au moins.",
+    "reasonPresets": "Motifs fréquents",
+    "presets": [
+      "Les photos ne correspondent pas au bien décrit.",
+      "Les photos sont floues, trop sombres ou ne montrent pas le bien.",
+      "La description est trop vague ou incomplète.",
+      "Le prix semble erroné ou incohérent avec le bien.",
+      "La position sur la carte ne correspond pas au quartier indiqué.",
+      "Le texte contient des coordonnées ou une demande de paiement.",
+      "Ce bien est déjà publié dans une autre annonce."
+    ],
+    "done": {
+      "approve": "Annonce publiée. Le vendeur a été prévenu par e-mail.",
+      "reject": "Annonce refusée. Le motif a été envoyé au vendeur.",
+      "suspend": "Annonce suspendue.",
+      "reinstate": "Annonce rétablie et republiée."
+    },
+    "errors": {
+      "invalid_transition": "Cette décision n’est plus possible : l’annonce a changé d’état. La fiche a été rechargée.",
+      "generic": "La décision n’a pas été enregistrée. Réessayez."
+    },
+    "nextInQueue": "Annonce suivante",
+    "viewPublic": "Voir la page publique"
   }
 }
