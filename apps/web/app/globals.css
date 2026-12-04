@@ -3358,6 +3358,40 @@ img {
 .empty-state p {
   color: var(--muted);
 }
+/* Pagination (recherche, back-office) : précédente à gauche, position au centre, suivante à droite.
+   Un <span /> vide tient la place d'un bouton absent pour garder la position au centre. */
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.pagination > :first-child {
+  justify-self: start;
+}
+.pagination > :last-child {
+  justify-self: end;
+}
+.pagination-status {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pagination .pill {
+  gap: 6px;
+}
+@media (max-width: 480px) {
+  .pagination {
+    gap: 8px;
+  }
+  .pagination-status {
+    font-size: 13px;
+  }
+}
 /* Photo des états vides. */
 .empty-photo {
   position: relative;
