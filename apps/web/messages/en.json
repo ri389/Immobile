@@ -740,7 +740,42 @@
       "stepMissing": "Missing: {items}",
       "stepToComplete": "To complete",
       "stepDone": "Done",
-      "negotiableHint": "Visitors will see that the price is open to discussion."
+      "negotiableHint": "Visitors will see that the price is open to discussion.",
+      "labels": {
+        "surfaceLiving": "Living area",
+        "surfaceUsable": "Usable area",
+        "surfaceSales": "Sales floor area",
+        "surfaceCovered": "Covered area",
+        "surfaceRoom": "Room area",
+        "landArea": "Land area",
+        "plotArea": "Plot area",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "privateBathroom": "Private bathrooms",
+        "toilets": "Toilets",
+        "floor": "Floor",
+        "yearBuilt": "Year built",
+        "furnished": "Furnished",
+        "furnishedOffice": "Furnished and equipped",
+        "equippedRestaurant": "Equipped (kitchen, dining room)"
+      },
+      "sizeTitles": {
+        "residential": "Surfaces and rooms",
+        "commercial": "Surfaces",
+        "office": "Surfaces",
+        "land": "Land area"
+      },
+      "sizeHints": {
+        "residential": "Fill in what you know.",
+        "commercial": "Fill in what you know.",
+        "office": "Fill in what you know.",
+        "land": "It appears on the land title or the sale agreement."
+      },
+      "stateTitles": {
+        "withFurniture": "Condition and furnishing",
+        "withEquipment": "Condition and equipment",
+        "only": "Condition"
+      }
     },
     "photos": {
       "help": "At least {min} photos, 20 at most. The first one is the cover. Sharp, bright photos, ideally taken in daylight.",

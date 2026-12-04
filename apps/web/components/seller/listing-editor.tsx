@@ -38,6 +38,7 @@ import {
 import { LocationPicker, ZonePicker } from "./location-picker";
 import { EditorSection, EditorSteps, LISTING_STEPS, OptionPills, TransactionChoice, TypeChoice, type ListingStep, type PropertyType } from "./new-listing";
 import { PhotoManager } from "./photo-manager";
+import { clearedFor, NUMBER_SETTINGS, profileOf } from "./property-profile";
 import { ProofManager } from "./proof-manager";
 import { SellerGate } from "./seller-gate";
 
@@ -58,7 +59,6 @@ const STEP_OF: Record<string, Step> = {
 };
 const AUTOSAVE_MS = 900;
 const MIN_PHOTOS = 3;
-const ROOM_FREE_CATEGORIES = new Set(["land"]);
 
 type SaveState = { kind: "idle" | "saving" | "saved" } | { kind: "error"; code: string };
 
@@ -168,6 +168,9 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   if (!listing) return <p className="seller-status">{t("loading")}</p>;
 
   const category = types.find((type) => type.code === (fields.typeCode ?? listing.typeCode))?.category ?? listing.category;
+  const fieldsProfile = profileOf(fields.typeCode ?? listing.typeCode, category);
+  const sizeGroup = (["residential", "commercial", "office", "land"].includes(category) ? category : "residential") as "residential";
+  const shownAmenities = fieldsProfile.amenities ? amenities.filter((amenity) => fieldsProfile.amenities!.includes(amenity.code)) : amenities;
   const isRent = (fields.transaction ?? listing.transaction) === "rent";
   const isDraft = listing.status === "draft" || listing.status === "refused";
   const isLive = listing.status === "published" || listing.status === "under_offer";
@@ -241,7 +244,14 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
             <TransactionChoice value={fields.transaction ?? null} onChange={(transaction) => patch({ transaction })} disabled={!isDraft} />
             {!isDraft && <p className="field-help">{tEditor("transactionLocked")}</p>}
             <h3 className="editor-subtitle">{tEditor("propertyType")}</h3>
-            <TypeChoice types={types} value={fields.typeCode ?? null} onChange={(typeCode) => patch({ typeCode })} />
+            <TypeChoice
+              types={types}
+              value={fields.typeCode ?? null}
+              onChange={(typeCode) => {
+                const nextCategory = types.find((type) => type.code === typeCode)?.category ?? category;
+                patch({ typeCode, ...clearedFor(profileOf(typeCode, nextCategory), fields.amenities ?? []) });
+              }}
+            />
           </>
         )}
 
@@ -309,46 +319,49 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
               )}
             </EditorSection>
 
-            <EditorSection icon={<AreaIcon size={18} />} title={tEditor("sections.size")} hint={tEditor("sections.sizeHint")}>
+            <EditorSection icon={<AreaIcon size={18} />} title={tEditor(`sizeTitles.${sizeGroup}`)} hint={tEditor(`sizeHints.${sizeGroup}`)}>
               <div className="form-grid">
-                {category !== "land" && numberField("surfaceM2", tEditor("surface"), { suffix: "m²", min: 1 })}
-                {numberField("landSurfaceM2", tEditor("landSurface"), { suffix: "m²", min: 1, help: category === "land" ? undefined : tEditor("optional") })}
-                {!ROOM_FREE_CATEGORIES.has(category) && (
-                  <>
-                    {numberField("bedrooms", tEditor("bedrooms"), { max: 50 })}
-                    {numberField("bathrooms", tEditor("bathrooms"), { max: 50 })}
-                    {numberField("floor", tEditor("floor"), { min: -5, max: 100, help: tEditor("floorHelp") })}
-                    {numberField("yearBuilt", tEditor("yearBuilt"), { min: 1850, max: 2100 })}
-                  </>
+                {fieldsProfile.numbers.map((spec) =>
+                  numberField(spec.key, tEditor(`labels.${spec.label}`), {
+                    ...NUMBER_SETTINGS[spec.key],
+                    help: spec.key === "floor" ? tEditor("floorHelp") : spec.optional ? tEditor("optional") : undefined,
+                  }),
                 )}
               </div>
             </EditorSection>
 
-            {!ROOM_FREE_CATEGORIES.has(category) && (
-              <EditorSection icon={<SparkleIcon size={18} />} title={tEditor("sections.state")}>
-                <OptionPills
-                  label={tEditor("condition")}
-                  clearable
-                  value={fields.condition ?? null}
-                  options={PROPERTY_CONDITIONS.map((condition) => ({ value: condition, label: tEditor(`conditions.${condition}`) }))}
-                  onChange={(condition) => patch({ condition })}
-                />
-                <OptionPills
-                  label={tEditor("furnished")}
-                  clearable
-                  value={fields.isFurnished === null || fields.isFurnished === undefined ? null : fields.isFurnished ? "true" : "false"}
-                  options={[
-                    { value: "true", label: tEditor("yes") },
-                    { value: "false", label: tEditor("no") },
-                  ]}
-                  onChange={(furnished) => patch({ isFurnished: furnished === null ? null : furnished === "true" })}
-                />
+            {(fieldsProfile.condition || fieldsProfile.furnished) && (
+              <EditorSection
+                icon={<SparkleIcon size={18} />}
+                title={tEditor(`stateTitles.${!fieldsProfile.furnished ? "only" : fieldsProfile.furnished === "furnished" ? "withFurniture" : "withEquipment"}`)}
+              >
+                {fieldsProfile.condition && (
+                  <OptionPills
+                    label={tEditor("condition")}
+                    clearable
+                    value={fields.condition ?? null}
+                    options={PROPERTY_CONDITIONS.map((condition) => ({ value: condition, label: tEditor(`conditions.${condition}`) }))}
+                    onChange={(condition) => patch({ condition })}
+                  />
+                )}
+                {fieldsProfile.furnished && (
+                  <OptionPills
+                    label={tEditor(`labels.${fieldsProfile.furnished}` as "labels.furnished")}
+                    clearable
+                    value={fields.isFurnished === null || fields.isFurnished === undefined ? null : fields.isFurnished ? "true" : "false"}
+                    options={[
+                      { value: "true", label: tEditor("yes") },
+                      { value: "false", label: tEditor("no") },
+                    ]}
+                    onChange={(furnished) => patch({ isFurnished: furnished === null ? null : furnished === "true" })}
+                  />
+                )}
               </EditorSection>
             )}
 
             <EditorSection icon={<ListIcon size={18} />} title={tEditor("sections.amenities")} hint={tEditor("sections.amenitiesHint")}>
               <div className="type-pills" role="group" aria-label={tEditor("amenities")}>
-                {amenities.map((amenity) => {
+                {shownAmenities.map((amenity) => {
                   const checked = (fields.amenities ?? []).includes(amenity.code);
                   return (
                     <button

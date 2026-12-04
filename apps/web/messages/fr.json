@@ -740,7 +740,42 @@
       "stepMissing": "À compléter : {items}",
       "stepToComplete": "À compléter",
       "stepDone": "Terminé",
-      "negotiableHint": "Les visiteurs verront que le prix peut se discuter."
+      "negotiableHint": "Les visiteurs verront que le prix peut se discuter.",
+      "labels": {
+        "surfaceLiving": "Surface habitable",
+        "surfaceUsable": "Surface utile",
+        "surfaceSales": "Surface de vente",
+        "surfaceCovered": "Surface couverte",
+        "surfaceRoom": "Surface de la chambre",
+        "landArea": "Superficie du terrain",
+        "plotArea": "Surface de la parcelle",
+        "bedrooms": "Chambres",
+        "bathrooms": "Salles d’eau",
+        "privateBathroom": "Salles d’eau privatives",
+        "toilets": "Sanitaires",
+        "floor": "Étage",
+        "yearBuilt": "Année de construction",
+        "furnished": "Meublé",
+        "furnishedOffice": "Meublé et équipé",
+        "equippedRestaurant": "Équipé (cuisine, salle)"
+      },
+      "sizeTitles": {
+        "residential": "Surfaces et pièces",
+        "commercial": "Surfaces",
+        "office": "Surfaces",
+        "land": "Superficie"
+      },
+      "sizeHints": {
+        "residential": "Renseignez ce que vous connaissez.",
+        "commercial": "Renseignez ce que vous connaissez.",
+        "office": "Renseignez ce que vous connaissez.",
+        "land": "Elle figure sur le titre foncier ou la convention de vente."
+      },
+      "stateTitles": {
+        "withFurniture": "État et ameublement",
+        "withEquipment": "État et équipement",
+        "only": "État"
+      }
     },
     "photos": {
       "help": "Au moins {min} photos, 20 au maximum. La première est la couverture. Photos nettes et lumineuses, de jour de préférence.",
