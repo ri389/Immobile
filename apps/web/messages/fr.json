@@ -937,11 +937,6 @@
       "approved": "Accepté",
       "rejected": "Refusé"
     },
-    "sellerLevel": {
-      "0": "Non vérifié",
-      "1": "Identité vérifiée",
-      "2": "Vérifié niveau 2"
-    },
     "memberSince": "Membre depuis {date}",
     "flags": {
       "burst": "Nombreuses annonces créées en 24 h",

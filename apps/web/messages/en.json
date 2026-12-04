@@ -937,11 +937,6 @@
       "approved": "Accepted",
       "rejected": "Rejected"
     },
-    "sellerLevel": {
-      "0": "Not verified",
-      "1": "Identity verified",
-      "2": "Verified level 2"
-    },
     "memberSince": "Member since {date}",
     "flags": {
       "burst": "Many listings created within 24 h",

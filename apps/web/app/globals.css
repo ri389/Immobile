@@ -182,6 +182,10 @@ select:disabled {
   ::picker(select) {
     appearance: base-select;
   }
+  /* Le bouton devient un conteneur flex : on recentre son texte verticalement. */
+  select {
+    align-items: center;
+  }
   select::picker-icon {
     display: none;
   }

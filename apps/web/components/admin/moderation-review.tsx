@@ -393,7 +393,7 @@ export function ModerationReview({ listingId }: { listingId: string }) {
                 <dd>{tSeller(`sellerTypes.${listing.seller.sellerType}`)}</dd>
               </div>
               <div>
-                <dt>{t(`sellerLevel.${listing.seller.verificationLevel}` as "sellerLevel.0")}</dt>
+                <dt>{tSeller(`levels.${listing.seller.verificationLevel}` as "levels.0")}</dt>
                 <dd>{t("memberSince", { date: date(listing.seller.memberSince) })}</dd>
               </div>
               <div>

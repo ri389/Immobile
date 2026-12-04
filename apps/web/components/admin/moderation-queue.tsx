@@ -118,7 +118,7 @@ export function ModerationQueue() {
                     </p>
                     <p className="admin-row-meta">
                       <strong>{listing.seller.businessName ?? listing.seller.displayName}</strong> · {tSeller(`sellerTypes.${listing.seller.sellerType}`)} ·{" "}
-                      {t(`sellerLevel.${listing.seller.verificationLevel}` as "sellerLevel.0")}
+                      {tSeller(`levels.${listing.seller.verificationLevel}` as "levels.0")}
                     </p>
                     <div className="admin-row-flags">
                       {listing.flags.length === 0 ? (
