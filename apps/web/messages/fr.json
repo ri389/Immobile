@@ -344,8 +344,13 @@
     "submitting": "Création du compte…",
     "errors": {
       "invalid": "Vérifiez les champs : nom, adresse e-mail, mot de passe de 10 caractères minimum et case des conditions.",
-      "commonPassword": "Ce mot de passe est trop courant et facile à deviner. Choisissez-en un autre."
-    }
+      "commonPassword": "Ce mot de passe est trop courant et facile à deviner. Choisissez-en un autre.",
+      "mismatch": "Les deux mots de passe ne correspondent pas."
+    },
+    "confirmPassword": "Confirmer le mot de passe",
+    "confirmPlaceholder": "Saisissez-le une seconde fois",
+    "match": "Les mots de passe correspondent.",
+    "prefilled": "Vos informations ont été reprises : corrigez ce qui doit l’être, puis saisissez à nouveau votre mot de passe."
   },
   "ConfirmEmail": {
     "title": "Vérifiez votre boîte mail",
@@ -353,7 +358,10 @@
     "resend": "Renvoyer le lien",
     "resent": "Lien renvoyé. Vous pouvez en demander 3 par heure.",
     "help": "Rien reçu ? Regardez dans vos courriers indésirables, ou <fix>corrigez votre adresse</fix>.",
-    "resending": "Envoi en cours…"
+    "resending": "Envoi en cours…",
+    "sentTo": "Lien envoyé à",
+    "wrongAddress": "Ce n’est pas la bonne adresse ?",
+    "editAddress": "Modifier mon adresse"
   },
   "ForgotPassword": {
     "title": "Mot de passe oublié",

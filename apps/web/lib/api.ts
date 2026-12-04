@@ -67,3 +67,44 @@ export function readPendingEmail(): string | null {
     return null;
   }
 }
+
+/**
+ * Saisie du formulaire d'inscription (sans le mot de passe, jamais stocké), gardée le temps de
+ * l'onglet : « Modifier mon adresse » rouvre le formulaire pré-rempli.
+ */
+const REGISTER_DRAFT_KEY = "immobile.registerDraft";
+
+export interface RegisterDraft {
+  displayName: string;
+  email: string;
+  locale: string;
+}
+
+export function rememberRegisterDraft(draft: RegisterDraft) {
+  try {
+    sessionStorage.setItem(REGISTER_DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    // Stockage indisponible : le formulaire repartira vide.
+  }
+}
+
+/** Texte brut (et non objet) : valeur stable pour useSyncExternalStore. */
+export function readRegisterDraftRaw(): string | null {
+  try {
+    return sessionStorage.getItem(REGISTER_DRAFT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function parseRegisterDraft(raw: string | null): RegisterDraft | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Partial<RegisterDraft>;
+    return typeof value.email === "string" && typeof value.displayName === "string"
+      ? { displayName: value.displayName, email: value.email, locale: typeof value.locale === "string" ? value.locale : "fr" }
+      : null;
+  } catch {
+    return null;
+  }
+}

@@ -344,8 +344,13 @@
     "submitting": "Creating your account…",
     "errors": {
       "invalid": "Check the fields: name, email address, a password of at least 10 characters and the terms box.",
-      "commonPassword": "This password is too common and easy to guess. Please choose another one."
-    }
+      "commonPassword": "This password is too common and easy to guess. Please choose another one.",
+      "mismatch": "The two passwords do not match."
+    },
+    "confirmPassword": "Confirm password",
+    "confirmPlaceholder": "Type it a second time",
+    "match": "The passwords match.",
+    "prefilled": "Your details have been kept: fix what needs fixing, then type your password again."
   },
   "ConfirmEmail": {
     "title": "Check your inbox",
@@ -353,7 +358,10 @@
     "resend": "Resend the link",
     "resent": "Link sent again. You can request it 3 times per hour.",
     "help": "Nothing received? Check your spam folder, or <fix>correct your address</fix>.",
-    "resending": "Sending…"
+    "resending": "Sending…",
+    "sentTo": "Link sent to",
+    "wrongAddress": "Not the right address?",
+    "editAddress": "Change my address"
   },
   "ForgotPassword": {
     "title": "Forgot password",

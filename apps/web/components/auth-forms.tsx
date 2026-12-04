@@ -16,7 +16,15 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { apiPost, readPendingEmail, rememberPendingEmail } from "@/lib/api";
+import {
+  apiPost,
+  parseRegisterDraft,
+  readPendingEmail,
+  readRegisterDraftRaw,
+  rememberPendingEmail,
+  rememberRegisterDraft,
+  type RegisterDraft,
+} from "@/lib/api";
 import { sessionEnded, signedIn } from "@/lib/session";
 import { CheckIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "./icons";
 
@@ -51,7 +59,11 @@ function PasswordInput({
   autoComplete,
   invalid = false,
   enforceMinLength = true,
+  name = "password",
+  placeholder,
 }: {
+  name?: string;
+  placeholder?: string;
   value?: string;
   onChange?: (value: string) => void;
   autoComplete: string;
@@ -64,7 +76,8 @@ function PasswordInput({
   return (
     <>
       <input
-        name="password"
+        name={name}
+        placeholder={placeholder}
         type={visible ? "text" : "password"}
         autoComplete={autoComplete}
         required
@@ -88,12 +101,30 @@ function PasswordInput({
   );
 }
 
+/** Second champ du mot de passe : signale tout de suite une différence avec le premier. */
+function ConfirmPasswordField({ password, value, onChange }: { password: string; value: string; onChange: (value: string) => void }) {
+  const t = useTranslations("Register");
+  const mismatch = value.length > 0 && value !== password;
+  const match = value.length > 0 && value === password;
+  return (
+    <Field
+      label={t("confirmPassword")}
+      icon={<LockIcon />}
+      help={mismatch ? <span className="field-help-error">{t("errors.mismatch")}</span> : match ? <span className="field-help-ok">{t("match")}</span> : undefined}
+    >
+      <PasswordInput name="passwordConfirm" autoComplete="new-password" placeholder={t("confirmPlaceholder")} value={value} invalid={mismatch} onChange={onChange} />
+    </Field>
+  );
+}
+
 function strengthOf(password: string): "empty" | "weak" | "ok" | "strong" {
   if (!password) return "empty";
   if (password.length < PASSWORD_MIN_LENGTH) return "weak";
   const variety = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((re) => re.test(password)).length;
   return password.length >= 14 || variety >= 3 ? "strong" : "ok";
 }
+
+const noSubscription = () => () => {};
 
 type RequestState = { kind: "idle" | "sending" } | { kind: "error"; message: string };
 
@@ -216,13 +247,20 @@ function safeNextPath(): string {
 }
 
 export function RegisterForm() {
+  // Saisie précédente (retour depuis « Modifier mon adresse ») : lue dans le navigateur seulement.
+  const draftRaw = useSyncExternalStore(noSubscription, readRegisterDraftRaw, () => null);
+  return <RegisterFormFields key={draftRaw ?? "empty"} draft={parseRegisterDraft(draftRaw)} />;
+}
+
+function RegisterFormFields({ draft }: { draft: RegisterDraft | null }) {
   const t = useTranslations("Register");
   const tAuth = useTranslations("Auth");
   const errorMessage = useApiErrorMessage();
   const router = useRouter();
   const locale = useLocale();
-  const [language, setLanguage] = useState<Locale>(isLocale(locale) ? locale : "fr");
+  const [language, setLanguage] = useState<Locale>(draft && isLocale(draft.locale) ? draft.locale : isLocale(locale) ? locale : "fr");
   const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
   const [state, setState] = useState<RequestState>({ kind: "idle" });
   const [passwordRejected, setPasswordRejected] = useState(false);
   const strength = strengthOf(password);
@@ -243,12 +281,17 @@ export function RegisterForm() {
       setState({ kind: "error", message: t("errors.invalid") });
       return;
     }
+    if (password !== passwordConfirm) {
+      setState({ kind: "error", message: t("errors.mismatch") });
+      return;
+    }
 
     setState({ kind: "sending" });
     setPasswordRejected(false);
     const result = await apiPost("/auth/register", parsed.data);
     if (result.ok) {
       rememberPendingEmail(parsed.data.email);
+      rememberRegisterDraft({ displayName: parsed.data.displayName, email: parsed.data.email, locale: parsed.data.locale });
       router.push("/inscription/confirmation", { locale: language });
       return;
     }
@@ -268,6 +311,11 @@ export function RegisterForm() {
         <h1 className="serif">{t("title")}</h1>
         <p>{t("subtitle")}</p>
       </div>
+      {draft && (
+        <p className="form-status" role="status">
+          {t("prefilled")}
+        </p>
+      )}
       <form className="auth-form" onSubmit={handleSubmit}>
         <Field label={t("name")} icon={<UserIcon />} help={t("nameHelp")}>
           <input
@@ -276,10 +324,20 @@ export function RegisterForm() {
             required
             maxLength={DISPLAY_NAME_MAX_LENGTH}
             placeholder={t("namePlaceholder")}
+            defaultValue={draft?.displayName}
           />
         </Field>
         <Field label={tAuth("email")} icon={<MailIcon />} help={t("emailHelp")}>
-          <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder={tAuth("emailPlaceholder")}
+            defaultValue={draft?.email}
+            // Retour pour corriger l'adresse : le curseur va directement dans ce champ.
+            autoFocus={Boolean(draft)}
+          />
         </Field>
         <Field
           label={tAuth("password")}
@@ -301,6 +359,7 @@ export function RegisterForm() {
             }}
           />
         </Field>
+        <ConfirmPasswordField password={password} value={passwordConfirm} onChange={setPasswordConfirm} />
         <div className="field">
           <span className="field-label" id={languageId}>
             {t("language")}
@@ -319,7 +378,7 @@ export function RegisterForm() {
           </div>
         </div>
         <label className="checkbox checkbox-small">
-          <input type="checkbox" name="terms" required />
+          <input type="checkbox" name="terms" required defaultChecked={Boolean(draft)} />
           <span>
             {t.rich("terms", {
               terms: (chunks) => (
@@ -352,7 +411,6 @@ export function RegisterForm() {
  * Renvoi du lien de confirmation. Si l'adresse saisie à l'inscription est connue
  * (même onglet), un simple bouton suffit ; sinon l'adresse est demandée.
  */
-const noSubscription = () => () => {};
 
 function ResendLinkForm({ variant }: { variant: "outline" | "primary" }) {
   const t = useTranslations("ConfirmEmail");
@@ -398,6 +456,25 @@ function ResendLinkForm({ variant }: { variant: "outline" | "primary" }) {
   );
 }
 
+/** Adresse à laquelle le lien est parti, pour repérer une faute de frappe ; corrigeable en un clic. */
+function SentToAddress() {
+  const t = useTranslations("ConfirmEmail");
+  const email = useSyncExternalStore(noSubscription, readPendingEmail, () => null);
+  if (!email) return null;
+  return (
+    <div className="sent-to">
+      <span className="sent-to-label">{t("sentTo")}</span>
+      <strong className="sent-to-email">{email}</strong>
+      <span className="sent-to-edit">
+        {t("wrongAddress")}{" "}
+        <Link href="/inscription" className="inline-link">
+          {t("editAddress")}
+        </Link>
+      </span>
+    </div>
+  );
+}
+
 export function ConfirmEmailPanel() {
   const t = useTranslations("ConfirmEmail");
   const tAuth = useTranslations("Auth");
@@ -410,6 +487,7 @@ export function ConfirmEmailPanel() {
         <h1 className="serif">{t("title")}</h1>
         <p>{t("text")}</p>
       </div>
+      <SentToAddress />
       <ResendLinkForm variant="outline" />
       <p className="auth-help">{t.rich("help", { fix: (chunks) => <Link href="/inscription">{chunks}</Link> })}</p>
       <p className="auth-switch">
@@ -576,6 +654,7 @@ export function ResetPasswordPanel({ token }: { token: string | null }) {
   const errorMessage = useApiErrorMessage();
   const [view, setView] = useState<ResetState>(token ? "checking" : "invalid");
   const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
   const [rejected, setRejected] = useState(false);
   const [state, setState] = useState<RequestState>({ kind: "idle" });
   const strength = strengthOf(password);
@@ -601,6 +680,10 @@ export function ResetPasswordPanel({ token }: { token: string | null }) {
     const parsed = resetPasswordSchema.safeParse({ token, password });
     if (!parsed.success) {
       setState({ kind: "error", message: t("errors.tooShort") });
+      return;
+    }
+    if (password !== passwordConfirm) {
+      setState({ kind: "error", message: tRegister("errors.mismatch") });
       return;
     }
     setState({ kind: "sending" });
@@ -693,6 +776,7 @@ export function ResetPasswordPanel({ token }: { token: string | null }) {
             }}
           />
         </Field>
+        <ConfirmPasswordField password={password} value={passwordConfirm} onChange={setPasswordConfirm} />
         <ErrorStatus message={state.kind === "error" ? state.message : undefined} />
         <button type="submit" className="btn btn-primary btn-block" disabled={state.kind === "sending"}>
           {state.kind === "sending" ? t("submitting") : t("submit")}

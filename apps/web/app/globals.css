@@ -4130,6 +4130,37 @@ input:-webkit-autofill:focus {
   font-weight: 500;
   color: var(--muted);
 }
+.field-help-error {
+  color: var(--warn-ink);
+  font-weight: 600;
+}
+.field-help-ok {
+  color: #2f7a4f;
+  font-weight: 600;
+}
+/* Adresse à laquelle le lien de confirmation a été envoyé. */
+.sent-to {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--cream);
+}
+.sent-to-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sent-to-email {
+  font-size: 17px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.sent-to-edit {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
 .strength {
   display: flex;
   align-items: center;
