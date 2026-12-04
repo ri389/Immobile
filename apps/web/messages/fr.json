@@ -775,6 +775,26 @@
         "withFurniture": "État et ameublement",
         "withEquipment": "État et équipement",
         "only": "État"
+      },
+      "placeholders": {
+        "surfaceLiving": "Ex. 120",
+        "surfaceUsable": "Ex. 80",
+        "surfaceSales": "Ex. 40",
+        "surfaceCovered": "Ex. 600",
+        "surfaceRoom": "Ex. 16",
+        "landArea": "Ex. 500",
+        "plotArea": "Ex. 500",
+        "bedrooms": "Ex. 3",
+        "bathrooms": "Ex. 2",
+        "privateBathroom": "0 si elle est partagée",
+        "toilets": "Nombre de WC, ex. 2",
+        "floor": "Ex. 2",
+        "yearBuilt": "Ex. 2015",
+        "rent": "Ex. 150000",
+        "salePrice": "Ex. 45000000",
+        "advanceMonths": "Ex. 3",
+        "depositMonths": "Ex. 2",
+        "agencyFee": "Ex. 50000"
       }
     },
     "photos": {

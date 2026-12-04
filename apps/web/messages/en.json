@@ -775,6 +775,26 @@
         "withFurniture": "Condition and furnishing",
         "withEquipment": "Condition and equipment",
         "only": "Condition"
+      },
+      "placeholders": {
+        "surfaceLiving": "E.g. 120",
+        "surfaceUsable": "E.g. 80",
+        "surfaceSales": "E.g. 40",
+        "surfaceCovered": "E.g. 600",
+        "surfaceRoom": "E.g. 16",
+        "landArea": "E.g. 500",
+        "plotArea": "E.g. 500",
+        "bedrooms": "E.g. 3",
+        "bathrooms": "E.g. 2",
+        "privateBathroom": "0 if shared",
+        "toilets": "Number of toilets, e.g. 2",
+        "floor": "E.g. 2",
+        "yearBuilt": "E.g. 2015",
+        "rent": "E.g. 150000",
+        "salePrice": "E.g. 45000000",
+        "advanceMonths": "E.g. 3",
+        "depositMonths": "E.g. 2",
+        "agencyFee": "E.g. 50000"
       }
     },
     "photos": {

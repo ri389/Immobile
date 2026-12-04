@@ -183,7 +183,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
   const completeSteps = new Set(STEPS.filter((name) => name !== "summary" && !missingSteps.has(name) && (flagAll || passed(name))));
   const text = `${fields.title ?? ""}\n${fields.description ?? ""}`;
   const contacts = detectContactDetails(text);
-  const numberField = (key: keyof ListingDraftInput, label: string, options: { min?: number; max?: number; step?: number; suffix?: string; help?: string } = {}) => (
+  const numberField = (key: keyof ListingDraftInput, label: string, options: { min?: number; max?: number; step?: number; suffix?: string; help?: string; placeholder?: string } = {}) => (
     <label className="field">
       <span className="field-label">{label}</span>
       <span className="field-input">
@@ -193,6 +193,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
           min={options.min ?? 0}
           max={options.max}
           step={options.step ?? 1}
+          placeholder={options.placeholder}
           value={(fields[key] as number | null | undefined) ?? ""}
           onChange={(event) => patch({ [key]: toNumber(event.target.value) } as ListingDraftInput)}
         />
@@ -324,6 +325,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
                 {fieldsProfile.numbers.map((spec) =>
                   numberField(spec.key, tEditor(`labels.${spec.label}`), {
                     ...NUMBER_SETTINGS[spec.key],
+                    placeholder: tEditor(`placeholders.${spec.label}`),
                     help: spec.key === "floor" ? tEditor("floorHelp") : spec.optional ? tEditor("optional") : undefined,
                   }),
                 )}
@@ -390,6 +392,7 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
             <EditorSection icon={<TagIcon size={18} />} title={tEditor("sections.price")} hint={tEditor("priceHelp")}>
               <div className="price-row">
                 {numberField("priceXof", isRent ? tEditor("rent") : tEditor("salePrice"), {
+                  placeholder: isRent ? tEditor("placeholders.rent") : tEditor("placeholders.salePrice"),
                   min: 1,
                   suffix: "FCFA",
                   help: fields.priceXof ? formatPriceXof(fields.priceXof, locale) : undefined,
@@ -417,9 +420,9 @@ function Editor({ listingId, profile }: { listingId: string; profile: SellerProf
             </EditorSection>
             <EditorSection icon={<KeyIcon size={18} />} title={tEditor("sections.terms")} hint={isRent ? tEditor("sections.termsHintRent") : tEditor("sections.termsHintSale")}>
               <div className="form-grid">
-                {isRent && numberField("advanceMonths", tEditor("advanceMonths"), { max: 36, suffix: tEditor("months") })}
-                {isRent && numberField("depositMonths", tEditor("depositMonths"), { max: 36, suffix: tEditor("months") })}
-                {numberField("agencyFeeXof", tEditor("agencyFee"), { suffix: "FCFA", help: tEditor("agencyFeeHelp") })}
+                {isRent && numberField("advanceMonths", tEditor("advanceMonths"), { max: 36, suffix: tEditor("months"), placeholder: tEditor("placeholders.advanceMonths") })}
+                {isRent && numberField("depositMonths", tEditor("depositMonths"), { max: 36, suffix: tEditor("months"), placeholder: tEditor("placeholders.depositMonths") })}
+                {numberField("agencyFeeXof", tEditor("agencyFee"), { suffix: "FCFA", help: tEditor("agencyFeeHelp"), placeholder: tEditor("placeholders.agencyFee") })}
               </div>
             </EditorSection>
             <p className="notice notice-soft">
