@@ -13,7 +13,7 @@ import { factSlots, profileOf } from "../seller/property-profile";
 import { isKnownFlag, SERIOUS_FLAGS } from "./flags";
 import { ReviewMap } from "./review-map";
 
-type Decision = "approve" | "reject" | "suspend" | "reinstate";
+type Decision = "approve" | "reject" | "suspend" | "reinstate" | "delete";
 type Notice = { kind: "done" | "error"; text: string } | null;
 
 /** Fiche d'examen d'une annonce (M15) : tout ce qu'il faut pour décider, et la décision. */
@@ -27,7 +27,8 @@ export function ModerationReview({ listingId }: { listingId: string }) {
   const [types, setTypes] = useState<PropertyType[]>([]);
   const [amenities, setAmenities] = useState<Labeled[]>([]);
   const [nextId, setNextId] = useState<string | null>(null);
-  const [mode, setMode] = useState<"reject" | "suspend" | null>(null);
+  const [mode, setMode] = useState<"reject" | "suspend" | "delete" | null>(null);
+  const [deleted, setDeleted] = useState(false);
   const [reason, setReason] = useState("");
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -60,6 +61,13 @@ export function ModerationReview({ listingId }: { listingId: string }) {
     setSending(true);
     setNotice(null);
     const text = reason.trim();
+    if (decision === "delete") {
+      const removed = await moderationApi.remove(listingId, text);
+      setSending(false);
+      if (removed.ok) setDeleted(true);
+      else setNotice({ kind: "error", text: t("errors.generic") });
+      return;
+    }
     const result =
       decision === "approve"
         ? await moderationApi.approve(listingId)
@@ -95,6 +103,28 @@ export function ModerationReview({ listingId }: { listingId: string }) {
         <Link className="btn btn-outline" href="/admin">
           {t("backToQueue")}
         </Link>
+      </div>
+    );
+  }
+  if (deleted) {
+    return (
+      <div className="empty-state" role="status">
+        <span className="empty-icon">
+          <CheckIcon size={24} />
+        </span>
+        <h2>{t("deletedTitle")}</h2>
+        <p>{t("deleted")}</p>
+        <div className="review-actions">
+          <Link className="btn btn-outline" href="/admin">
+            {t("backToQueue")}
+          </Link>
+          {nextId && (
+            <Link className="btn btn-primary" href={`/admin/annonces/${nextId}`}>
+              {t("nextInQueue")}
+              <ArrowRightIcon size={18} />
+            </Link>
+          )}
+        </div>
       </div>
     );
   }
@@ -141,7 +171,7 @@ export function ModerationReview({ listingId }: { listingId: string }) {
   const canReject = listing.status === "pending";
   const canSuspend = ["pending", "published", "under_offer"].includes(listing.status);
   const helpKey = listing.status === "pending" ? "pending" : listing.status === "suspended" ? "suspended" : ["published", "under_offer"].includes(listing.status) ? "live" : "other";
-  const presets = t.raw("presets") as string[];
+  const presets = (mode === "delete" ? t.raw("deletePresets") : t.raw("presets")) as string[];
 
   return (
     <div className="review">
@@ -246,6 +276,12 @@ export function ModerationReview({ listingId }: { listingId: string }) {
             )}
             {mode ? (
               <div className="review-reason">
+                {mode === "delete" && (
+                  <p className="notice notice-warning">
+                    <WarningIcon />
+                    <span>{t("deleteWarning")}</span>
+                  </p>
+                )}
                 <label className="field">
                   <span className="field-label">{t("reasonLabel")}</span>
                   <textarea
@@ -272,8 +308,19 @@ export function ModerationReview({ listingId }: { listingId: string }) {
                   <button type="button" className="btn btn-outline" onClick={() => setMode(null)} disabled={sending}>
                     {t("actions.cancel")}
                   </button>
-                  <button type="button" className="btn btn-primary" onClick={() => decide(mode)} disabled={sending || reason.trim().length < 5}>
-                    {sending ? t("actions.sending") : mode === "reject" ? t("actions.confirmReject") : t("actions.confirmSuspend")}
+                  <button
+                    type="button"
+                    className={`btn ${mode === "delete" ? "btn-danger" : "btn-primary"}`}
+                    onClick={() => decide(mode)}
+                    disabled={sending || reason.trim().length < 5}
+                  >
+                    {sending
+                      ? t("actions.sending")
+                      : mode === "reject"
+                        ? t("actions.confirmReject")
+                        : mode === "suspend"
+                          ? t("actions.confirmSuspend")
+                          : t("actions.confirmDelete")}
                   </button>
                 </div>
               </div>
@@ -291,15 +338,27 @@ export function ModerationReview({ listingId }: { listingId: string }) {
                   </button>
                 )}
                 {canReject && (
-                  <button type="button" className="btn btn-outline btn-block" onClick={() => setMode("reject")} disabled={sending}>
+                  <button type="button" className="btn btn-outline btn-block" onClick={() => {
+                      setReason("");
+                      setMode("reject");
+                    }} disabled={sending}>
                     {t("actions.reject")}
                   </button>
                 )}
                 {canSuspend && (
-                  <button type="button" className="btn btn-outline btn-block" onClick={() => setMode("suspend")} disabled={sending}>
+                  <button type="button" className="btn btn-outline btn-block" onClick={() => {
+                      setReason("");
+                      setMode("suspend");
+                    }} disabled={sending}>
                     {t("actions.suspend")}
                   </button>
                 )}
+                <button type="button" className="btn btn-danger-outline btn-block" onClick={() => {
+                    setReason("");
+                    setMode("delete");
+                  }} disabled={sending}>
+                  {t("actions.delete")}
+                </button>
               </div>
             )}
             {notice?.kind === "done" && nextId && (

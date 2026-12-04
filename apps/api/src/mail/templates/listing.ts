@@ -100,6 +100,32 @@ const REMINDER: Copy<ListingMailData & { days: number }> = {
   }),
 };
 
+const REMOVED: Copy<ListingMailData & { reason: string }> = {
+  fr: ({ displayName, title, link, reason }) => ({
+    subject: "Votre annonce a été supprimée",
+    preheader: `« ${title} » a été retirée d'Immobile par l'équipe de modération.`,
+    heading: "Votre annonce a été supprimée",
+    paragraphs: [
+      `Bonjour ${displayName},`,
+      `Votre annonce « ${title} » a été supprimée par l'équipe de modération. Motif indiqué :`,
+      reason,
+    ],
+    button: { label: "Mon espace vendeur", url: link },
+    notes: ["Une question sur cette décision ? Répondez à l'équipe depuis votre espace vendeur."],
+    linkHint: HINT.fr,
+  }),
+  en: ({ displayName, title, link, reason }) => ({
+    subject: "Your listing has been removed",
+    preheader: `“${title}” was removed from Immobile by the moderation team.`,
+    heading: "Your listing has been removed",
+    paragraphs: [`Hello ${displayName},`, `Your listing “${title}” was removed by the moderation team. Reason given:`, reason],
+    button: { label: "My seller space", url: link },
+    notes: ["A question about this decision? Reply to the team from your seller space."],
+    linkHint: HINT.en,
+  }),
+};
+
 export const listingApprovedTemplate = (data: ListingMailData) => render(APPROVED, data);
 export const listingRefusedTemplate = (data: ListingMailData & { reason: string }) => render(REFUSED, data);
 export const listingReminderTemplate = (data: ListingMailData & { days: number }) => render(REMINDER, data);
+export const listingRemovedTemplate = (data: ListingMailData & { reason: string }) => render(REMOVED, data);

@@ -25,6 +25,7 @@ export const moderationApi = {
   approve: (id: string) => authedRequest<ModerationListing>("POST", `/moderation/listings/${id}/approve`),
   reject: (id: string, reason: string) => authedRequest<ModerationListing>("POST", `/moderation/listings/${id}/reject`, { reason }),
   suspend: (id: string, reason: string) => authedRequest<ModerationListing>("POST", `/moderation/listings/${id}/suspend`, { reason }),
+  remove: (id: string, reason: string) => authedRequest<{ id: string; deleted: true }>("POST", `/moderation/listings/${id}/delete`, { reason }),
   reinstate: (id: string) => authedRequest<ModerationListing>("POST", `/moderation/listings/${id}/reinstate`),
   reviewProof: (proofId: string, decision: "approve" | "reject") =>
     authedRequest<{ id: string; status: string }>("POST", `/moderation/proofs/${proofId}/${decision}`),

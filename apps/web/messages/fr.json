@@ -964,7 +964,9 @@
       "confirmReject": "Confirmer le refus",
       "confirmSuspend": "Confirmer la suspension",
       "cancel": "Annuler",
-      "sending": "Envoi…"
+      "sending": "Envoi…",
+      "delete": "Supprimer l’annonce",
+      "confirmDelete": "Supprimer définitivement"
     },
     "decisionHelp": {
       "pending": "Publier l’annonce, ou la refuser avec un motif envoyé au vendeur par e-mail.",
@@ -996,6 +998,16 @@
       "generic": "La décision n’a pas été enregistrée. Réessayez."
     },
     "nextInQueue": "Annonce suivante",
-    "viewPublic": "Voir la page publique"
+    "viewPublic": "Voir la page publique",
+    "deleteWarning": "L’annonce disparaîtra du site et de l’espace du vendeur. Elle reste conservée pour le journal d’audit. Le motif est envoyé au vendeur.",
+    "deletePresets": [
+      "Annonce frauduleuse : le bien n’existe pas ou n’est pas proposé par son propriétaire.",
+      "Demande de paiement avant visite : tentative d’arnaque.",
+      "Contenu contraire aux conditions d’utilisation.",
+      "Annonce en double d’un bien déjà publié.",
+      "Bien qui n’est plus disponible, à la demande du propriétaire."
+    ],
+    "deleted": "Annonce supprimée. Le vendeur a été prévenu par e-mail.",
+    "deletedTitle": "Annonce supprimée"
   }
 }

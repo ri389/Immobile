@@ -3,7 +3,7 @@ import type { Locale } from "@immobile/shared";
 import { ENV, type Env } from "../config/env";
 import { MAIL_TRANSPORT, type MailAddress, type MailTransport, type SentMail } from "./mail.types";
 import { accountLockedTemplate } from "./templates/account-locked";
-import { listingApprovedTemplate, listingRefusedTemplate, listingReminderTemplate } from "./templates/listing";
+import { listingApprovedTemplate, listingRefusedTemplate, listingReminderTemplate, listingRemovedTemplate } from "./templates/listing";
 import { passwordChangedTemplate, resetPasswordTemplate } from "./templates/password";
 import { verifyEmailTemplate } from "./templates/verify-email";
 
@@ -117,6 +117,12 @@ export class MailService {
       link: this.siteLink(mail.locale, `/vendeur/annonces/${mail.listingId}`),
     });
     return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-refused"] }, this.from);
+  }
+
+  /** Annonce supprimée par la modération, avec le motif (M15). */
+  async sendListingRemoved(mail: ListingMailRecipient & { reason: string }): Promise<SentMail> {
+    const content = listingRemovedTemplate({ ...mail, link: this.siteLink(mail.locale, "/vendeur") });
+    return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-removed"] }, this.from);
   }
 
   /** Rappel avant expiration, avec le lien « Toujours disponible » (RG-ANN-03). */

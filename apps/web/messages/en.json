@@ -964,7 +964,9 @@
       "confirmReject": "Confirm refusal",
       "confirmSuspend": "Confirm suspension",
       "cancel": "Cancel",
-      "sending": "Sending…"
+      "sending": "Sending…",
+      "delete": "Delete listing",
+      "confirmDelete": "Delete permanently"
     },
     "decisionHelp": {
       "pending": "Publish the listing, or refuse it with a reason emailed to the seller.",
@@ -996,6 +998,16 @@
       "generic": "The decision was not saved. Try again."
     },
     "nextInQueue": "Next listing",
-    "viewPublic": "View public page"
+    "viewPublic": "View public page",
+    "deleteWarning": "The listing will disappear from the site and the seller’s space. It is kept for the audit log. The reason is sent to the seller.",
+    "deletePresets": [
+      "Fraudulent listing: the property does not exist or is not offered by its owner.",
+      "Payment requested before a visit: scam attempt.",
+      "Content contrary to the terms of use.",
+      "Duplicate of a property already published.",
+      "Property no longer available, at the owner’s request."
+    ],
+    "deleted": "Listing deleted. The seller was notified by email.",
+    "deletedTitle": "Listing deleted"
   }
 }

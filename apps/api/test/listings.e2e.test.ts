@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import type { ListingCard, ListingDetail, SellerListing } from "@immobile/shared";
-import { eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import sharp from "sharp";
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -354,6 +354,27 @@ describe("Annonces (e2e)", () => {
     await api().post(`/api/v1/seller/listings/${id}/photos`).set("Cookie", seller.cookie).attach("file", await image(), "p.jpg").expect(201);
     const kept = await api().delete(`/api/v1/seller/listings/${id}/media/${photo.id}`).set("Cookie", seller.cookie).expect(200);
     expect((kept.body as { kind: string }[]).filter((item) => item.kind === "photo")).toHaveLength(3);
+  });
+
+  it("suppression par la modération : motif envoyé, annonce retirée partout", async () => {
+    const seller = await createSeller();
+    const id = await publish(seller, 0.12);
+    const listing = await api().get(`/api/v1/seller/listings/${id}`).set("Cookie", seller.cookie).expect(200);
+    send.mockClear();
+    await api()
+      .post(`/api/v1/moderation/listings/${id}/delete`)
+      .set("Cookie", moderator)
+      .send({ reason: "Bien inexistant : annonce frauduleuse." })
+      .expect(200);
+    const [mail] = mailsTagged("listing-removed");
+    expect(mail?.subject).toBe("Votre annonce a été supprimée");
+    expect(mail?.text).toContain("Bien inexistant : annonce frauduleuse.");
+    // La page publique indique que l'annonce n'existe plus (410), comme pour une annonce retirée.
+    await api().get(`/api/v1/listings/${listing.body.slug}`).expect(410);
+    await api().get(`/api/v1/moderation/listings/${id}`).set("Cookie", moderator).expect(404);
+    await api().get(`/api/v1/seller/listings/${id}`).set("Cookie", seller.cookie).expect(404);
+    const [entry] = await db.select().from(schema.auditLogs).where(and(eq(schema.auditLogs.entityId, id), eq(schema.auditLogs.action, "listing.delete")));
+    expect(entry).toBeDefined();
   });
 
   it("refus avec motif, correction puis nouvelle soumission", async () => {

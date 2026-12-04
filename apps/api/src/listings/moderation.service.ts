@@ -3,7 +3,7 @@ import type { ModerationListing, ModerationQuery } from "@immobile/shared";
 import { and, asc, count, eq, isNull } from "drizzle-orm";
 import { apiError } from "../common/api-error";
 import { DATABASE, type Database } from "../database/database.module";
-import { auditLogs, listings, ownershipProofs, profiles, users } from "../database/schema";
+import { auditLogs, listings, ownershipProofs, profiles, properties, users } from "../database/schema";
 import { MailService } from "../mail/mail.service";
 import { SettingsService } from "../settings/settings.service";
 import { StorageService } from "../storage/storage.service";
@@ -188,6 +188,29 @@ export class ModerationService {
       .where(eq(listings.id, id));
     await this.audit(actor, "listing.reinstate", "listing", id, { status: row.status }, { status: "published" });
     return this.get(id);
+  }
+
+  /**
+   * Suppression par la modération (fraude, bien inexistant, contenu interdit) : suppression douce,
+   * l'annonce disparaît partout mais reste en base pour l'audit. Le vendeur reçoit le motif.
+   */
+  async remove(id: string, reason: string, actor: Actor) {
+    const row = await this.find(id);
+    const now = new Date();
+    await this.db.transaction(async (tx) => {
+      await tx.update(listings).set({ deletedAt: now, statusChangedAt: now }).where(eq(listings.id, id));
+      const [{ others }] = await tx
+        .select({ others: count() })
+        .from(listings)
+        .where(and(eq(listings.propertyId, row.propertyId), isNull(listings.deletedAt)));
+      if (others === 0) await tx.update(properties).set({ deletedAt: now }).where(eq(properties.id, row.propertyId));
+    });
+    await this.audit(actor, "listing.delete", "listing", id, { status: row.status }, { deleted: true, reason });
+    const contact = await this.sellerContact(row.sellerId);
+    await this.mail
+      .sendListingRemoved({ to: { email: contact.email, name: contact.displayName }, ...contact, title: row.title, reason })
+      .catch((error: unknown) => this.logger.error(`E-mail « annonce supprimée » non envoyé : ${(error as Error).message}`));
+    return { id, deleted: true };
   }
 
   /** Décision sur un justificatif de propriété (niveau 2, section 7.13). */

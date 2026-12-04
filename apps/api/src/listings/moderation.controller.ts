@@ -75,6 +75,19 @@ export class ModerationController {
     return this.moderation.reinstate(id, this.actor(auth, request));
   }
 
+  @Post("listings/:id/delete")
+  @HttpCode(HttpStatus.OK)
+  @ApiBody(REASON_BODY)
+  @ApiOperation({ summary: "Supprimer l'annonce (suppression douce, motif envoyé au vendeur, trace dans le journal d'audit)" })
+  remove(
+    @Param("id", new ParseUUIDPipe()) id: string,
+    @Body(new ZodValidationPipe(reasonSchema)) body: ReasonInput,
+    @CurrentAuth() auth: AccessClaims,
+    @Req() request: Request,
+  ) {
+    return this.moderation.remove(id, body.reason, this.actor(auth, request));
+  }
+
   @Post("proofs/:id/approve")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Accepter un justificatif de propriété" })
