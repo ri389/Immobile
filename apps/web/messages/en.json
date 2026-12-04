@@ -361,7 +361,9 @@
     "resending": "Sending…",
     "sentTo": "Link sent to",
     "wrongAddress": "Not the right address?",
-    "editAddress": "Change my address"
+    "editAddress": "Change my address",
+    "resentAt": "Link resent at {time}. You can request 3 per hour.",
+    "resendAgain": "Resend again"
   },
   "ForgotPassword": {
     "title": "Forgot password",

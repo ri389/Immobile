@@ -361,7 +361,9 @@
     "resending": "Envoi en cours…",
     "sentTo": "Lien envoyé à",
     "wrongAddress": "Ce n’est pas la bonne adresse ?",
-    "editAddress": "Modifier mon adresse"
+    "editAddress": "Modifier mon adresse",
+    "resentAt": "Lien renvoyé à {time}. Vous pouvez en demander 3 par heure.",
+    "resendAgain": "Renvoyer à nouveau"
   },
   "ForgotPassword": {
     "title": "Mot de passe oublié",

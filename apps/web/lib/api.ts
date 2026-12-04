@@ -108,3 +108,31 @@ export function parseRegisterDraft(raw: string | null): RegisterDraft | null {
     return null;
   }
 }
+
+/** Heure du dernier renvoi du lien (même onglet) : affichée après un rechargement, sans rien renvoyer. */
+const LAST_RESEND_KEY = "immobile.lastResendAt";
+
+export function rememberResend() {
+  try {
+    sessionStorage.setItem(LAST_RESEND_KEY, new Date().toISOString());
+  } catch {
+    // Stockage indisponible : rien à afficher après rechargement.
+  }
+}
+
+export function readLastResend(): string | null {
+  try {
+    return sessionStorage.getItem(LAST_RESEND_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Nouvelle inscription : l'éventuel renvoi précédent concernait une autre adresse. */
+export function forgetResend() {
+  try {
+    sessionStorage.removeItem(LAST_RESEND_KEY);
+  } catch {
+    // Rien à effacer.
+  }
+}

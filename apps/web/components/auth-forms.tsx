@@ -18,11 +18,14 @@ import { useEffect, useId, useState, useSyncExternalStore, type FormEvent, type 
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   apiPost,
+  forgetResend,
   parseRegisterDraft,
+  readLastResend,
   readPendingEmail,
   readRegisterDraftRaw,
   rememberPendingEmail,
   rememberRegisterDraft,
+  rememberResend,
   type RegisterDraft,
 } from "@/lib/api";
 import { sessionEnded, signedIn } from "@/lib/session";
@@ -292,6 +295,7 @@ function RegisterFormFields({ draft }: { draft: RegisterDraft | null }) {
     if (result.ok) {
       rememberPendingEmail(parsed.data.email);
       rememberRegisterDraft({ displayName: parsed.data.displayName, email: parsed.data.email, locale: parsed.data.locale });
+      forgetResend();
       router.push("/inscription/confirmation", { locale: language });
       return;
     }
@@ -418,7 +422,11 @@ function ResendLinkForm({ variant }: { variant: "outline" | "primary" }) {
   const errorMessage = useApiErrorMessage();
   // Le stockage de session n'existe que dans le navigateur : null pendant le rendu serveur.
   const knownEmail = useSyncExternalStore(noSubscription, readPendingEmail, () => null);
-  const [state, setState] = useState<RequestState | { kind: "sent" }>({ kind: "idle" });
+  // Renvoi déjà fait dans cet onglet : on l'indique après un rechargement, sans rien renvoyer.
+  const storedResend = useSyncExternalStore(noSubscription, readLastResend, () => null);
+  const locale = useLocale();
+  const [state, setState] = useState<RequestState | { kind: "sent"; at: string }>({ kind: "idle" });
+  const lastResend = state.kind === "sent" ? state.at : storedResend;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -428,21 +436,29 @@ function ResendLinkForm({ variant }: { variant: "outline" | "primary" }) {
     const result = await apiPost("/auth/resend-verification", { email });
     if (result.ok) {
       rememberPendingEmail(email.trim().toLowerCase());
-      setState({ kind: "sent" });
+      rememberResend();
+      setState({ kind: "sent", at: new Date().toISOString() });
     } else {
       setState({ kind: "error", message: errorMessage(result) });
     }
   }
 
+  const time = (iso: string) =>
+    new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   if (state.kind === "sent") {
     return (
       <p className="form-status" role="status">
-        {t("resent")}
+        {t("resentAt", { time: time(state.at) })}
       </p>
     );
   }
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
+      {lastResend && (
+        <p className="form-status" role="status">
+          {t("resentAt", { time: time(lastResend) })}
+        </p>
+      )}
       {!knownEmail && (
         <Field label={tAuth("email")} icon={<MailIcon />}>
           <input name="email" type="email" autoComplete="email" required placeholder={tAuth("emailPlaceholder")} />
@@ -450,7 +466,7 @@ function ResendLinkForm({ variant }: { variant: "outline" | "primary" }) {
       )}
       <ErrorStatus message={state.kind === "error" ? state.message : undefined} />
       <button type="submit" className={`btn btn-${variant} btn-block`} disabled={state.kind === "sending"}>
-        {state.kind === "sending" ? t("resending") : t("resend")}
+        {state.kind === "sending" ? t("resending") : lastResend ? t("resendAgain") : t("resend")}
       </button>
     </form>
   );
