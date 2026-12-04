@@ -1131,6 +1131,18 @@ img {
 .review-actions-stack {
   display: grid;
 }
+/* Motif ouvert : « Annuler » et « Confirmer » plus petits, côte à côte. */
+.review-reason .review-actions {
+  flex-wrap: nowrap;
+}
+.review-reason .review-actions .btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .review-reason {
   display: grid;
   gap: 14px;
