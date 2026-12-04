@@ -19,8 +19,8 @@ export interface DemoAccount {
 
 export const DEMO_ACCOUNTS: DemoAccount[] = [
   { key: "client", displayName: "Kossi A.", roles: ["client"] },
-  { key: "moderateur", displayName: "Équipe modération", roles: ["client", "moderator"] },
-  { key: "admin", displayName: "Administration", roles: ["client", "admin"] },
+  { key: "moderateur", displayName: "Carine Houngbo", roles: ["client", "moderator"] },
+  { key: "admin", displayName: "Serge Adjovi", roles: ["client", "admin"] },
   { key: "afi", displayName: "Afi K.", roles: ["client", "seller"], seller: { sellerType: "individual", verificationLevel: 1 } },
   { key: "rodrigue", displayName: "Rodrigue A.", roles: ["client", "seller"], seller: { sellerType: "individual", verificationLevel: 1 } },
   { key: "mireille", displayName: "Mireille D.", roles: ["client", "seller"], seller: { sellerType: "individual", verificationLevel: 1 } },
