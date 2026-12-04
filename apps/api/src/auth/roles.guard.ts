@@ -40,3 +40,21 @@ export class RolesGuard implements CanActivate {
     });
   }
 }
+
+/**
+ * Espace vendeur fermé à l'équipe de modération : un compte qui juge les annonces n'en publie pas
+ * (sinon il pourrait valider les siennes). À placer après AccessGuard.
+ */
+@Injectable()
+export class NotStaffGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    const auth = context.switchToHttp().getRequest<Request & { auth?: AccessClaims }>().auth;
+    if (!auth?.roles.some((role) => (MODERATION_ROLES as string[]).includes(role))) return true;
+    throw new ForbiddenException({
+      statusCode: 403,
+      error: "Forbidden",
+      code: "staff_cannot_sell",
+      message: "Les comptes de l'équipe de modération ne peuvent pas publier d'annonces.",
+    });
+  }
+}

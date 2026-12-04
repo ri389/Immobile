@@ -33,6 +33,7 @@ import {
 } from "@immobile/shared";
 import { z } from "zod";
 import { AccessGuard, CurrentAuth } from "../auth/access.guard";
+import { NotStaffGuard } from "../auth/roles.guard";
 import type { AccessClaims } from "../auth/tokens";
 import { apiError } from "../common/api-error";
 import { ZodValidationPipe } from "../common/zod-validation.pipe";
@@ -49,7 +50,7 @@ const statusQuery = z.object({ status: z.enum(LISTING_STATUSES).optional() });
 @ApiTags("vendeur")
 @ApiCookieAuth()
 @Controller("seller")
-@UseGuards(AccessGuard)
+@UseGuards(AccessGuard, NotStaffGuard)
 export class SellerController {
   constructor(
     private readonly listings: SellerListingsService,

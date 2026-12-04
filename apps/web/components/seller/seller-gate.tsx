@@ -4,13 +4,13 @@ import type { SellerType } from "@immobile/shared";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { sellerApi, type SellerProfile } from "@/lib/seller-api";
 import { useSession } from "@/lib/session";
 import { CheckIcon, ShieldCheckIcon } from "../icons";
 
 type GateState =
-  { kind: "loading" } | { kind: "error" } | { kind: "not-seller" } | { kind: "ready"; profile: SellerProfile };
+  { kind: "loading" } | { kind: "error" } | { kind: "staff" } | { kind: "not-seller" } | { kind: "ready"; profile: SellerProfile };
 
 const SELLER_TYPES: SellerType[] = ["individual", "agent", "agency", "developer"];
 
@@ -41,7 +41,7 @@ export function SellerGate({ children }: { children: (profile: SellerProfile, re
     void sellerApi.profile().then((result) => {
       if (!active) return;
       if (result.ok) setState({ kind: "ready", profile: result.data });
-      else setState(result.status === 404 ? { kind: "not-seller" } : { kind: "error" });
+      else setState(result.code === "staff_cannot_sell" ? { kind: "staff" } : result.status === 404 ? { kind: "not-seller" } : { kind: "error" });
     });
     return () => {
       active = false;
@@ -63,6 +63,20 @@ export function SellerGate({ children }: { children: (profile: SellerProfile, re
   }
 
   if (state.kind === "loading") return <p className="seller-status">{t("loading")}</p>;
+  if (state.kind === "staff") {
+    return (
+      <div className="empty-state" role="alert">
+        <span className="empty-icon">
+          <ShieldCheckIcon size={24} />
+        </span>
+        <h2>{t("staffTitle")}</h2>
+        <p>{t("staffText")}</p>
+        <Link className="btn btn-primary" href="/admin">
+          {t("staffLink")}
+        </Link>
+      </div>
+    );
+  }
   if (state.kind === "error") {
     return (
       <div className="seller-status" role="alert">

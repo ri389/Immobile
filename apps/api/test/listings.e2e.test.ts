@@ -194,6 +194,13 @@ describe("Annonces (e2e)", () => {
     expect(profile.body).toMatchObject({ verificationLevel: 0, activeListings: 0, maxActiveListings: 2 });
   });
 
+  it("ferme l'espace vendeur à l'équipe de modération", async () => {
+    const activate = await api().post("/api/v1/seller/activate").set("Cookie", moderator).send({}).expect(403);
+    expect(activate.body.code).toBe("staff_cannot_sell");
+    const create = await api().post("/api/v1/seller/listings").set("Cookie", moderator).send({ transaction: "rent", typeCode: "apartment" }).expect(403);
+    expect(create.body.code).toBe("staff_cannot_sell");
+  });
+
   it("parcours complet : brouillon, photos, contrôles, modération puis publication", async () => {
     const seller = await createSeller();
     const created = await api()

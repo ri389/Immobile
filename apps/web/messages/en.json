@@ -865,7 +865,10 @@
       "sentTitle": "Documents sent",
       "drop": "Choose a file",
       "chosen": "Selected file: {name}"
-    }
+    },
+    "staffTitle": "Sellers only",
+    "staffText": "Moderation team accounts do not publish listings: they review them from the back office.",
+    "staffLink": "Go to the back office"
   },
   "Admin": {
     "kicker": "Back office",

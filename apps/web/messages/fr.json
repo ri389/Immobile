@@ -865,7 +865,10 @@
       "sentTitle": "Documents envoyés",
       "drop": "Choisissez un fichier",
       "chosen": "Fichier choisi : {name}"
-    }
+    },
+    "staffTitle": "Espace réservé aux vendeurs",
+    "staffText": "Les comptes de l’équipe de modération ne publient pas d’annonces : ils les vérifient depuis le back-office.",
+    "staffLink": "Aller au back-office"
   },
   "Admin": {
     "kicker": "Back-office",
