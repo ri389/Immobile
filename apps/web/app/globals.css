@@ -3508,6 +3508,20 @@ img {
   position: relative;
   background: var(--peach);
 }
+/* Moins de 5 photos : les vignettes occupent toute la place restante, sans case vide. */
+.gallery-1 .gallery-cover {
+  grid-column: 1 / -1;
+}
+.gallery-2 .gallery-thumb {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.gallery-3 .gallery-thumb {
+  grid-column: span 2;
+}
+.gallery-4 .gallery-cover + .gallery-thumb {
+  grid-column: span 2;
+}
 .gallery img {
   object-fit: cover;
 }
