@@ -1,6 +1,13 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, ParseUUIDPipe, Post, Query, Req, UseGuards } from "@nestjs/common";
 import { ApiBody, ApiCookieAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { moderationQuerySchema, reasonSchema, type ModerationQuery, type ReasonInput } from "@immobile/shared";
+import {
+  moderationQuerySchema,
+  moderationStatsQuerySchema,
+  reasonSchema,
+  type ModerationQuery,
+  type ModerationStatsQuery,
+  type ReasonInput,
+} from "@immobile/shared";
 import type { Request } from "express";
 import { AccessGuard, CurrentAuth } from "../auth/access.guard";
 import { MODERATION_ROLES, Roles, RolesGuard } from "../auth/roles.guard";
@@ -27,6 +34,12 @@ export class ModerationController {
   @ApiOperation({ summary: "File de modération (par statut, « pending » par défaut ; les plus anciennes d'abord)" })
   queue(@Query(new ZodValidationPipe(moderationQuerySchema)) query: ModerationQuery) {
     return this.moderation.queue(query);
+  }
+
+  @Get("stats")
+  @ApiOperation({ summary: "Décisions de modération par jour (7, 14 ou 30 jours) : validées, refusées, retirées" })
+  stats(@Query(new ZodValidationPipe(moderationStatsQuerySchema)) query: ModerationStatsQuery) {
+    return this.moderation.stats(query.days);
   }
 
   @Get("listings/:id")

@@ -9,6 +9,7 @@ import { moderationApi, QUEUE_STATUSES, type QueueStatus } from "@/lib/moderatio
 import { useSession } from "@/lib/session";
 import { ArrowRightIcon, WarningIcon } from "../icons";
 import { ListingImage } from "../listing-image";
+import { DecisionsChart } from "./decisions-chart";
 import { SERIOUS_FLAGS } from "./flags";
 
 const PRIORITY_COUNT = 5;
@@ -65,6 +66,8 @@ export function AdminDashboard() {
           </li>
         ))}
       </ul>
+
+      <DecisionsChart />
 
       <section className="admin-panel">
         <header className="admin-panel-head">

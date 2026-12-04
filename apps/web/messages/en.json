@@ -1058,7 +1058,28 @@
       "emptyQueue": "Nothing to review for now.",
       "waiting": "Waiting since {date}"
     },
-    "queueTitle": "Listing moderation"
+    "queueTitle": "Listing moderation",
+    "chart": {
+      "title": "Moderation decisions",
+      "subtitle": "Per day, over the last {days} days",
+      "period": "Period",
+      "days": "{count} d",
+      "view": "View",
+      "viewChart": "Chart",
+      "viewTable": "Table",
+      "date": "Day",
+      "total": "Total",
+      "empty": "No decision over this period.",
+      "series": {
+        "approved": "Approved",
+        "refused": "Refused",
+        "removed": "Removed"
+      },
+      "seriesHint": {
+        "removed": "suspended or deleted"
+      },
+      "chartLabel": "Bar chart of moderation decisions per day: {approved} approved, {refused} refused, {removed} removed over the period."
+    }
   },
   "Pagination": {
     "label": "Pagination",

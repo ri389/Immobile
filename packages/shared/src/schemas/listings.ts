@@ -93,6 +93,15 @@ export const moderationQuerySchema = z.object({
 });
 export type ModerationQuery = z.infer<typeof moderationQuerySchema>;
 
+/** Période des statistiques de modération, en jours (tableau de bord du back-office). */
+export const MODERATION_STATS_PERIODS = [7, 14, 30] as const;
+export const moderationStatsQuerySchema = z.object({
+  days: z.coerce.number().int().refine((value) => (MODERATION_STATS_PERIODS as readonly number[]).includes(value), {
+    message: "Période attendue : 7, 14 ou 30 jours.",
+  }).default(14),
+});
+export type ModerationStatsQuery = z.infer<typeof moderationStatsQuerySchema>;
+
 /** Rectangle visible de la carte : « ouest,sud,est,nord » en degrés (WGS 84). */
 export const bboxSchema = z
   .string()

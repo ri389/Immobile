@@ -147,3 +147,17 @@ export interface ModerationListing extends SellerListing {
   /** `url` : lien signé valable 5 minutes, réservé à la modération. */
   ownershipProofs: { id: string; docType: string; status: string; createdAt: string; url: string }[];
 }
+
+/** Décisions de modération d'une journée (fuseau du Bénin). « removed » : suspendues ou supprimées. */
+export interface ModerationDayStats {
+  /** Jour au format AAAA-MM-JJ. */
+  date: string;
+  approved: number;
+  refused: number;
+  removed: number;
+}
+
+export interface ModerationStats {
+  days: ModerationDayStats[];
+  totals: { approved: number; refused: number; removed: number };
+}

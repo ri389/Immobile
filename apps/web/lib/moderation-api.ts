@@ -30,3 +30,7 @@ export const moderationApi = {
   reviewProof: (proofId: string, decision: "approve" | "reject") =>
     authedRequest<{ id: string; status: string }>("POST", `/moderation/proofs/${proofId}/${decision}`),
 };
+
+export const moderationStatsApi = {
+  stats: (days: number) => authedRequest<import("@immobile/shared").ModerationStats>("GET", `/moderation/stats?days=${days}`),
+};

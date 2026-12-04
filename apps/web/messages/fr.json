@@ -1058,7 +1058,28 @@
       "emptyQueue": "Rien à vérifier pour le moment.",
       "waiting": "En attente depuis le {date}"
     },
-    "queueTitle": "Modération des annonces"
+    "queueTitle": "Modération des annonces",
+    "chart": {
+      "title": "Décisions de modération",
+      "subtitle": "Par jour, sur les {days} derniers jours",
+      "period": "Période",
+      "days": "{count} j",
+      "view": "Affichage",
+      "viewChart": "Graphique",
+      "viewTable": "Tableau",
+      "date": "Jour",
+      "total": "Total",
+      "empty": "Aucune décision sur cette période.",
+      "series": {
+        "approved": "Validées",
+        "refused": "Refusées",
+        "removed": "Retirées"
+      },
+      "seriesHint": {
+        "removed": "suspendues ou supprimées"
+      },
+      "chartLabel": "Graphique en barres des décisions de modération par jour : {approved} validées, {refused} refusées, {removed} retirées sur la période."
+    }
   },
   "Pagination": {
     "label": "Pagination",

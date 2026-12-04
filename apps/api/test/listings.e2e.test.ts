@@ -378,6 +378,18 @@ describe("Annonces (e2e)", () => {
     expect(entry).toBeDefined();
   });
 
+  it("statistiques de modération : décisions par jour, jours vides compris", async () => {
+    const before = await api().get("/api/v1/moderation/stats?days=7").set("Cookie", moderator).expect(200);
+    expect(before.body.days).toHaveLength(7);
+    const seller = await createSeller();
+    await publish(seller, 0.13);
+    const after = await api().get("/api/v1/moderation/stats?days=7").set("Cookie", moderator).expect(200);
+    expect(after.body.totals.approved).toBe(before.body.totals.approved + 1);
+    expect(after.body.days.at(-1).approved).toBe(before.body.days.at(-1).approved + 1);
+    await api().get("/api/v1/moderation/stats?days=9").set("Cookie", moderator).expect(400);
+    await api().get("/api/v1/moderation/stats").set("Cookie", seller.cookie).expect(403);
+  });
+
   it("refus avec motif, correction puis nouvelle soumission", async () => {
     const seller = await createSeller();
     const id = await readyListing(seller, 0.07);

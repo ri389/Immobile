@@ -1,6 +1,6 @@
 import { HttpStatus, Inject, Injectable, Logger } from "@nestjs/common";
-import type { ModerationListing, ModerationQuery } from "@immobile/shared";
-import { and, asc, count, eq, isNull } from "drizzle-orm";
+import { DISPLAY_TIME_ZONE, type ModerationListing, type ModerationQuery, type ModerationStats } from "@immobile/shared";
+import { and, asc, count, eq, isNull, sql } from "drizzle-orm";
 import { apiError } from "../common/api-error";
 import { DATABASE, type Database } from "../database/database.module";
 import { auditLogs, listings, ownershipProofs, profiles, properties, users } from "../database/schema";
@@ -94,6 +94,35 @@ export class ModerationService {
       page: query.page,
       pageSize: query.pageSize,
     };
+  }
+
+  /**
+   * Décisions par jour sur la période (journal d'audit), jours sans décision compris,
+   * comptés dans le fuseau du Bénin : validées, refusées, retirées (suspendues ou supprimées).
+   */
+  async stats(days: number): Promise<ModerationStats> {
+    const result = await this.db.execute<{ day: string; approved: number; refused: number; removed: number }>(sql`
+      with period as (
+        select generate_series(
+          (now() at time zone ${DISPLAY_TIME_ZONE})::date - (${days}::int - 1),
+          (now() at time zone ${DISPLAY_TIME_ZONE})::date,
+          interval '1 day'
+        )::date as day
+      )
+      select
+        to_char(period.day, 'YYYY-MM-DD') as day,
+        count(*) filter (where a.action = 'listing.approve')::int as approved,
+        count(*) filter (where a.action = 'listing.reject')::int as refused,
+        count(*) filter (where a.action in ('listing.suspend', 'listing.delete'))::int as removed
+      from period
+      left join ${auditLogs} a
+        on (a.created_at at time zone ${DISPLAY_TIME_ZONE})::date = period.day
+        and a.action in ('listing.approve', 'listing.reject', 'listing.suspend', 'listing.delete')
+      group by period.day
+      order by period.day`);
+    const rows = result.rows.map((row) => ({ date: row.day, approved: row.approved, refused: row.refused, removed: row.removed }));
+    const sum = (key: "approved" | "refused" | "removed") => rows.reduce((total, row) => total + row[key], 0);
+    return { days: rows, totals: { approved: sum("approved"), refused: sum("refused"), removed: sum("removed") } };
   }
 
   async get(id: string) {
