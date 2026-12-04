@@ -2,7 +2,6 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import { ChevronDownIcon } from "./icons";
 
 const DEFAULT_PAGE_SIZE = 20;
 export const PAGE_SIZES = [10, 20, 50] as const;
@@ -63,16 +62,13 @@ export function Pagination({
       <div className="pager-controls">
         <label className="pager-size">
           <span>{t("perPage")}</span>
-          <span className="pager-select">
-            <select value={pageSize} onChange={(event) => router.push(hrefFor(1, Number(event.target.value)))}>
-              {PAGE_SIZES.map((size) => (
-                <option key={size} value={size}>
-                  {size}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon size={14} />
-          </span>
+          <select className="select-pill" value={pageSize} onChange={(event) => router.push(hrefFor(1, Number(event.target.value)))}>
+            {PAGE_SIZES.map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </select>
         </label>
         {page > 1 ? (
           <Link className="pager-btn" href={hrefFor(page - 1)} rel="prev">

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
 import { toQuery } from "@/lib/search";
-import { ChevronDownIcon, ShieldCheckIcon } from "./icons";
+import { ShieldCheckIcon } from "./icons";
 
 /** Filtres rapides sous la barre de recherche ; tout est reflété dans l'URL (RG-REC-03). */
 export function FilterBar({ types }: { types: { code: string; label: string }[] }) {
@@ -51,7 +51,6 @@ export function FilterBar({ types }: { types: { code: string; label: string }[] 
             </option>
           ))}
         </select>
-        <ChevronDownIcon />
       </label>
 
       <label className={`chip chip-select${current.minBedrooms ? " is-active" : ""}`}>
@@ -67,7 +66,6 @@ export function FilterBar({ types }: { types: { code: string; label: string }[] 
             </option>
           ))}
         </select>
-        <ChevronDownIcon />
       </label>
 
       <Link
@@ -99,6 +97,7 @@ export function SortSelect() {
     <label className="sort-select">
       <span className="hide-sm">{t("sortLabel")}</span>
       <select
+        className="select-pill"
         value={sort}
         onChange={(event) =>
           router.push({
