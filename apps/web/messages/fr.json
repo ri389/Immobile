@@ -1009,5 +1009,14 @@
     ],
     "deleted": "Annonce supprimée. Le vendeur a été prévenu par e-mail.",
     "deletedTitle": "Annonce supprimée"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "showing": "Affichage de {from} à {to} sur {total}",
+    "perPage": "Par page",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {page}",
+    "current": "Page {page}, page actuelle"
   }
 }

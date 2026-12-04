@@ -28,6 +28,7 @@ export const SEARCH_KEYS = [
   "radiusKm",
   "sort",
   "page",
+  "pageSize",
 ] as const;
 
 export type ParsedSearch = {

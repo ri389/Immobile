@@ -7,12 +7,12 @@ import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { moderationApi, QUEUE_STATUSES, type ModerationPage, type QueueStatus } from "@/lib/moderation-api";
 import { fetchReference } from "@/lib/seller-api";
-import { ArrowLeftIcon, ArrowRightIcon, PinIcon, WarningIcon } from "../icons";
+import { ArrowRightIcon, PinIcon, WarningIcon } from "../icons";
 import { ListingImage } from "../listing-image";
+import { Pagination, PAGE_SIZES } from "../pagination";
 import { EmptyPhoto } from "../page-banner";
 import { isKnownFlag, SERIOUS_FLAGS } from "./flags";
 
-const PAGE_SIZE = 20;
 
 /** File de modération (M15) : un onglet par statut, les plus anciennes d'abord. */
 export function ModerationQueue() {
@@ -23,6 +23,8 @@ export function ModerationQueue() {
   const statusParam = searchParams.get("statut");
   const status: QueueStatus = QUEUE_STATUSES.includes(statusParam as QueueStatus) ? (statusParam as QueueStatus) : "pending";
   const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
+  const requestedSize = Number(searchParams.get("pageSize"));
+  const pageSize = (PAGE_SIZES as readonly number[]).includes(requestedSize) ? requestedSize : 20;
 
   // Résultat rattaché à sa requête : tant qu'il ne correspond pas à la requête en cours, on affiche le chargement.
   const [loaded, setLoaded] = useState<{ key: string; data: ModerationPage | null }>({ key: "", data: null });
@@ -30,16 +32,16 @@ export function ModerationQueue() {
   const [typeLabels, setTypeLabels] = useState<Record<string, string>>({});
   const [version, setVersion] = useState(0);
 
-  const queryKey = `${status}|${page}|${version}`;
+  const queryKey = `${status}|${page}|${pageSize}|${version}`;
   useEffect(() => {
     let active = true;
-    void moderationApi.queue(status, page, PAGE_SIZE).then((result) => {
-      if (active) setLoaded({ key: `${status}|${page}|${version}`, data: result.ok ? result.data : null });
+    void moderationApi.queue(status, page, pageSize).then((result) => {
+      if (active) setLoaded({ key: `${status}|${page}|${pageSize}|${version}`, data: result.ok ? result.data : null });
     });
     return () => {
       active = false;
     };
-  }, [status, page, version]);
+  }, [status, page, pageSize, version]);
   const data = loaded.key === queryKey ? loaded.data : null;
   const failed = loaded.key === queryKey && loaded.data === null;
 
@@ -61,7 +63,6 @@ export function ModerationQueue() {
 
   const date = (iso: string) =>
     new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: DISPLAY_TIME_ZONE }).format(new Date(iso));
-  const pageCount = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   return (
     <div className="admin-queue">
@@ -144,27 +145,13 @@ export function ModerationQueue() {
               );
             })}
           </ul>
-          {pageCount > 1 && (
-            <nav className="pagination" aria-label={t("page", { page, count: pageCount })}>
-              {page > 1 ? (
-                <Link className="pill pill-outline" href={{ pathname: "/admin", query: { ...(status === "pending" ? {} : { statut: status }), page: String(page - 1) } }}>
-                  <ArrowLeftIcon size={16} />
-                  {t("previous")}
-                </Link>
-              ) : (
-                <span />
-              )}
-              <span className="pagination-status">{t("page", { page, count: pageCount })}</span>
-              {page < pageCount ? (
-                <Link className="pill pill-outline" href={{ pathname: "/admin", query: { ...(status === "pending" ? {} : { statut: status }), page: String(page + 1) } }}>
-                  {t("next")}
-                  <ArrowRightIcon size={16} />
-                </Link>
-              ) : (
-                <span />
-              )}
-            </nav>
-          )}
+          <Pagination
+            pathname="/admin"
+            query={status === "pending" ? {} : { statut: status }}
+            page={page}
+            pageSize={pageSize}
+            total={data.total}
+          />
         </>
       )}
     </div>

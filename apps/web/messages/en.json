@@ -1009,5 +1009,14 @@
     ],
     "deleted": "Listing deleted. The seller was notified by email.",
     "deletedTitle": "Listing deleted"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "showing": "Showing {from} to {to} of {total}",
+    "perPage": "Per page",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}",
+    "current": "Page {page}, current page"
   }
 }

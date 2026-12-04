@@ -3358,40 +3358,132 @@ img {
 .empty-state p {
   color: var(--muted);
 }
-/* Pagination (recherche, back-office) : précédente à gauche, position au centre, suivante à droite.
-   Un <span /> vide tient la place d'un bouton absent pour garder la position au centre. */
-.pagination {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+/* Pagination (recherche, back-office) : résumé à gauche ; nombre par page, Précédent, numéros, Suivant à droite. */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px 20px;
   margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
 }
-.pagination > :first-child {
-  justify-self: start;
-}
-.pagination > :last-child {
-  justify-self: end;
-}
-.pagination-status {
-  font-size: 14px;
-  font-weight: 600;
+.pager-summary {
+  margin: 0;
+  font-size: 13.5px;
   color: var(--muted);
-  white-space: nowrap;
 }
-.pagination .pill {
+.pager-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pager-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pager-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.pager-select select {
+  appearance: none;
+  height: 36px;
+  padding: 0 30px 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--white);
+  font: 700 13.5px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+.pager-select svg {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  color: var(--muted);
+}
+.pager-select select:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+.pager-btn,
+.pager-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--white);
+  font: 600 13.5px var(--sans);
+  color: var(--ink);
+  transition: border-color 0.2s, background 0.2s;
+}
+.pager-btn {
+  padding: 0 14px;
+}
+.pager-page {
+  min-width: 36px;
+  padding: 0 6px;
+}
+.pager-btn:hover:not(.is-disabled),
+a.pager-page:hover {
+  border-color: var(--clay);
+}
+.pager-btn.is-disabled {
+  color: #c2a898;
+  border-color: var(--line);
+  cursor: default;
+}
+.pager-page.is-current {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 800;
+}
+.pager-pages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
   gap: 6px;
 }
-@media (max-width: 480px) {
-  .pagination {
-    gap: 8px;
+.pager-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .pager {
+    justify-content: center;
+    text-align: center;
   }
-  .pagination-status {
-    font-size: 13px;
+  .pager-controls {
+    justify-content: center;
+  }
+  .pager-size {
+    width: 100%;
+    justify-content: center;
+    margin-right: 0;
   }
 }
+
 /* Photo des états vides. */
 .empty-photo {
   position: relative;

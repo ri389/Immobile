@@ -5,9 +5,10 @@ import { Suspense } from "react";
 import { AccountLinks } from "@/components/account-links";
 import { Brand } from "@/components/brand";
 import { FilterBar, SortSelect } from "@/components/filter-bar";
-import { ArrowLeftIcon, ArrowRightIcon, WarningIcon } from "@/components/icons";
+import { WarningIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ListingCard } from "@/components/listing-card";
+import { Pagination } from "@/components/pagination";
 import { EmptyPhoto } from "@/components/page-banner";
 import { ResultsLayout } from "@/components/results-layout";
 import { SearchForm } from "@/components/search-form";
@@ -37,7 +38,6 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const items = result.ok ? result.data.items : [];
   const total = result.ok ? result.data.total : 0;
   const page = parsed.criteria.page;
-  const pageCount = result.ok ? Math.max(1, Math.ceil(total / result.data.pageSize)) : 1;
   // La carte reçoit les filtres sans pagination, tri ni rectangle : elle montre aussi les alentours.
   const mapFilters = Object.fromEntries(
     Object.entries(parsed.query).filter(([key]) => !["page", "sort", "bbox"].includes(key)),
@@ -85,27 +85,13 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
               <ListingCard key={listing.id} listing={listing} typeLabel={reference.typeLabel(listing.typeCode)} priority={index < 2} />
             ))}
           </div>
-          {pageCount > 1 && (
-            <nav className="pagination" aria-label={t("pagination")}>
-              {page > 1 ? (
-                <Link className="pill pill-outline" href={{ pathname: "/recherche", query: toQuery(rawQuery, { page: String(page - 1) }) }}>
-                  <ArrowLeftIcon size={16} />
-                  {t("previous")}
-                </Link>
-              ) : (
-                <span />
-              )}
-              <span className="pagination-status">{t("pageOf", { page, count: pageCount })}</span>
-              {page < pageCount ? (
-                <Link className="pill pill-outline" href={{ pathname: "/recherche", query: toQuery(rawQuery, { page: String(page + 1) }) }}>
-                  {t("next")}
-                  <ArrowRightIcon size={16} />
-                </Link>
-              ) : (
-                <span />
-              )}
-            </nav>
-          )}
+          <Pagination
+            pathname="/recherche"
+            query={toQuery(rawQuery, { pageSize: undefined })}
+            page={page}
+            pageSize={result.ok ? result.data.pageSize : parsed.criteria.pageSize}
+            total={total}
+          />
         </>
       ) : (
         result.ok && (
