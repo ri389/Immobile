@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { AreaMap } from "@/components/area-map";
 import { CalendarIcon, CheckIcon, HeartIcon, LockIcon, PinIcon, ShareIcon, WarningIcon } from "@/components/icons";
 import { ListingImage } from "@/components/listing-image";
+import { factSlots, profileOf } from "@/components/seller/property-profile";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { VerifiedBadge } from "@/components/verified-badge";
@@ -52,11 +53,12 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
   const { locale: rawLocale, slug } = await params;
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
-  const [listing, reference, t, tListing] = await Promise.all([
+  const [listing, reference, t, tListing, tLabels] = await Promise.all([
     load(slug),
     getReference(locale),
     getTranslations("ListingPage"),
     getTranslations("Listing"),
+    getTranslations("Seller.editor.labels"),
   ]);
 
   const isRent = listing.transaction === "rent";
@@ -72,16 +74,18 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
   const number = (value: number) => value.toLocaleString(locale === "en" ? "en-US" : "fr-FR");
   const commune = listing.zonePath.find((zone) => zone.level === "commune");
 
+  // Libellés et champs selon le type de bien (mêmes profils que le formulaire du vendeur).
   const facts = [
-    listing.bedrooms ? { label: t("facts.bedrooms"), value: String(listing.bedrooms) } : null,
-    listing.bathrooms ? { label: t("facts.bathrooms"), value: String(listing.bathrooms) } : null,
-    listing.surfaceM2 ? { label: t("facts.surface"), value: `${number(listing.surfaceM2)} m²` } : null,
-    listing.landSurfaceM2 ? { label: t("facts.landSurface"), value: `${number(listing.landSurfaceM2)} m²` } : null,
     { label: t("facts.type"), value: reference.typeLabel(listing.typeCode) },
-    listing.floor !== null ? { label: t("facts.floor"), value: listing.floor === 0 ? t("groundFloor") : String(listing.floor) } : null,
-    listing.yearBuilt ? { label: t("facts.yearBuilt"), value: String(listing.yearBuilt) } : null,
-    listing.condition ? { label: t("facts.condition"), value: t(`conditions.${listing.condition}`) } : null,
-    listing.isFurnished !== null ? { label: t("facts.furnished"), value: listing.isFurnished ? t("yes") : t("no") } : null,
+    ...factSlots(profileOf(listing.typeCode, listing.category)).map((slot) => {
+      if (slot.kind === "condition") return listing.condition ? { label: t("facts.condition"), value: t(`conditions.${listing.condition}`) } : null;
+      if (slot.kind === "furnished")
+        return listing.isFurnished !== null ? { label: tLabels(slot.label), value: listing.isFurnished ? t("yes") : t("no") } : null;
+      const value = listing[slot.key];
+      if (!value && !(slot.key === "floor" && value === 0)) return null;
+      const shown = slot.key === "floor" && value === 0 ? t("groundFloor") : slot.key === "surfaceM2" || slot.key === "landSurfaceM2" ? `${number(value!)} m²` : String(value);
+      return { label: tLabels(slot.label), value: shown };
+    }),
   ].filter((fact): fact is { label: string; value: string } => fact !== null);
 
   const terms = isRent

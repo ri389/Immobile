@@ -9,6 +9,7 @@ import { fetchReference, type Labeled } from "@/lib/seller-api";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, FileIcon, ListIcon, PinIcon, ShieldCheckIcon, UserIcon, WarningIcon } from "../icons";
 import { ListingImage } from "../listing-image";
 import { EditorSection, type PropertyType } from "../seller/new-listing";
+import { factSlots, profileOf } from "../seller/property-profile";
 import { isKnownFlag, SERIOUS_FLAGS } from "./flags";
 import { ReviewMap } from "./review-map";
 
@@ -116,14 +117,15 @@ export function ModerationReview({ listingId }: { listingId: string }) {
   const video = listing.media.find((item) => item.kind === "video_link");
   const facts = [
     { label: tPage("facts.type"), value: typeLabel },
-    listing.surfaceM2 ? { label: tPage("facts.surface"), value: `${number(listing.surfaceM2)} m²` } : null,
-    listing.landSurfaceM2 ? { label: tPage("facts.landSurface"), value: `${number(listing.landSurfaceM2)} m²` } : null,
-    listing.bedrooms !== null ? { label: tPage("facts.bedrooms"), value: String(listing.bedrooms) } : null,
-    listing.bathrooms !== null ? { label: tPage("facts.bathrooms"), value: String(listing.bathrooms) } : null,
-    listing.floor !== null ? { label: tPage("facts.floor"), value: listing.floor === 0 ? tPage("groundFloor") : String(listing.floor) } : null,
-    listing.yearBuilt ? { label: tPage("facts.yearBuilt"), value: String(listing.yearBuilt) } : null,
-    listing.condition ? { label: tPage("facts.condition"), value: tPage(`conditions.${listing.condition}`) } : null,
-    listing.isFurnished !== null ? { label: tPage("facts.furnished"), value: listing.isFurnished ? tPage("yes") : tPage("no") } : null,
+    ...factSlots(profileOf(listing.typeCode, listing.category)).map((slot) => {
+      if (slot.kind === "condition") return listing.condition ? { label: tPage("facts.condition"), value: tPage(`conditions.${listing.condition}`) } : null;
+      if (slot.kind === "furnished")
+        return listing.isFurnished !== null ? { label: tSeller(`editor.labels.${slot.label}`), value: listing.isFurnished ? tPage("yes") : tPage("no") } : null;
+      const value = listing[slot.key];
+      if (value === null || value === undefined) return null;
+      const shown = slot.key === "floor" && value === 0 ? tPage("groundFloor") : slot.key === "surfaceM2" || slot.key === "landSurfaceM2" ? `${number(value)} m²` : String(value);
+      return { label: tSeller(`editor.labels.${slot.label}`), value: shown };
+    }),
   ].filter((fact): fact is { label: string; value: string } => fact !== null);
   const priceLines = [
     isRent ? `${formatPriceXof(listing.priceXof, locale)} / ${tSeller(listing.rentPeriod === "year" ? "editor.perYear" : "editor.perMonth").toLowerCase()}` : formatPriceXof(listing.priceXof, locale),

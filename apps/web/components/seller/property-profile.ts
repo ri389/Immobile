@@ -204,3 +204,17 @@ export function clearedFor(profile: PropertyProfile, amenities: string[]) {
   }
   return changes;
 }
+
+export type FactSlot =
+  | { kind: "number"; key: NumberKey; label: LabelKey }
+  | { kind: "condition" }
+  | { kind: "furnished"; label: NonNullable<PropertyProfile["furnished"]> };
+
+/** Caractéristiques à afficher pour un type de bien, dans l'ordre du formulaire (fiche publique, modération). */
+export function factSlots(profile: PropertyProfile): FactSlot[] {
+  return [
+    ...profile.numbers.map((spec) => ({ kind: "number" as const, key: spec.key, label: spec.label })),
+    ...(profile.condition ? [{ kind: "condition" as const }] : []),
+    ...(profile.furnished ? [{ kind: "furnished" as const, label: profile.furnished }] : []),
+  ];
+}
