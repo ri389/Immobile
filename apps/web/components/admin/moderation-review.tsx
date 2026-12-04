@@ -106,7 +106,7 @@ export function ModerationReview({ listingId }: { listingId: string }) {
     return (
       <div className="seller-status" role="alert">
         <p>{t("error")}</p>
-        <Link className="btn btn-outline" href="/admin">
+        <Link className="btn btn-outline" href="/admin/annonces">
           {t("backToQueue")}
         </Link>
       </div>
@@ -121,7 +121,7 @@ export function ModerationReview({ listingId }: { listingId: string }) {
         <h2>{t("deletedTitle")}</h2>
         <p>{t("deleted")}</p>
         <div className="review-actions">
-          <Link className="btn btn-outline" href="/admin">
+          <Link className="btn btn-outline" href="/admin/annonces">
             {t("backToQueue")}
           </Link>
           {nextId && (
@@ -182,7 +182,7 @@ export function ModerationReview({ listingId }: { listingId: string }) {
   return (
     <div className="review">
       <div className="editor-head">
-        <Link href="/admin" className="link-button">
+        <Link href="/admin/annonces" className="link-button">
           <ArrowLeftIcon size={16} /> {t("backToQueue")}
         </Link>
         <span className={`status-badge status-${listing.status}`}>{tSeller(`status.${listing.status}`)}</span>

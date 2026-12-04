@@ -1008,7 +1008,57 @@
       "Property no longer available, at the owner’s request."
     ],
     "deleted": "Listing deleted. The seller was notified by email.",
-    "deletedTitle": "Listing deleted"
+    "deletedTitle": "Listing deleted",
+    "nav": {
+      "label": "Back office navigation",
+      "groups": {
+        "overview": "Overview",
+        "listings": "Listings",
+        "accounts": "Accounts",
+        "config": "Configuration"
+      },
+      "dashboard": "Dashboard",
+      "moderation": "Moderation",
+      "verifications": "Identity checks",
+      "users": "Users",
+      "reports": "Reports",
+      "reference": "Reference data",
+      "settings": "Settings",
+      "audit": "Audit log",
+      "soon": "Soon",
+      "viewSite": "View the site",
+      "signOut": "Sign out",
+      "menu": "Menu",
+      "roles": {
+        "moderator": "Moderator",
+        "admin": "Administrator",
+        "superadmin": "Super administrator"
+      }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "hello": "Hello {name}",
+      "intro": "Here is what awaits the team today.",
+      "queueCta": "Open the queue",
+      "stats": {
+        "pending": "To review",
+        "published": "Live",
+        "suspended": "Suspended",
+        "refused": "Refused"
+      },
+      "statsHint": {
+        "pending": "Submitted listings awaiting a decision",
+        "published": "Listings visible on the site",
+        "suspended": "Taken down by moderation",
+        "refused": "To be fixed by their seller"
+      },
+      "priorityTitle": "Top priority",
+      "priorityHint": "Oldest first.",
+      "seeAll": "See all",
+      "emptyQueue": "Nothing to review for now.",
+      "waiting": "Waiting since {date}"
+    },
+    "queueTitle": "Listing moderation"
   },
   "Pagination": {
     "label": "Pagination",

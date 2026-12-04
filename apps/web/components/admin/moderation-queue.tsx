@@ -70,7 +70,7 @@ export function ModerationQueue() {
         {QUEUE_STATUSES.map((name) => (
           <Link
             key={name}
-            href={{ pathname: "/admin", query: name === "pending" ? {} : { statut: name } }}
+            href={{ pathname: "/admin/annonces", query: name === "pending" ? {} : { statut: name } }}
             className="admin-tab"
             aria-current={status === name ? "page" : undefined}
           >
@@ -146,7 +146,7 @@ export function ModerationQueue() {
             })}
           </ul>
           <Pagination
-            pathname="/admin"
+            pathname="/admin/annonces"
             query={status === "pending" ? {} : { statut: status }}
             page={page}
             pageSize={pageSize}

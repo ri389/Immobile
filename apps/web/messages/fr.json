@@ -1008,7 +1008,57 @@
       "Bien qui n’est plus disponible, à la demande du propriétaire."
     ],
     "deleted": "Annonce supprimée. Le vendeur a été prévenu par e-mail.",
-    "deletedTitle": "Annonce supprimée"
+    "deletedTitle": "Annonce supprimée",
+    "nav": {
+      "label": "Navigation du back-office",
+      "groups": {
+        "overview": "Pilotage",
+        "listings": "Annonces",
+        "accounts": "Comptes",
+        "config": "Configuration"
+      },
+      "dashboard": "Tableau de bord",
+      "moderation": "Modération",
+      "verifications": "Vérifications d’identité",
+      "users": "Utilisateurs",
+      "reports": "Signalements",
+      "reference": "Référentiels",
+      "settings": "Paramètres",
+      "audit": "Journal d’audit",
+      "soon": "Bientôt",
+      "viewSite": "Voir le site",
+      "signOut": "Se déconnecter",
+      "menu": "Menu",
+      "roles": {
+        "moderator": "Modérateur",
+        "admin": "Administrateur",
+        "superadmin": "Super-administrateur"
+      }
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "hello": "Bonjour {name}",
+      "intro": "Voici ce qui attend l’équipe aujourd’hui.",
+      "queueCta": "Ouvrir la file",
+      "stats": {
+        "pending": "À vérifier",
+        "published": "En ligne",
+        "suspended": "Suspendues",
+        "refused": "Refusées"
+      },
+      "statsHint": {
+        "pending": "Annonces soumises en attente de décision",
+        "published": "Annonces visibles sur le site",
+        "suspended": "Retirées par la modération",
+        "refused": "À corriger par leur vendeur"
+      },
+      "priorityTitle": "À traiter en priorité",
+      "priorityHint": "Les plus anciennes d’abord.",
+      "seeAll": "Tout voir",
+      "emptyQueue": "Rien à vérifier pour le moment.",
+      "waiting": "En attente depuis le {date}"
+    },
+    "queueTitle": "Modération des annonces"
   },
   "Pagination": {
     "label": "Pagination",
