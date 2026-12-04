@@ -31,10 +31,8 @@ export function FeaturedCard({ listing }: { listing: ListingCard }) {
         )}
       </div>
       <div className="featured-card-body">
-        <div>
-          <h3 className="serif">{listing.title}</h3>
-          <p>{details.join(" · ")}</p>
-        </div>
+        <h3 className="serif">{listing.title}</h3>
+        <p>{details.join(" · ")}</p>
         <span className="featured-card-price">
           <strong>{formatPriceXof(listing.priceXof, locale)}</strong>
           <small>{unit}</small>

@@ -509,7 +509,7 @@ img {
   display: block;
   height: 50px;
   width: auto;
-  margin-left: -13px; /* marge intégrée au SVG */
+  margin-left: -10px; /* marge intégrée au SVG : environ 20 % de sa hauteur */
 }
 
 /* ---------- En-tête ---------- */
@@ -533,7 +533,7 @@ img {
 }
 .site-header--solid .brand-logo {
   height: 46px;
-  margin-left: -12px;
+  margin-left: -10px;
 }
 .main-nav {
   display: flex;
@@ -571,7 +571,7 @@ img {
 }
 .site-header--overlay .brand-logo {
   height: 58px;
-  margin-left: -16px;
+  margin-left: -12px;
 }
 .glass,
 .site-header--overlay .main-nav,
@@ -711,7 +711,7 @@ img {
 }
 .site-footer-brand .brand-logo {
   height: 64px;
-  margin-left: -18px;
+  margin-left: -13px;
 }
 .site-footer-brand p {
   line-height: 1.7;
@@ -733,8 +733,20 @@ img {
 .site-footer-cols a:hover {
   color: var(--clay-dark);
 }
+/* Pages pas encore publiées : même teinte que les autres liens, avec un badge. */
 .footer-soon {
-  opacity: 0.8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+}
+.footer-soon small {
+  padding: 1px 7px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
 }
 /* Bouton présenté comme un lien du pied de page (« Gérer les cookies »). */
 .footer-link-button {
@@ -970,6 +982,7 @@ img {
 .admin-sidebar-head .brand-logo {
   height: 26px;
   width: auto;
+  margin-left: -5px;
 }
 .admin-tag {
   padding: 3px 8px;
@@ -3299,7 +3312,7 @@ a.admin-nav-link:hover {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(36, 16, 9, 0.55) 0%, rgba(36, 16, 9, 0) 22%, rgba(36, 16, 9, 0) 45%, rgba(36, 16, 9, 0.82) 100%),
-    linear-gradient(90deg, rgba(36, 16, 9, 0.55) 0%, rgba(36, 16, 9, 0) 55%);
+    linear-gradient(90deg, rgba(36, 16, 9, 0.78) 0%, rgba(36, 16, 9, 0.55) 34%, rgba(36, 16, 9, 0.15) 58%, rgba(36, 16, 9, 0) 72%);
 }
 .hero-content {
   position: relative;
@@ -3330,8 +3343,36 @@ a.admin-nav-link:hover {
 .hero-subtitle {
   font-size: 18px;
   line-height: 1.65;
-  color: rgba(245, 241, 234, 0.85);
+  color: rgba(245, 241, 234, 0.94);
   max-width: 540px;
+  /* Lisible même sur les zones claires de la photo. */
+  text-shadow: 0 1px 12px rgba(20, 8, 4, 0.55);
+}
+/* Recherche directement dans le héros (ordinateur). */
+.hero-searchbar {
+  width: 100%;
+  max-width: 680px;
+}
+.hero-searchbar .search-bar {
+  max-width: none;
+  padding: 8px 8px 8px 26px;
+  border-color: transparent;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+}
+.hero-searchbar .search-bar-field input,
+.hero-searchbar .search-bar-field select {
+  font-size: 15px;
+}
+.hero-trust-desktop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(245, 241, 234, 0.88);
+  text-shadow: 0 1px 10px rgba(20, 8, 4, 0.5);
+}
+.hero-trust-desktop svg {
+  color: var(--sand);
 }
 .hero-cta {
   display: flex;
@@ -3406,15 +3447,15 @@ a.admin-nav-link:hover {
 }
 
 .home-section {
-  padding-top: 130px;
-  padding-bottom: 130px;
+  padding-top: 104px;
+  padding-bottom: 104px;
 }
 .home-section.bordered {
   border-top: 1px solid rgba(58, 29, 18, 0.1);
 }
 .engagement {
-  padding-top: 140px;
-  padding-bottom: 120px;
+  padding-top: 104px;
+  padding-bottom: 72px;
   display: flex;
   flex-wrap: wrap;
   gap: 64px;
@@ -3433,9 +3474,14 @@ a.admin-nav-link:hover {
   color: rgba(58, 29, 18, 0.75);
 }
 .pillars {
-  padding-bottom: 140px;
+  padding-bottom: 104px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .pillars {
+    grid-template-columns: 1fr;
+  }
 }
 .pillars::before {
   content: "";
@@ -3544,24 +3590,29 @@ a.admin-nav-link:hover {
 }
 .featured-card-body {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
+  flex-direction: column;
+  gap: 6px;
 }
+/* Deux lignes au plus : les trois cartes gardent la même hauteur de texte. */
 .featured-card-body h3 {
-  font-size: 28px;
-  line-height: 1.1;
+  font-size: 22px;
+  line-height: 1.2;
   font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
 }
 .featured-card-body p {
-  margin-top: 6px;
   font-size: 14px;
   color: rgba(58, 29, 18, 0.68);
 }
 .featured-card-price {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 4px;
   white-space: nowrap;
 }
 .featured-card-price strong {
@@ -3632,7 +3683,18 @@ a.admin-nav-link:hover {
   flex: 1 1 300px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 20px;
+  /* Reste visible pendant que la liste des villes défile. */
+  position: sticky;
+  top: 40px;
+  align-self: flex-start;
+}
+.cities-intro p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(58, 29, 18, 0.75);
+  max-width: 360px;
 }
 .cities-list {
   flex: 2 1 520px;
@@ -3744,7 +3806,7 @@ a.admin-nav-link:hover {
 }
 .search-header .brand-logo {
   height: 46px;
-  margin-left: -12px;
+  margin-left: -10px;
 }
 .search-header .header-actions {
   margin-left: auto;
@@ -4846,7 +4908,7 @@ a.pager-page:hover {
 }
 .auth-side .brand-logo {
   height: 58px;
-  margin-left: -16px;
+  margin-left: -12px;
 }
 .auth-side-copy {
   position: relative;
@@ -5185,7 +5247,7 @@ input:-webkit-autofill:focus {
 @media (max-width: 1100px) {
   .site-header--overlay .brand-logo {
     height: 46px;
-    margin-left: -12px;
+    margin-left: -10px;
   }
   .main-nav {
     display: none;
@@ -5213,7 +5275,7 @@ input:-webkit-autofill:focus {
   }
   .auth-mobile-brand .brand-logo {
     height: 46px;
-    margin-left: -12px;
+    margin-left: -10px;
   }
 }
 @media (max-width: 1000px) {
@@ -5273,7 +5335,7 @@ input:-webkit-autofill:focus {
   }
   .site-header--overlay .brand-logo {
     height: 50px;
-    margin-left: -14px;
+    margin-left: -10px;
   }
   .hero {
     max-height: none;
@@ -5380,6 +5442,9 @@ input:-webkit-autofill:focus {
   .how,
   .cities {
     gap: 32px;
+  }
+  .cities-intro {
+    position: static;
   }
   .engagement-title,
   .engagement-text,

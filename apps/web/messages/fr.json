@@ -145,7 +145,10 @@
     "ownerTitle1": "Votre bien mérite",
     "ownerTitle2": "les bons visiteurs.",
     "ownerText": "Faites vérifier votre identité et vos justificatifs, présentez votre bien, puis choisissez les visites que vous acceptez.",
-    "ownerCta": "Publier un bien"
+    "ownerCta": "Publier un bien",
+    "citiesText": "Des quartiers vérifiés un par un. Choisissez une ville pour voir ses annonces.",
+    "heroTrust": "Aucun paiement en ligne · vendeurs vérifiés",
+    "citiesCta": "Voir toutes les annonces"
   },
   "Cities": {
     "cotonou": "Agla, Fidjrossè, Haie Vive",
@@ -391,7 +394,8 @@
     "terms": "Conditions d’utilisation",
     "legal": "© Immobile · Bénin · Version de démonstration",
     "photoCredit": "Photos : Unsplash (licence libre)",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "soon": "Bientôt"
   },
   "NotFound": {
     "title": "Cette page n’existe pas",

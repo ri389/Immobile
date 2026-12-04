@@ -2,9 +2,10 @@ import type { Locale } from "@immobile/shared";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import Image, { getImageProps } from "next/image";
-import { use } from "react";
+import { Suspense, use } from "react";
 import { FeaturedCard } from "@/components/featured-card";
 import { ArrowRightIcon, LockIcon, SearchIcon } from "@/components/icons";
+import { SearchForm } from "@/components/search-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Link } from "@/i18n/navigation";
@@ -25,7 +26,7 @@ const {
 } = getImageProps({ ...heroCommon, src: "/photos/hero-villa.jpg", width: 2400, height: 1350 });
 const {
   props: { srcSet: heroMobile, ...heroRest },
-} = getImageProps({ ...heroCommon, src: "/photos/hero-villa-mobile.jpg", width: 780, height: 1688 });
+} = getImageProps({ ...heroCommon, src: "/photos/hero-mer-mobile.jpg", width: 624, height: 1350 });
 
 export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
@@ -82,12 +83,16 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
             <span className="show-sm">{t("subtitleShort")}</span>
           </p>
           <div className="hero-cta up d5">
-            <Link className="btn-cta hide-sm" href="/recherche">
-              {t("explore")}
-              <span className="btn-cta-dot">
-                <ArrowRightIcon />
-              </span>
-            </Link>
+            {/* Ordinateur : la recherche directement dans le héros, comme sur mobile. */}
+            <div className="hero-searchbar hide-sm">
+              <Suspense>
+                <SearchForm />
+              </Suspense>
+            </div>
+            <p className="hero-trust-desktop hide-sm">
+              <LockIcon size={16} />
+              {t("heroTrust")}
+            </p>
             {/* Mobile : accès direct à la recherche, comme sur la maquette PWA. */}
             <Link className="hero-search show-sm" href="/recherche">
               <span>
@@ -192,7 +197,8 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* ============ Villes ============ */}
-      <section id="villes" className="wrap home-section cities">
+      <section id="villes" className="home-section bordered">
+       <div className="wrap cities">
         <div className="reveal cities-intro">
           <span className="kicker">{t("citiesKicker")}</span>
           <h2 className="serif display">
@@ -200,6 +206,11 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
             <br />
             <em>{t("citiesTitle2")}</em>
           </h2>
+          <p>{t("citiesText")}</p>
+          <Link className="underline-link" href="/recherche">
+            {t("citiesCta")}
+            <ArrowRightIcon />
+          </Link>
         </div>
         <nav className="cities-list" aria-label={t("citiesKicker")}>
           {CITIES.map((city) => (
@@ -218,6 +229,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
             </Link>
           ))}
         </nav>
+       </div>
       </section>
 
       {/* ============ Propriétaires ============ */}

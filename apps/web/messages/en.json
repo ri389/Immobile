@@ -145,7 +145,10 @@
     "ownerTitle1": "Your property deserves",
     "ownerTitle2": "the right visitors.",
     "ownerText": "Get your identity and documents verified, present your property, then choose which visits you accept.",
-    "ownerCta": "List a property"
+    "ownerCta": "List a property",
+    "citiesText": "Neighbourhoods checked one by one. Pick a city to see its listings.",
+    "heroTrust": "No online payment · verified sellers",
+    "citiesCta": "See all listings"
   },
   "Cities": {
     "cotonou": "Agla, Fidjrossè, Haie Vive",
@@ -391,7 +394,8 @@
     "terms": "Terms of use",
     "legal": "© Immobile · Benin · Demonstration version",
     "photoCredit": "Photos: Unsplash (free licence)",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "soon": "Soon"
   },
   "NotFound": {
     "title": "This page does not exist",
