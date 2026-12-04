@@ -245,7 +245,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               <em>{t("ownerTitle2")}</em>
             </h2>
             <p>{t("ownerText")}</p>
-            <Link className="btn-cta" href="/inscription">
+            <Link className="btn-cta" href="/vendeur">
               {t("ownerCta")}
               <span className="btn-cta-dot">
                 <ArrowRightIcon />

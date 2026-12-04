@@ -22,8 +22,8 @@ export function SiteFooter() {
           </div>
           <div>
             <strong>{t("trust")}</strong>
-            <Link href={{ pathname: "/", hash: "engagement" }}>{t("sellerVerification")}</Link>
-            <Link href={{ pathname: "/", hash: "parcours" }}>{t("scamTips")}</Link>
+            <Link href={{ pathname: "/", query: { accueil: "" }, hash: "engagement" }}>{t("sellerVerification")}</Link>
+            <Link href={{ pathname: "/", query: { accueil: "" }, hash: "parcours" }}>{t("scamTips")}</Link>
             <span className="footer-soon">
               {t("report")}
               <small>{t("soon")}</small>

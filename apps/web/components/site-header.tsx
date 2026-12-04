@@ -18,8 +18,8 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
       <Link href={{ pathname: "/recherche", query: { transaction: "rent" } }}>{t("rent")}</Link>
       <Link href={{ pathname: "/recherche", query: { transaction: "sale" } }}>{t("buy")}</Link>
       <Link href={{ pathname: "/recherche", query: { type: "land" } }}>{t("land")}</Link>
-      <Link href={{ pathname: "/", hash: "engagement" }}>{t("promise")}</Link>
-      <Link href={{ pathname: "/", hash: "villes" }}>{t("districts")}</Link>
+      <Link href={{ pathname: "/", query: { accueil: "" }, hash: "engagement" }}>{t("promise")}</Link>
+      <Link href={{ pathname: "/", query: { accueil: "" }, hash: "villes" }}>{t("districts")}</Link>
     </>
   );
 
