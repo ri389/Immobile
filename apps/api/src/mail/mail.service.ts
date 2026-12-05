@@ -6,6 +6,18 @@ import { accountLockedTemplate } from "./templates/account-locked";
 import { listingApprovedTemplate, listingRefusedTemplate, listingReminderTemplate, listingRemovedTemplate, listingSuspendedTemplate } from "./templates/listing";
 import { passwordChangedTemplate, resetPasswordTemplate } from "./templates/password";
 import { verifyEmailTemplate } from "./templates/verify-email";
+import {
+  visitAcceptedTemplate,
+  visitCancelledTemplate,
+  visitConfirmedByClientTemplate,
+  visitRefusedTemplate,
+  visitRequestedTemplate,
+  visitRescheduledTemplate,
+  type VisitMailData,
+} from "./templates/visit";
+
+/** E-mail lié à une demande de visite. */
+export type VisitMail = VisitMailData & { to: MailAddress };
 
 /** Destinataire d'un e-mail lié à une annonce. */
 export interface ListingMailRecipient {
@@ -135,6 +147,35 @@ export class MailService {
   async sendListingReminder(mail: ListingMailRecipient & { days: number; confirmUrl: string }): Promise<SentMail> {
     const content = listingReminderTemplate({ ...mail, link: mail.confirmUrl });
     return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-expiry-reminder"] }, this.from);
+  }
+
+  /** Demandes de visite (M10, M11) : un e-mail à chaque étape, à l'autre partie. */
+  private sendVisit(mail: VisitMail, content: { subject: string; html: string; text: string }, tag: string): Promise<SentMail> {
+    return this.transport.send({ to: mail.to, ...content, tags: ["visit", tag] }, this.from);
+  }
+
+  sendVisitRequested(mail: VisitMail & { message: string | null; hours: number }) {
+    return this.sendVisit(mail, visitRequestedTemplate(mail), "visit-requested");
+  }
+
+  sendVisitAccepted(mail: VisitMail & { landmark: string }) {
+    return this.sendVisit(mail, visitAcceptedTemplate(mail), "visit-accepted");
+  }
+
+  sendVisitConfirmedByClient(mail: VisitMail) {
+    return this.sendVisit(mail, visitConfirmedByClientTemplate(mail), "visit-confirmed");
+  }
+
+  sendVisitRescheduled(mail: VisitMail & { message: string | null }) {
+    return this.sendVisit(mail, visitRescheduledTemplate(mail), "visit-rescheduled");
+  }
+
+  sendVisitRefused(mail: VisitMail & { reason: string }) {
+    return this.sendVisit(mail, visitRefusedTemplate(mail), "visit-refused");
+  }
+
+  sendVisitCancelled(mail: VisitMail) {
+    return this.sendVisit(mail, visitCancelledTemplate(mail), "visit-cancelled");
   }
 
   /** Alerte de sécurité après plusieurs échecs de connexion (RG-AUT-02). */

@@ -154,6 +154,13 @@ describe("Annonces (e2e)", () => {
         await db.select({ id: schema.listings.id }).from(schema.listings).where(inArray(schema.listings.sellerId, createdUsers))
       ).map((l) => l.id);
       if (listingIds.length) {
+        const visits = await db.select({ id: schema.visitRequests.id }).from(schema.visitRequests).where(inArray(schema.visitRequests.listingId, listingIds));
+        if (visits.length) {
+          const visitIds = visits.map((visit) => visit.id);
+          await db.update(schema.visitRequests).set({ acceptedSlotId: null }).where(inArray(schema.visitRequests.id, visitIds));
+          await db.delete(schema.visitSlots).where(inArray(schema.visitSlots.requestId, visitIds));
+          await db.delete(schema.visitRequests).where(inArray(schema.visitRequests.id, visitIds));
+        }
         await db.delete(schema.listingEvents).where(inArray(schema.listingEvents.listingId, listingIds));
         await db.delete(schema.listingVersions).where(inArray(schema.listingVersions.listingId, listingIds));
         await db.delete(schema.listings).where(inArray(schema.listings.id, listingIds));
@@ -388,6 +395,78 @@ describe("Annonces (e2e)", () => {
     expect(after.body.days.at(-1).approved).toBe(before.body.days.at(-1).approved + 1);
     await api().get("/api/v1/moderation/stats?days=9").set("Cookie", moderator).expect(400);
     await api().get("/api/v1/moderation/stats").set("Cookie", seller.cookie).expect(403);
+  });
+
+  describe("demandes de visite (M10)", () => {
+    const inDays = (days: number, hour = 10) => {
+      const date = new Date(Date.now() + days * 86_400_000);
+      date.setUTCHours(hour, 0, 0, 0);
+      return date.toISOString();
+    };
+
+    it("le vendeur reçoit la demande, accepte en un clic, le client voit l'adresse", async () => {
+      const seller = await createSeller();
+      const id = await publish(seller, 0.14);
+      const client = await createUser();
+      send.mockClear();
+      const created = await api()
+        .post(`/api/v1/listings/${id}/visits`)
+        .set("Cookie", client.cookie)
+        .send({ slots: [inDays(2), inDays(3, 15)], message: "Je suis disponible en matinée.", sharePhone: false })
+        .expect(201);
+      expect(created.body).toMatchObject({ status: "requested", role: "client", address: null });
+      const [mail] = mailsTagged("visit-requested");
+      expect(mail?.text).toContain("Je suis disponible en matinée.");
+      expect(mail?.text).toContain(`visite=${created.body.id}`);
+
+      const summary = await api().get("/api/v1/visits/summary").set("Cookie", seller.cookie).expect(200);
+      expect(summary.body.sellerPending).toBe(1);
+      const received = await api().get("/api/v1/seller/visits").set("Cookie", seller.cookie).expect(200);
+      expect(received.body[0]).toMatchObject({ id: created.body.id, role: "seller", status: "requested" });
+
+      // Une seule demande active par annonce et par client.
+      await api().post(`/api/v1/listings/${id}/visits`).set("Cookie", client.cookie).send({ slots: [inDays(4)] }).expect(409);
+
+      const slotId = created.body.slots[0].id;
+      await api().post(`/api/v1/visits/${created.body.id}/accept`).set("Cookie", seller.cookie).send({ slotId }).expect(200);
+      expect(mailsTagged("visit-accepted")).toHaveLength(1);
+      const mine = await api().get("/api/v1/visits").set("Cookie", client.cookie).expect(200);
+      expect(mine.body[0]).toMatchObject({ status: "accepted", acceptedSlotId: slotId });
+      expect(mine.body[0].address.landmark.length).toBeGreaterThan(0);
+
+      // RG-VIS-04 : un second client au même créneau demande une confirmation explicite.
+      const other = await createUser();
+      const second = await api().post(`/api/v1/listings/${id}/visits`).set("Cookie", other.cookie).send({ slots: [inDays(2)] }).expect(201);
+      const clash = await api().post(`/api/v1/visits/${second.body.id}/accept`).set("Cookie", seller.cookie).send({ slotId: second.body.slots[0].id }).expect(409);
+      expect(clash.body.code).toBe("slot_conflict");
+      await api().post(`/api/v1/visits/${second.body.id}/accept`).set("Cookie", seller.cookie).send({ slotId: second.body.slots[0].id, force: true }).expect(200);
+    }, 20_000);
+
+    it("le vendeur propose d'autres créneaux, le client en choisit un ; refus et règles", async () => {
+      const seller = await createSeller();
+      const id = await publish(seller, 0.15);
+      const client = await createUser();
+      await api().post(`/api/v1/listings/${id}/visits`).set("Cookie", seller.cookie).send({ slots: [inDays(2)] }).expect(409);
+      await api().post(`/api/v1/listings/${id}/visits`).set("Cookie", client.cookie).send({ slots: [new Date(Date.now() + 3_600_000).toISOString()] }).expect(400);
+
+      const created = await api().post(`/api/v1/listings/${id}/visits`).set("Cookie", client.cookie).send({ slots: [inDays(2)] }).expect(201);
+      send.mockClear();
+      const proposed = await api().post(`/api/v1/visits/${created.body.id}/propose`).set("Cookie", seller.cookie).send({ slots: [inDays(5), inDays(6)] }).expect(200);
+      expect(proposed.body.status).toBe("reschedule_proposed");
+      expect(mailsTagged("visit-rescheduled")).toHaveLength(1);
+      const toAnswer = await api().get("/api/v1/visits/summary").set("Cookie", client.cookie).expect(200);
+      expect(toAnswer.body.clientToAnswer).toBe(1);
+
+      const sellerSlot = proposed.body.slots.find((slot: { proposedBy: string }) => slot.proposedBy === "seller");
+      await api().post(`/api/v1/visits/${created.body.id}/accept`).set("Cookie", client.cookie).send({ slotId: sellerSlot.id }).expect(200);
+      expect(mailsTagged("visit-confirmed")).toHaveLength(1);
+
+      const another = await createUser();
+      const refusedRequest = await api().post(`/api/v1/listings/${id}/visits`).set("Cookie", another.cookie).send({ slots: [inDays(8)] }).expect(201);
+      await api().post(`/api/v1/visits/${refusedRequest.body.id}/refuse`).set("Cookie", seller.cookie).send({ reason: "Le bien vient d'être loué." }).expect(200);
+      const [refusal] = mailsTagged("visit-refused");
+      expect(refusal?.text).toContain("Le bien vient d'être loué.");
+    }, 20_000);
   });
 
   it("refus avec motif, correction puis nouvelle soumission", async () => {

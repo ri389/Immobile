@@ -161,3 +161,39 @@ export interface ModerationStats {
   days: ModerationDayStats[];
   totals: { approved: number; refused: number; removed: number };
 }
+
+/** Créneau d'une demande de visite. */
+export interface VisitSlotDto {
+  id: string;
+  startsAt: string;
+  proposedBy: "client" | "seller";
+}
+
+/** Demande de visite vue par le client ou par le vendeur (M10). */
+export interface VisitRequestDto {
+  id: string;
+  status: (typeof import("./constants").VISIT_REQUEST_STATUSES)[number];
+  /** Côté de la personne qui lit : client (demandeur) ou vendeur. */
+  role: "client" | "seller";
+  listing: { id: string; slug: string; title: string; cover: MediaDto | null; zonePath: ZoneRef[] };
+  /** L'autre partie : le vendeur pour le client, le client pour le vendeur. */
+  counterpart: { displayName: string; phone: string | null };
+  message: string | null;
+  sharePhone: boolean;
+  slots: VisitSlotDto[];
+  acceptedSlotId: string | null;
+  refusalReason: string | null;
+  createdAt: string;
+  respondedAt: string | null;
+  expiresAt: string;
+  /** Révélé au client une fois la visite acceptée (RG-MSG-01) : repère et position exacte. */
+  address: { landmark: string; location: GeoPointDto | null } | null;
+}
+
+/** Ce qui attend une réponse de la personne connectée (badges de l'en-tête). */
+export interface VisitSummary {
+  /** Demandes reçues en attente de réponse du vendeur. */
+  sellerPending: number;
+  /** Demandes envoyées où le vendeur a proposé d'autres créneaux. */
+  clientToAnswer: number;
+}
