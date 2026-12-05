@@ -312,7 +312,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
               <LockIcon size={20} />
             </div>
 
-            {listing.available && <VisitRequest sellerName={listing.seller.displayName} />}
+            {listing.available && listing.status === "published" && <VisitRequest listingId={listing.id} sellerName={listing.seller.displayName} />}
             {!listing.available && commune && (
               <Link className="btn btn-primary btn-block" href={{ pathname: "/recherche", query: { zone: commune.slug, transaction: listing.transaction } }}>
                 {t("similarIn", { zone: zoneName(commune, locale) })}

@@ -174,7 +174,9 @@ export function LoginForm() {
     const result = await apiPost<{ user: SessionUser }>("/auth/login", parsed.data);
     if (result.ok) {
       signedIn(result.data.user);
-      router.push(safeNextPath());
+      // Un vendeur arrive dans son espace (demandes de visite en tête) ; les autres, sur la recherche.
+      const next = safeNextPath();
+      router.push(next === "/" && result.data.user.roles.includes("seller") ? "/vendeur" : next);
       return;
     }
     switch (result.code) {

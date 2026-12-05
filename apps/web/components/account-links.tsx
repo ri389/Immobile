@@ -1,10 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import type { VisitSummary } from "@immobile/shared";
+import { useEffect, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { MODERATION_ROLES } from "@/lib/moderation-api";
 import { signOut, useSession } from "@/lib/session";
+import { loadVisitSummary } from "@/lib/visits-api";
 import { UserIcon } from "./icons";
 
 /**
@@ -16,6 +18,18 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   const session = useSession();
   const router = useRouter();
   const [leaving, setLeaving] = useState(false);
+  const [summary, setSummary] = useState<VisitSummary | null>(null);
+  const userId = session.status === "authenticated" ? session.user.id : null;
+
+  // Demandes de visite en attente : badge sur le menu du compte (M11, notification dans l'application).
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    void loadVisitSummary(userId).then((value) => active && setSummary(value));
+    return () => {
+      active = false;
+    };
+  }, [userId]);
 
   async function handleSignOut() {
     setLeaving(true);
@@ -37,13 +51,31 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   }
 
   const name = session.user.displayName;
+  const staff = isStaff(session.user.roles);
+  const sellerPending = summary?.sellerPending ?? 0;
+  const clientToAnswer = summary?.clientToAnswer ?? 0;
+  const total = sellerPending + clientToAnswer;
+  const count = (value: number) => (value > 0 ? <span className="menu-count">{value}</span> : null);
+  const sellerHref = sellerPending > 0 ? { pathname: "/vendeur", hash: "visites" } : "/vendeur";
+
   if (variant === "mobile") {
     return (
       <>
-        {isStaff(session.user.roles) && (
+        {staff ? (
           <Link className="btn btn-outline" href="/admin">
             {t("backOffice")}
           </Link>
+        ) : (
+          <>
+            <Link className="btn btn-outline" href={sellerHref}>
+              {t("sellerSpace")}
+              {count(sellerPending)}
+            </Link>
+            <Link className="btn btn-outline" href="/mes-visites">
+              {t("myVisits")}
+              {count(clientToAnswer)}
+            </Link>
+          </>
         )}
         <Link className="btn btn-outline" href="/mon-compte/securite">
           {t("security")}
@@ -59,17 +91,29 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
       <summary className="pill pill-login" aria-label={t("accountOf", { name })}>
         <UserIcon />
         <span className="account-name">{name}</span>
+        {total > 0 && (
+          <span className="account-badge" aria-label={String(total)}>
+            {total}
+          </span>
+        )}
       </summary>
       <div className="account-menu-panel">
         <p className="account-menu-email">{session.user.email}</p>
-        {isStaff(session.user.roles) ? (
+        {staff ? (
           <Link className="account-menu-link" href="/admin">
             {t("backOffice")}
           </Link>
         ) : (
-          <Link className="account-menu-link" href="/vendeur">
-            {t("sellerSpace")}
-          </Link>
+          <>
+            <Link className="account-menu-link" href={sellerHref}>
+              {t("sellerSpace")}
+              {count(sellerPending)}
+            </Link>
+            <Link className="account-menu-link" href="/mes-visites">
+              {t("myVisits")}
+              {count(clientToAnswer)}
+            </Link>
+          </>
         )}
         <Link className="account-menu-link" href="/mon-compte/securite">
           {t("security")}

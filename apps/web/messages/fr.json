@@ -1088,5 +1088,106 @@
     "next": "Suivant",
     "page": "Page {page}",
     "current": "Page {page}, page actuelle"
+  },
+  "Visits": {
+    "picker": {
+      "days": "Jour",
+      "times": "Heure",
+      "add": "Ajouter ce créneau",
+      "chosen": "Créneaux choisis ({count}/{max})",
+      "remove": "Retirer ce créneau",
+      "max": "{max} créneaux au plus.",
+      "hint": "Choisissez un jour, puis une heure. Jusqu’à {max} créneaux.",
+      "tooSoon": "Au moins 24 h à l’avance",
+      "slot": "{date} · {time}"
+    },
+    "request": {
+      "title": "Demander une visite",
+      "intro": "Proposez jusqu’à 3 créneaux. {name} choisira celui qui lui convient.",
+      "message": "Message (facultatif)",
+      "messagePlaceholder": "Ex. Je suis disponible en semaine après 16 h.",
+      "sharePhone": "Partager mon numéro de téléphone avec le vendeur pour cette visite",
+      "submit": "Envoyer la demande",
+      "sending": "Envoi…",
+      "login": "Se connecter pour demander une visite",
+      "loginHint": "Un compte gratuit suffit. Vos coordonnées restent privées.",
+      "sentTitle": "Demande envoyée à {name}",
+      "sentText": "Il a 72 h pour répondre. Vous serez prévenu par e-mail dès qu’il aura choisi un créneau.",
+      "follow": "Suivre mes visites",
+      "errors": {
+        "visit_already_active": "Vous avez déjà une demande en cours pour ce bien.",
+        "visit_daily_limit": "Vous avez déjà envoyé 3 demandes aujourd’hui. Réessayez demain.",
+        "own_listing": "C’est votre propre annonce.",
+        "listing_not_available": "Cette annonce ne reçoit plus de demandes.",
+        "invalid_slot": "Un créneau n’est plus valable (24 h à 60 jours à l’avance).",
+        "generic": "La demande n’est pas partie. Réessayez."
+      }
+    },
+    "status": {
+      "requested": "En attente",
+      "accepted": "Confirmée",
+      "refused": "Refusée",
+      "reschedule_proposed": "Autres dates proposées",
+      "done": "Effectuée",
+      "cancelled": "Annulée",
+      "no_show": "Non honorée",
+      "expired": "Expirée"
+    },
+    "inbox": {
+      "title": "Demandes de visite",
+      "empty": "Aucune demande de visite pour le moment. Vous serez prévenu par e-mail dès qu’un visiteur en enverra une.",
+      "toAnswer": "À traiter",
+      "upcoming": "Visites à venir",
+      "history": "Historique",
+      "received": "Reçue {when}",
+      "deadline": "Répondre avant le {date}",
+      "acceptHint": "Touchez le créneau qui vous convient pour accepter :",
+      "accept": "Accepter",
+      "propose": "Proposer d’autres dates",
+      "refuse": "Refuser",
+      "cancel": "Annuler la visite",
+      "phone": "Téléphone : {phone}",
+      "noPhone": "Le visiteur n’a pas partagé son numéro.",
+      "message": "« {message} »",
+      "conflict": "Une autre visite est déjà prévue à ce moment. Accepter quand même ?",
+      "confirmAnyway": "Accepter quand même",
+      "back": "Retour",
+      "sendProposal": "Envoyer ces créneaux",
+      "proposalMessage": "Message au visiteur (facultatif)",
+      "refuseReason": "Motif (envoyé au visiteur)",
+      "refusePresets": [
+        "Le bien n’est plus disponible.",
+        "Je ne suis pas disponible ces jours-là et ne peux pas proposer d’autres dates.",
+        "Le bien est déjà réservé pour une autre visite."
+      ],
+      "confirmRefuse": "Confirmer le refus",
+      "waitingClient": "En attente du choix du visiteur",
+      "at": "{date} à {time}",
+      "done": {
+        "accepted": "Visite confirmée. Le visiteur a reçu l’adresse et vos coordonnées.",
+        "proposed": "Créneaux envoyés. Le visiteur va choisir.",
+        "refused": "Demande refusée. Le visiteur a été prévenu.",
+        "cancelled": "Visite annulée. L’autre partie a été prévenue."
+      },
+      "error": "L’action n’a pas abouti. Réessayez.",
+      "safety": "Rappel : aucune somme ne doit être versée avant la visite."
+    },
+    "mine": {
+      "title": "Mes visites",
+      "kicker": "Mon compte",
+      "intro": "Vos demandes de visite et leurs réponses.",
+      "empty": "Vous n’avez encore demandé aucune visite.",
+      "browse": "Parcourir les annonces",
+      "sellerProposes": "{name} propose d’autres dates. Choisissez-en une :",
+      "choose": "Choisir",
+      "address": "Adresse et contact",
+      "landmark": "Repère : {landmark}",
+      "openMap": "Ouvrir dans une carte",
+      "sellerPhone": "Téléphone de {name} : {phone}",
+      "noSellerPhone": "{name} n’a pas encore renseigné de téléphone : rendez-vous au repère indiqué, à l’heure convenue.",
+      "refusal": "Motif : {reason}",
+      "safety": "Ne versez aucune somme avant la visite et la vérification des documents. Venez accompagné et privilégiez la journée.",
+      "waiting": "En attente de la réponse de {name} (jusqu’au {date})."
+    }
   }
 }

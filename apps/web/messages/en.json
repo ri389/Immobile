@@ -1088,5 +1088,106 @@
     "next": "Next",
     "page": "Page {page}",
     "current": "Page {page}, current page"
+  },
+  "Visits": {
+    "picker": {
+      "days": "Day",
+      "times": "Time",
+      "add": "Add this slot",
+      "chosen": "Chosen slots ({count}/{max})",
+      "remove": "Remove this slot",
+      "max": "{max} slots at most.",
+      "hint": "Pick a day, then a time. Up to {max} slots.",
+      "tooSoon": "At least 24 h ahead",
+      "slot": "{date} · {time}"
+    },
+    "request": {
+      "title": "Request a visit",
+      "intro": "Suggest up to 3 slots. {name} will pick the one that suits them.",
+      "message": "Message (optional)",
+      "messagePlaceholder": "E.g. I am free on weekdays after 4 pm.",
+      "sharePhone": "Share my phone number with the seller for this visit",
+      "submit": "Send the request",
+      "sending": "Sending…",
+      "login": "Sign in to request a visit",
+      "loginHint": "A free account is enough. Your contact details stay private.",
+      "sentTitle": "Request sent to {name}",
+      "sentText": "They have 72 h to reply. You will get an email as soon as they pick a slot.",
+      "follow": "Track my visits",
+      "errors": {
+        "visit_already_active": "You already have a request in progress for this property.",
+        "visit_daily_limit": "You already sent 3 requests today. Try again tomorrow.",
+        "own_listing": "This is your own listing.",
+        "listing_not_available": "This listing no longer takes requests.",
+        "invalid_slot": "A slot is no longer valid (24 h to 60 days ahead).",
+        "generic": "The request was not sent. Try again."
+      }
+    },
+    "status": {
+      "requested": "Pending",
+      "accepted": "Confirmed",
+      "refused": "Declined",
+      "reschedule_proposed": "Other dates suggested",
+      "done": "Done",
+      "cancelled": "Cancelled",
+      "no_show": "No-show",
+      "expired": "Expired"
+    },
+    "inbox": {
+      "title": "Visit requests",
+      "empty": "No visit request yet. You will get an email as soon as a visitor sends one.",
+      "toAnswer": "To answer",
+      "upcoming": "Upcoming visits",
+      "history": "History",
+      "received": "Received {when}",
+      "deadline": "Reply before {date}",
+      "acceptHint": "Tap the slot that suits you to accept:",
+      "accept": "Accept",
+      "propose": "Suggest other dates",
+      "refuse": "Decline",
+      "cancel": "Cancel the visit",
+      "phone": "Phone: {phone}",
+      "noPhone": "The visitor did not share their number.",
+      "message": "“{message}”",
+      "conflict": "Another visit is already planned at that time. Accept anyway?",
+      "confirmAnyway": "Accept anyway",
+      "back": "Back",
+      "sendProposal": "Send these slots",
+      "proposalMessage": "Message to the visitor (optional)",
+      "refuseReason": "Reason (sent to the visitor)",
+      "refusePresets": [
+        "The property is no longer available.",
+        "I am not available on those days and cannot suggest other dates.",
+        "The property is already booked for another visit."
+      ],
+      "confirmRefuse": "Confirm",
+      "waitingClient": "Waiting for the visitor to choose",
+      "at": "{date} at {time}",
+      "done": {
+        "accepted": "Visit confirmed. The visitor received the address and your contact details.",
+        "proposed": "Slots sent. The visitor will choose.",
+        "refused": "Request declined. The visitor was notified.",
+        "cancelled": "Visit cancelled. The other party was notified."
+      },
+      "error": "The action failed. Try again.",
+      "safety": "Reminder: no money should be paid before the visit."
+    },
+    "mine": {
+      "title": "My visits",
+      "kicker": "My account",
+      "intro": "Your visit requests and their answers.",
+      "empty": "You have not requested any visit yet.",
+      "browse": "Browse listings",
+      "sellerProposes": "{name} suggests other dates. Pick one:",
+      "choose": "Pick",
+      "address": "Address and contact",
+      "landmark": "Landmark: {landmark}",
+      "openMap": "Open in a map",
+      "sellerPhone": "{name}’s phone: {phone}",
+      "noSellerPhone": "{name} has not added a phone yet: meet at the landmark given, at the agreed time.",
+      "refusal": "Reason: {reason}",
+      "safety": "Do not pay anything before the visit and the check of the documents. Come with someone and prefer daytime.",
+      "waiting": "Waiting for {name}’s reply (until {date})."
+    }
   }
 }

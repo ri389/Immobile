@@ -7,6 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { sellerApi, type SellerAction, type SellerProfile } from "@/lib/seller-api";
 import { ListingImage } from "../listing-image";
 import { EmptyPhoto } from "../page-banner";
+import { VisitInbox } from "../visits/visit-inbox";
 import { SellerGate } from "./seller-gate";
 
 /** Actions proposées selon le statut (cycle de vie de la section 7.5). */
@@ -76,6 +77,7 @@ function Dashboard({ profile, reload }: { profile: SellerProfile; reload: () => 
 
   return (
     <>
+      <VisitInbox />
       <div className="seller-summary">
         <div className="seller-stat">
           <span>{t("stats.active")}</span>
