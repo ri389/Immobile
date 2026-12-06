@@ -149,7 +149,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="wrap selection">
           <div className="selection-head reveal">
             <div>
-              <span className="kicker">{t("selectionKicker")}</span>
               <h2 className="serif display">
                 {t("selectionTitle1")}
                 <br />
