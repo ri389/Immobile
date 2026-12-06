@@ -148,7 +148,9 @@
     "ownerCta": "Publier un bien",
     "citiesText": "Des quartiers vérifiés un par un. Choisissez une ville pour voir ses annonces.",
     "heroTrust": "Aucun paiement en ligne · vendeurs vérifiés",
-    "citiesCta": "Voir toutes les annonces"
+    "citiesCta": "Voir toutes les annonces",
+    "citiesMore": "… et bien d’autres",
+    "citiesMoreHint": "Toutes les communes du Bénin"
   },
   "Cities": {
     "cotonou": "Agla, Fidjrossè, Haie Vive",

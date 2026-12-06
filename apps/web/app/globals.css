@@ -4308,6 +4308,14 @@ a.admin-nav-link:hover {
   place-items: center;
   transition: background 0.35s, border-color 0.35s, transform 0.45s, color 0.35s;
 }
+/* « … et bien d'autres » : même ligne, ton plus discret. */
+.city-more .city-label .serif {
+  font-style: italic;
+  color: var(--muted);
+}
+.city-more:hover .city-label .serif {
+  color: var(--clay-dark);
+}
 .city:hover .city-arrow {
   background: var(--clay);
   border-color: var(--clay);

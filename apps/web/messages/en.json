@@ -148,7 +148,9 @@
     "ownerCta": "List a property",
     "citiesText": "Neighbourhoods checked one by one. Pick a city to see its listings.",
     "heroTrust": "No online payment · verified sellers",
-    "citiesCta": "See all listings"
+    "citiesCta": "See all listings",
+    "citiesMore": "… and many more",
+    "citiesMoreHint": "Every town in Benin"
   },
   "Cities": {
     "cotonou": "Agla, Fidjrossè, Haie Vive",

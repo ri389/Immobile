@@ -228,6 +228,16 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
               </span>
             </Link>
           ))}
+          {/* La liste n'est pas exhaustive : la dernière ligne ouvre la recherche sur tout le Bénin. */}
+          <Link className="city city-more reveal" href="/recherche">
+            <span className="city-label">
+              <span className="serif">{t("citiesMore")}</span>
+              <small>{t("citiesMoreHint")}</small>
+            </span>
+            <span className="city-arrow" aria-hidden="true">
+              <ArrowRightIcon size={20} strokeWidth={1.8} />
+            </span>
+          </Link>
         </nav>
        </div>
       </section>
