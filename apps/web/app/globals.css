@@ -4107,10 +4107,44 @@ a.admin-nav-link:hover {
   color: var(--clay-dark);
   border-color: var(--clay-dark);
 }
+/* Toujours 3 colonnes (jamais 2 + 1 orpheline) ; carrousel à faire glisser sur mobile. */
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
+}
+@media (max-width: 1100px) {
+  .featured-grid {
+    gap: 18px;
+  }
+  .featured-grid .featured-card-body h3 {
+    font-size: 19px;
+  }
+  .featured-grid .featured-card-photo {
+    border-radius: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .featured-grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    margin-inline: -16px;
+    padding: 0 16px 10px;
+    scrollbar-width: none;
+  }
+  .featured-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .featured-grid .featured-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+  .featured-grid .featured-card-photo {
+    aspect-ratio: 1 / 1.05;
+  }
 }
 .featured-card {
   display: flex;
