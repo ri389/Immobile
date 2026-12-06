@@ -47,7 +47,6 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
     <main className="results-main">
       <div className="results-heading">
         <div>
-          <span className="results-kicker">{t("resultsKicker")}</span>
           <h1>
             {t("resultsTitle", {
               count: total,
@@ -61,9 +60,10 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
         </Suspense>
       </div>
 
-      <p className="notice notice-warning">
-        <WarningIcon />
-        <span>{t("safety")}</span>
+      {/* Rappel de sécurité en une ligne discrète, sans encadré. */}
+      <p className="results-safety">
+        <WarningIcon size={15} />
+        {t("safety")}
       </p>
       {!parsed.ok && (
         <p className="notice notice-warning" role="alert">
@@ -115,6 +115,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
           <Brand />
           <Suspense>
             <SearchForm
+              withTransaction={false}
               initial={{
                 zone: parsed.criteria.zone,
                 transaction: parsed.criteria.transaction,

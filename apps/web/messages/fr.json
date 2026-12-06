@@ -188,7 +188,7 @@
   },
   "Map": {
     "label": "Carte des résultats",
-    "approximate": "Zones approximatives · adresse exacte après visite acceptée",
+    "approximate": "Zones approximatives",
     "zoomIn": "Zoomer",
     "zoomOut": "Dézoomer",
     "close": "Fermer l’aperçu",
@@ -197,7 +197,8 @@
     "lightMode": "Mode économie de données : la carte se charge seulement si vous la demandez.",
     "showMap": "Afficher la carte",
     "aroundMe": "Autour de moi",
-    "locating": "Localisation…"
+    "locating": "Localisation…",
+    "approximateLong": "Zones approximatives · adresse exacte après visite acceptée"
   },
   "ListingPage": {
     "back": "← Retour à la recherche",

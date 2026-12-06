@@ -4278,8 +4278,8 @@ a.admin-nav-link:hover {
   display: flex;
   align-items: center;
   gap: 24px;
-  min-height: 76px;
-  padding: 8px 32px 0;
+  min-height: 68px;
+  padding: 6px 32px 0;
 }
 .search-header .brand-logo {
   height: 46px;
@@ -4357,13 +4357,13 @@ a.admin-nav-link:hover {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 12px 32px 16px;
+  padding: 6px 32px 12px;
 }
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
+  height: 36px;
   border: 1px solid var(--line-2);
   background: var(--white);
   color: var(--ink);
@@ -4423,10 +4423,22 @@ a.admin-nav-link:hover {
   min-width: 0;
 }
 .results-main {
-  padding: 28px 32px 48px;
+  padding: 22px 32px 48px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+}
+.results-safety {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.results-safety svg {
+  flex: none;
+  color: var(--clay-dark);
 }
 .results-heading {
   display: flex;
@@ -4440,14 +4452,9 @@ a.admin-nav-link:hover {
   flex-direction: column;
   gap: 4px;
 }
-.results-kicker {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-}
 .results-heading h1 {
   font-family: var(--serif);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.15;
@@ -4517,17 +4524,6 @@ a.admin-nav-link:hover {
   padding: 6px 10px;
   border-radius: 999px;
 }
-.fav-on-photo {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  display: grid;
-  place-items: center;
-}
 .listing-card-body {
   padding: 16px 18px 18px;
   display: flex;
@@ -4565,11 +4561,9 @@ a.admin-nav-link:hover {
   display: flex;
   gap: 14px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--muted);
   font-weight: 600;
-  border-top: 1px solid #f5e6d8;
-  padding-top: 10px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 .listing-card-specs span {
   display: flex;
@@ -4800,19 +4794,25 @@ a.pager-page:hover {
 .maplibregl-ctrl-attrib {
   font-size: 11px;
 }
+/* Petite étiquette d'une ligne : elle ne masque ni la carte ni les prix. */
 .map-note {
   position: absolute;
-  left: 16px;
-  top: 16px;
-  right: 170px;
+  left: 12px;
+  top: 12px;
   z-index: 2;
   width: fit-content;
-  background: var(--white);
+  max-width: calc(100% - 190px);
+  background: rgba(255, 255, 255, 0.92);
   border-radius: 999px;
-  padding: 10px 16px;
-  font-size: 13px;
+  padding: 5px 11px;
+  font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.3);
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px -8px rgba(0, 0, 0, 0.35);
+  cursor: help;
 }
 .map-preview {
   position: absolute;

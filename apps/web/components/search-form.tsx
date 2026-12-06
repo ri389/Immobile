@@ -7,7 +7,14 @@ import { useRouter } from "@/i18n/navigation";
 import { SearchIcon } from "./icons";
 
 /** Barre de recherche compacte (Où ? · Je souhaite · Budget max.) de la page résultats. */
-export function SearchForm({ initial }: { initial?: { zone?: string; transaction?: string; maxPrice?: number } }) {
+export function SearchForm({
+  initial,
+  withTransaction = true,
+}: {
+  initial?: { zone?: string; transaction?: string; maxPrice?: number };
+  /** Sur la page de résultats, les pastilles Louer / Acheter s'en chargent déjà. */
+  withTransaction?: boolean;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const t = useTranslations("SearchForm");
@@ -19,6 +26,8 @@ export function SearchForm({ initial }: { initial?: { zone?: string; transaction
     const query: Record<string, string> = Object.fromEntries(searchParams.entries());
     delete query.page;
     for (const key of ["zone", "transaction", "maxPrice"]) {
+      // Un champ absent du formulaire (transaction sur la page de résultats) garde sa valeur.
+      if (!values.has(key)) continue;
       const value = String(values.get(key) ?? "").replace(/\s/g, key === "maxPrice" ? "" : " ").trim();
       if (value) query[key] = value;
       else delete query[key];
@@ -32,15 +41,19 @@ export function SearchForm({ initial }: { initial?: { zone?: string; transaction
         <span>{t("where")}</span>
         <input name="zone" defaultValue={initial?.zone ?? ""} placeholder={t("wherePlaceholder")} />
       </label>
-      <span className="search-bar-sep hide-sm" aria-hidden="true" />
-      <label className="search-bar-field hide-sm">
-        <span>{t("transactionLabel")}</span>
-        <select name="transaction" defaultValue={initial?.transaction ?? ""} aria-label={t("transactionAria")}>
-          <option value="">—</option>
-          <option value="rent">{t("rent")}</option>
-          <option value="sale">{t("buy")}</option>
-        </select>
-      </label>
+      {withTransaction && (
+        <>
+          <span className="search-bar-sep hide-sm" aria-hidden="true" />
+          <label className="search-bar-field hide-sm">
+            <span>{t("transactionLabel")}</span>
+            <select name="transaction" defaultValue={initial?.transaction ?? ""} aria-label={t("transactionAria")}>
+              <option value="">—</option>
+              <option value="rent">{t("rent")}</option>
+              <option value="sale">{t("buy")}</option>
+            </select>
+          </label>
+        </>
+      )}
       <span className="search-bar-sep hide-sm" aria-hidden="true" />
       <label className="search-bar-field hide-sm">
         <span>{t("maxBudget")}</span>

@@ -275,7 +275,9 @@ export function SearchMap({ filters }: { filters: Record<string, string> }) {
   return (
     <div className="map">
       <div ref={container} className="map-canvas-live" aria-label={t("label")} role="region" />
-      <span className="map-note">{t("approximate")}</span>
+      <span className="map-note" title={t("approximateLong")}>
+        {t("approximate")}
+      </span>
       <button type="button" className="map-around-me" onClick={aroundMe} disabled={locating}>
         <PinIcon size={16} />
         {locating ? t("locating") : t("aroundMe")}

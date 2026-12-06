@@ -2,7 +2,7 @@ import { formatPriceXof, type ListingCard as ListingCardData, type Locale } from
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { placeLabel } from "@/lib/catalog";
-import { AreaIcon, BathIcon, BedIcon, HeartIcon } from "./icons";
+import { AreaIcon, BathIcon, BedIcon } from "./icons";
 import { ListingImage } from "./listing-image";
 import { VerifiedBadge } from "./verified-badge";
 
@@ -55,9 +55,6 @@ export function ListingCard({
             priority={priority}
           />
           <span className="chip-on-photo">{chip}</span>
-          <span className="fav-on-photo" aria-hidden="true">
-            <HeartIcon />
-          </span>
         </div>
         <div className="listing-card-body">
           <div className="listing-card-price-row">

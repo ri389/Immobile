@@ -188,7 +188,7 @@
   },
   "Map": {
     "label": "Results map",
-    "approximate": "Approximate areas · exact address after an accepted visit",
+    "approximate": "Approximate areas",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "close": "Close preview",
@@ -197,7 +197,8 @@
     "lightMode": "Data saver mode: the map only loads if you ask for it.",
     "showMap": "Show the map",
     "aroundMe": "Around me",
-    "locating": "Locating…"
+    "locating": "Locating…",
+    "approximateLong": "Approximate areas · exact address after an accepted visit"
   },
   "ListingPage": {
     "back": "← Back to search",
