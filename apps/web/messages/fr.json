@@ -184,7 +184,8 @@
     "previous": "Précédente",
     "next": "Suivante",
     "pageOf": "Page {page} sur {count}",
-    "sortRecent": "Plus récentes"
+    "sortRecent": "Plus récentes",
+    "clearFiltersHint": "Effacer tous les filtres"
   },
   "Map": {
     "label": "Carte des résultats",

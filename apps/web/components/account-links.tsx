@@ -7,7 +7,6 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { MODERATION_ROLES } from "@/lib/moderation-api";
 import { signOut, useSession } from "@/lib/session";
 import { loadVisitSummary } from "@/lib/visits-api";
-import { UserIcon } from "./icons";
 
 /**
  * Lien « Se connecter » ou menu du compte, selon la session.
@@ -89,7 +88,9 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   return (
     <details className="account-menu hide-sm">
       <summary className="pill pill-login" aria-label={t("accountOf", { name })}>
-        <UserIcon />
+        <span className="avatar" aria-hidden="true">
+          {initials(name)}
+        </span>
         <span className="account-name">{name}</span>
         {total > 0 && (
           <span className="account-badge" aria-label={String(total)}>
@@ -124,6 +125,15 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
       </div>
     </details>
   );
+}
+
+/** Initiales pour l'avatar : « Rodrigue A. » → « RA », « Daril » → « D ». */
+export function initials(name: string) {
+  const words = name.replace(/[^\p{L}\s-]/gu, " ").split(/[\s-]+/).filter(Boolean);
+  return words
+    .slice(0, 2)
+    .map((word) => word[0]!.toUpperCase())
+    .join("");
 }
 
 /** Comptes de l'équipe de modération : ils jugent les annonces et n'en publient pas. */

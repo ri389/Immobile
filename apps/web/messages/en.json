@@ -184,7 +184,8 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {count}",
-    "sortRecent": "Most recent"
+    "sortRecent": "Most recent",
+    "clearFiltersHint": "Clear all filters"
   },
   "Map": {
     "label": "Results map",

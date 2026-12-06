@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
 import { toQuery } from "@/lib/search";
-import { ShieldCheckIcon } from "./icons";
+import { FilterOffIcon, ShieldCheckIcon } from "./icons";
 
 /** Filtres rapides sous la barre de recherche ; tout est reflété dans l'URL (RG-REC-03). */
 export function FilterBar({ types }: { types: { code: string; label: string }[] }) {
@@ -79,8 +79,8 @@ export function FilterBar({ types }: { types: { code: string; label: string }[] 
       </Link>
 
       {Object.keys(current).length > 0 && (
-        <Link className="chip chip-clear" href="/recherche">
-          {t("clearFilters")}
+        <Link className="chip-icon" href="/recherche" aria-label={t("clearFiltersHint")} data-tooltip={t("clearFiltersHint")}>
+          <FilterOffIcon size={18} />
         </Link>
       )}
     </div>

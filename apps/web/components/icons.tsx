@@ -309,3 +309,9 @@ export const TableIcon = (p: IconProps) => (
     <path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" />
   </Icon>
 );
+export const FilterOffIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" />
+    <path d="M3 3l18 18" />
+  </Icon>
+);
