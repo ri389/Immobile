@@ -1191,5 +1191,16 @@
       "safety": "Ne versez aucune somme avant la visite et la vérification des documents. Venez accompagné et privilégiez la journée.",
       "waiting": "En attente de la réponse de {name} (jusqu’au {date})."
     }
+  },
+  "ListingOwner": {
+    "banner": "Votre annonce — aperçu de ce que voient les visiteurs",
+    "edit": "Modifier",
+    "panelTitle": "Votre annonce",
+    "views": "{count, plural, =0 {Aucune vue} one {# vue} other {# vues}}",
+    "pending": "{count, plural, =0 {Aucune demande de visite en attente} one {# demande de visite en attente} other {# demandes de visite en attente}}",
+    "editListing": "Modifier l’annonce",
+    "seeVisits": "Voir les demandes de visite",
+    "mySpace": "Mon espace vendeur",
+    "note": "Les visiteurs voient ici le bouton « Demander une visite ». Votre numéro reste masqué jusqu’à ce que vous acceptiez une visite."
   }
 }

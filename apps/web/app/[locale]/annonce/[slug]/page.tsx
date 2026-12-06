@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { AreaMap } from "@/components/area-map";
 import { CalendarIcon, CheckIcon, HeartIcon, LockIcon, PinIcon, ShareIcon, WarningIcon } from "@/components/icons";
 import { ListingImage } from "@/components/listing-image";
+import { OwnerBanner, OwnerMobileAction, OwnerPanel, OwnerSwitch } from "@/components/listing-owner";
 import { factSlots, profileOf } from "@/components/seller/property-profile";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -53,12 +54,13 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
   const { locale: rawLocale, slug } = await params;
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
-  const [listing, reference, t, tListing, tLabels] = await Promise.all([
+  const [listing, reference, t, tListing, tLabels, tSeller] = await Promise.all([
     load(slug),
     getReference(locale),
     getTranslations("ListingPage"),
     getTranslations("Listing"),
     getTranslations("Seller.editor.labels"),
+    getTranslations("Seller"),
   ]);
 
   const isRent = listing.transaction === "rent";
@@ -117,6 +119,7 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
       <ViewTracker listingId={listing.id} />
       <SiteHeader />
       <main className="wrap listing-main">
+        <OwnerBanner sellerId={listing.seller.id} listingId={listing.id} />
         <div className="listing-topbar">
           <nav aria-label={t("breadcrumb")} className="breadcrumb">
             <Link href="/recherche">{t("back")}</Link>
@@ -304,25 +307,42 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
               </span>
             </div>
 
-            <div className="masked-phone">
-              <span>
-                <small>{t("phone")}</small>
-                <strong>+229 •• •• •• ••</strong>
-              </span>
-              <LockIcon size={20} />
-            </div>
+            {/* Le vendeur qui consulte sa propre annonce voit ses outils, pas les actions des visiteurs. */}
+            <OwnerSwitch
+              sellerId={listing.seller.id}
+              placeholder={<div className="contact-placeholder" aria-hidden="true" />}
+              owner={
+                <OwnerPanel
+                  listingId={listing.id}
+                  status={listing.status}
+                  statusLabel={tSeller(`status.${listing.status}`)}
+                  viewCount={listing.viewCount}
+                />
+              }
+              visitor={
+                <>
+                  <div className="masked-phone">
+                    <span>
+                      <small>{t("phone")}</small>
+                      <strong>+229 •• •• •• ••</strong>
+                    </span>
+                    <LockIcon size={20} />
+                  </div>
 
-            {listing.available && listing.status === "published" && <VisitRequest listingId={listing.id} sellerName={listing.seller.displayName} />}
-            {!listing.available && commune && (
-              <Link className="btn btn-primary btn-block" href={{ pathname: "/recherche", query: { zone: commune.slug, transaction: listing.transaction } }}>
-                {t("similarIn", { zone: zoneName(commune, locale) })}
-              </Link>
-            )}
+                  {listing.available && listing.status === "published" && <VisitRequest listingId={listing.id} sellerName={listing.seller.displayName} />}
+                  {!listing.available && commune && (
+                    <Link className="btn btn-primary btn-block" href={{ pathname: "/recherche", query: { zone: commune.slug, transaction: listing.transaction } }}>
+                      {t("similarIn", { zone: zoneName(commune, locale) })}
+                    </Link>
+                  )}
 
-            <p className="contact-note">
-              <LockIcon size={16} />
-              {t("maskedNote")}
-            </p>
+                  <p className="contact-note">
+                    <LockIcon size={16} />
+                    {t("maskedNote")}
+                  </p>
+                </>
+              }
+            />
           </aside>
         </div>
       </main>
@@ -334,10 +354,16 @@ export default async function ListingPage({ params }: PageProps<"/[locale]/annon
             <strong>{price}</strong>
             <small>{shortUnit}</small>
           </span>
-          <a className="btn btn-primary" href="#visite">
-            <CalendarIcon />
-            {t("requestVisit")}
-          </a>
+          <OwnerSwitch
+            sellerId={listing.seller.id}
+            owner={<OwnerMobileAction listingId={listing.id} />}
+            visitor={
+              <a className="btn btn-primary" href="#visite">
+                <CalendarIcon />
+                {t("requestVisit")}
+              </a>
+            }
+          />
         </div>
       )}
 

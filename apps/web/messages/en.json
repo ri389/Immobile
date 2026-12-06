@@ -1191,5 +1191,16 @@
       "safety": "Do not pay anything before the visit and the check of the documents. Come with someone and prefer daytime.",
       "waiting": "Waiting for {name}’s reply (until {date})."
     }
+  },
+  "ListingOwner": {
+    "banner": "Your listing — preview of what visitors see",
+    "edit": "Edit",
+    "panelTitle": "Your listing",
+    "views": "{count, plural, =0 {No views} one {# view} other {# views}}",
+    "pending": "{count, plural, =0 {No pending visit request} one {# pending visit request} other {# pending visit requests}}",
+    "editListing": "Edit the listing",
+    "seeVisits": "See visit requests",
+    "mySpace": "My seller space",
+    "note": "Visitors see the “Request a visit” button here. Your number stays hidden until you accept a visit."
   }
 }

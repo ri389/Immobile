@@ -962,6 +962,83 @@ img {
 }
 
 /* ==========================================================================
+   Fiche annonce vue par son propre vendeur
+   ========================================================================== */
+.owner-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--clay);
+  border-radius: 14px;
+  background: var(--cream);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.owner-banner > svg {
+  flex: none;
+  color: var(--clay-dark);
+}
+.owner-banner > span {
+  flex: 1;
+  min-width: 200px;
+}
+.owner-panel {
+  display: grid;
+  gap: 12px;
+}
+.owner-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.owner-panel-head strong {
+  font-size: 17px;
+}
+.owner-stats {
+  list-style: none;
+  margin: 0;
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+  border-radius: 14px;
+  background: var(--cream);
+}
+.owner-stats li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.owner-stats svg {
+  flex: none;
+  color: var(--muted);
+}
+.owner-stats li.is-alert {
+  color: var(--clay-dark);
+}
+.owner-stats li.is-alert svg {
+  color: var(--clay);
+}
+.owner-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+/* Emplacement neutre le temps de connaître la session (ni actions visiteur, ni panneau vendeur). */
+.contact-placeholder {
+  min-height: 180px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--cream) 0%, var(--cream-2) 50%, var(--cream) 100%);
+}
+
+/* ==========================================================================
    Demandes de visite (M10) : sélecteur de créneaux, boîte du vendeur, suivi du client
    ========================================================================== */
 .btn-sm {
