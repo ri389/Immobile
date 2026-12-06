@@ -34,7 +34,9 @@ export function ListingImage({
   return (
     <Image
       loader={({ width }: ImageLoaderProps) => pick(urls, width)}
-      src={pick(urls, 800)}
+      // Référence = plus grande variante : le loader choisit ensuite selon l'écran. (Avec la variante
+      // 800 px comme référence, le contrôle de Next en développement croyait la largeur ignorée.)
+      src={pick(urls, Number.MAX_SAFE_INTEGER)}
       alt={alt}
       fill
       sizes={sizes}
