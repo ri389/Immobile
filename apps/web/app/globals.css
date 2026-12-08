@@ -4493,6 +4493,77 @@ a.admin-nav-link:hover {
   flex-wrap: wrap;
   padding: 6px 32px 12px;
 }
+/* Indications de défilement : seulement quand la rangée déborde (mobile). */
+.filter-scroll {
+  position: relative;
+}
+.filter-nudge {
+  display: none;
+}
+@media (max-width: 760px) {
+  .filter-scroll::before,
+  .filter-scroll::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 64px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .filter-scroll::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--white) 30%, rgba(255, 255, 255, 0));
+  }
+  .filter-scroll::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--white) 30%, rgba(255, 255, 255, 0));
+  }
+  .filter-scroll.can-left::before,
+  .filter-scroll.can-right::after {
+    opacity: 1;
+  }
+  .filter-nudge {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 4px 12px -6px rgba(58, 29, 18, 0.45);
+    cursor: pointer;
+  }
+  .filter-nudge-left {
+    left: 6px;
+  }
+  .filter-nudge-right {
+    right: 6px;
+    /* Petit mouvement vers la droite au chargement : « il y a la suite par ici ». */
+    animation: filter-nudge 1.4s var(--ease) 0.6s 2;
+  }
+}
+@keyframes filter-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter-nudge-right {
+    animation: none;
+  }
+}
 .chip {
   display: inline-flex;
   align-items: center;
@@ -4541,6 +4612,7 @@ a.admin-nav-link:hover {
 /* Effacer les filtres : icône ronde, l'infobulle dit ce qu'elle fait. */
 .chip-icon {
   position: relative;
+  flex: none;
   display: inline-grid;
   place-items: center;
   width: 36px;

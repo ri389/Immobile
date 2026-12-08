@@ -187,7 +187,9 @@
     "next": "Suivante",
     "pageOf": "Page {page} sur {count}",
     "sortRecent": "Plus récentes",
-    "clearFiltersHint": "Effacer tous les filtres"
+    "clearFiltersHint": "Effacer tous les filtres",
+    "moreFilters": "Voir plus de filtres",
+    "previousFilters": "Filtres précédents"
   },
   "Map": {
     "label": "Carte des résultats",
