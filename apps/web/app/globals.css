@@ -663,12 +663,14 @@ img {
 .mobile-menu[open] .when-open {
   display: block;
 }
-.site-header--solid .mobile-menu summary {
+.site-header--solid .mobile-menu summary,
+.search-header .mobile-menu summary {
   border-color: var(--line-2);
   background: var(--white);
 }
 .mobile-menu-panel {
   position: absolute;
+  z-index: 30;
   right: 0;
   top: 54px;
   width: min(300px, calc(100vw - 32px));
@@ -4833,7 +4835,8 @@ a.admin-nav-link:hover {
 .empty-state p {
   color: var(--muted);
 }
-/* Pagination (recherche, back-office) : résumé à gauche ; nombre par page, Précédent, numéros, Suivant à droite. */
+/* Pagination (recherche, back-office) : résumé et nombre par page à gauche ; Précédent, numéros, Suivant à droite.
+   Sur petit écran : résumé et nombre par page sur une ligne, navigation pleine largeur dessous. */
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -4846,14 +4849,19 @@ a.admin-nav-link:hover {
   border-radius: 16px;
   background: var(--white);
 }
+.pager-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
 .pager-summary {
   margin: 0;
   font-size: 13.5px;
   color: var(--muted);
 }
-.pager-controls {
+.pager-nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -4861,7 +4869,6 @@ a.admin-nav-link:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-right: 6px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -4879,7 +4886,12 @@ a.admin-nav-link:hover {
   transition: border-color 0.2s, background 0.2s;
 }
 .pager-btn {
-  padding: 0 14px;
+  gap: 4px;
+  padding: 0 14px 0 10px;
+}
+.pager-btn[rel="next"],
+.pager-btn:last-child {
+  padding: 0 10px 0 14px;
 }
 .pager-page {
   min-width: 36px;
@@ -4920,16 +4932,50 @@ a.pager-page:hover {
 }
 @media (max-width: 640px) {
   .pager {
-    justify-content: center;
-    text-align: center;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 14px;
   }
-  .pager-controls {
-    justify-content: center;
+  .pager-meta {
+    justify-content: space-between;
+    gap: 8px 12px;
   }
-  .pager-size {
-    width: 100%;
-    justify-content: center;
-    margin-right: 0;
+  .pager-summary {
+    font-size: 13px;
+  }
+  .pager-nav {
+    justify-content: space-between;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .pager-pages {
+    gap: 4px;
+  }
+  .pager-btn,
+  .pager-btn[rel="next"],
+  .pager-btn:last-child {
+    width: 34px;
+    padding: 0;
+  }
+  .pager-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pager-btn,
+  .pager-page,
+  .pager-gap {
+    height: 34px;
+  }
+  .pager-page,
+  .pager-gap {
+    min-width: 30px;
+    padding: 0 4px;
   }
 }
 

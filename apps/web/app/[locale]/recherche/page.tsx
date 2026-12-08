@@ -13,19 +13,31 @@ import { EmptyPhoto } from "@/components/page-banner";
 import { ResultsLayout } from "@/components/results-layout";
 import { SearchForm } from "@/components/search-form";
 import { SearchMap } from "@/components/search-map";
+import { MobileMenu } from "@/components/site-header";
 import { Link } from "@/i18n/navigation";
 import { getReference, searchListings } from "@/lib/catalog";
 import { parseSearchParams, toQuery } from "@/lib/search";
 import { alternatesFor } from "@/lib/site";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/recherche">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/recherche">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { title: t("searchTitle"), alternates: alternatesFor(locale, "/recherche") };
+  return {
+    title: t("searchTitle"),
+    alternates: alternatesFor(locale, "/recherche"),
+  };
 }
 
-export default async function SearchPage({ params, searchParams }: PageProps<"/[locale]/recherche">) {
-  const [{ locale: rawLocale }, rawQuery] = await Promise.all([params, searchParams]);
+export default async function SearchPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/recherche">) {
+  const [{ locale: rawLocale }, rawQuery] = await Promise.all([
+    params,
+    searchParams,
+  ]);
   const locale = rawLocale as Locale;
   setRequestLocale(locale);
   const parsed = parseSearchParams(rawQuery);
@@ -40,7 +52,9 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
   const page = parsed.criteria.page;
   // La carte reçoit les filtres sans pagination, tri ni rectangle : elle montre aussi les alentours.
   const mapFilters = Object.fromEntries(
-    Object.entries(parsed.query).filter(([key]) => !["page", "sort", "bbox"].includes(key)),
+    Object.entries(parsed.query).filter(
+      ([key]) => !["page", "sort", "bbox"].includes(key),
+    ),
   );
 
   const list = (
@@ -68,7 +82,9 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
       {!parsed.ok && (
         <p className="notice notice-warning" role="alert">
           <WarningIcon />
-          <span>{t("invalidCriteria", { details: parsed.errors.join(" ") })}</span>
+          <span>
+            {t("invalidCriteria", { details: parsed.errors.join(" ") })}
+          </span>
         </p>
       )}
       {!result.ok && (
@@ -82,14 +98,21 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
         <>
           <div className="results-grid">
             {items.map((listing, index) => (
-              <ListingCard key={listing.id} listing={listing} typeLabel={reference.typeLabel(listing.typeCode)} priority={index < 2} />
+              <ListingCard
+                key={listing.id}
+                listing={listing}
+                typeLabel={reference.typeLabel(listing.typeCode)}
+                priority={index < 2}
+              />
             ))}
           </div>
           <Pagination
             pathname="/recherche"
             query={toQuery(rawQuery, { pageSize: undefined })}
             page={page}
-            pageSize={result.ok ? result.data.pageSize : parsed.criteria.pageSize}
+            pageSize={
+              result.ok ? result.data.pageSize : parsed.criteria.pageSize
+            }
             total={total}
           />
         </>
@@ -128,10 +151,13 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
               <LanguageSwitcher className="pill pill-outline hide-sm" />
             </Suspense>
             <AccountLinks variant="header" />
+            <MobileMenu />
           </div>
         </div>
         <Suspense>
-          <FilterBar types={reference.types.map(({ code, label }) => ({ code, label }))} />
+          <FilterBar
+            types={reference.types.map(({ code, label }) => ({ code, label }))}
+          />
         </Suspense>
       </header>
 
@@ -139,7 +165,10 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
         list={list}
         map={
           <Suspense>
-            <SearchMap key={new URLSearchParams(mapFilters).toString()} filters={mapFilters} />
+            <SearchMap
+              key={new URLSearchParams(mapFilters).toString()}
+              filters={mapFilters}
+            />
           </Suspense>
         }
       />
