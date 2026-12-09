@@ -704,6 +704,48 @@ img {
   height: 46px;
   font-size: 15px;
 }
+/* Compte connecté dans le menu mobile : identité, liens en liste, puis Se déconnecter + langue. */
+.mobile-account {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.mobile-account-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 8px;
+  min-width: 0;
+}
+.mobile-account-head > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mobile-account-head strong {
+  font-size: 15px;
+}
+.mobile-account-head small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.mobile-account-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.mobile-account-link:hover {
+  background: var(--cream-2);
+}
 
 /* ---------- Pied de page ---------- */
 .site-footer {

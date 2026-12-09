@@ -54,32 +54,50 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   const sellerPending = summary?.sellerPending ?? 0;
   const clientToAnswer = summary?.clientToAnswer ?? 0;
   const total = sellerPending + clientToAnswer;
-  const count = (value: number) => (value > 0 ? <span className="menu-count">{value}</span> : null);
-  const sellerHref = sellerPending > 0 ? { pathname: "/vendeur", hash: "visites" } : "/vendeur";
+  const count = (value: number) =>
+    value > 0 ? <span className="menu-count">{value}</span> : null;
+  const sellerHref =
+    sellerPending > 0 ? { pathname: "/vendeur", hash: "visites" } : "/vendeur";
 
   if (variant === "mobile") {
     return (
       <>
-        {staff ? (
-          <Link className="btn btn-outline" href="/admin">
-            {t("backOffice")}
+        <div className="mobile-account">
+          <div className="mobile-account-head">
+            <span className="avatar" aria-hidden="true">
+              {initials(name)}
+            </span>
+            <span>
+              <strong>{name}</strong>
+              <small>{session.user.email}</small>
+            </span>
+          </div>
+          {staff ? (
+            <Link className="mobile-account-link" href="/admin">
+              {t("backOffice")}
+            </Link>
+          ) : (
+            <>
+              <Link className="mobile-account-link" href={sellerHref}>
+                {t("sellerSpace")}
+                {count(sellerPending)}
+              </Link>
+              <Link className="mobile-account-link" href="/mes-visites">
+                {t("myVisits")}
+                {count(clientToAnswer)}
+              </Link>
+            </>
+          )}
+          <Link className="mobile-account-link" href="/mon-compte/securite">
+            {t("security")}
           </Link>
-        ) : (
-          <>
-            <Link className="btn btn-outline" href={sellerHref}>
-              {t("sellerSpace")}
-              {count(sellerPending)}
-            </Link>
-            <Link className="btn btn-outline" href="/mes-visites">
-              {t("myVisits")}
-              {count(clientToAnswer)}
-            </Link>
-          </>
-        )}
-        <Link className="btn btn-outline" href="/mon-compte/securite">
-          {t("security")}
-        </Link>
-        <button type="button" className="btn btn-outline" onClick={handleSignOut} disabled={leaving}>
+        </div>
+        <button
+          type="button"
+          className="btn btn-outline"
+          onClick={handleSignOut}
+          disabled={leaving}
+        >
           {t("signOut")}
         </button>
       </>
@@ -87,7 +105,10 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
   }
   return (
     <details className="account-menu hide-sm">
-      <summary className="pill pill-login" aria-label={t("accountOf", { name })}>
+      <summary
+        className="pill pill-login"
+        aria-label={t("accountOf", { name })}
+      >
         <span className="avatar" aria-hidden="true">
           {initials(name)}
         </span>
@@ -119,7 +140,12 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
         <Link className="account-menu-link" href="/mon-compte/securite">
           {t("security")}
         </Link>
-        <button type="button" className="btn btn-outline btn-block" onClick={handleSignOut} disabled={leaving}>
+        <button
+          type="button"
+          className="btn btn-outline btn-block"
+          onClick={handleSignOut}
+          disabled={leaving}
+        >
           {t("signOut")}
         </button>
       </div>
@@ -129,7 +155,10 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
 
 /** Initiales pour l'avatar : « Rodrigue A. » → « RA », « Daril » → « D ». */
 export function initials(name: string) {
-  const words = name.replace(/[^\p{L}\s-]/gu, " ").split(/[\s-]+/).filter(Boolean);
+  const words = name
+    .replace(/[^\p{L}\s-]/gu, " ")
+    .split(/[\s-]+/)
+    .filter(Boolean);
   return words
     .slice(0, 2)
     .map((word) => word[0]!.toUpperCase())
