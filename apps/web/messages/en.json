@@ -411,10 +411,8 @@
     "about": "About",
     "contact": "Contact",
     "terms": "Terms of use",
-    "legal": "© Immobile · Benin · Demonstration version",
-    "photoCredit": "Photos: Unsplash (free licence)",
-    "privacy": "Privacy",
-    "soon": "Soon"
+    "legal": "© {year} Immobile. All rights reserved.",
+    "privacy": "Privacy"
   },
   "NotFound": {
     "title": "This page does not exist",

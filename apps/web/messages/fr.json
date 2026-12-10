@@ -411,10 +411,8 @@
     "about": "À propos",
     "contact": "Contact",
     "terms": "Conditions d’utilisation",
-    "legal": "© Immobile · Bénin · Version de démonstration",
-    "photoCredit": "Photos : Unsplash (licence libre)",
-    "privacy": "Confidentialité",
-    "soon": "Bientôt"
+    "legal": "© {year} Immobile. Tous droits réservés.",
+    "privacy": "Confidentialité"
   },
   "NotFound": {
     "title": "Cette page n’existe pas",

@@ -793,20 +793,6 @@ img {
   color: var(--clay-dark);
 }
 /* Pages pas encore publiées : même teinte que les autres liens, avec un badge. */
-.footer-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: default;
-}
-.footer-soon small {
-  padding: 1px 7px;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--muted);
-}
 /* Bouton présenté comme un lien du pied de page (« Gérer les cookies »). */
 .footer-link-button {
   padding: 0;
@@ -3932,13 +3918,30 @@ a.admin-nav-link:hover {
   }
 }
 .site-footer-bottom {
-  padding-bottom: 32px;
+  position: relative;
+  padding-top: 20px;
+  padding-bottom: 28px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: 12px 24px;
   font-size: 13px;
   color: rgba(58, 29, 18, 0.6);
+}
+/* Filet aligné sur le contenu (pas sur les marges intérieures de .wrap). */
+.site-footer-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  right: 40px;
+  height: 1px;
+  background: rgba(58, 29, 18, 0.1);
+}
+.site-footer-bottom .pill {
+  height: 34px;
+  font-size: 12.5px;
 }
 
 /* ==========================================================================
@@ -6288,6 +6291,10 @@ input:-webkit-autofill:focus {
   .wrap {
     padding: 0 16px;
   }
+  .site-footer-bottom::before {
+    left: 16px;
+    right: 16px;
+  }
   .hide-sm {
     display: none !important;
   }
@@ -6452,6 +6459,11 @@ input:-webkit-autofill:focus {
   }
   .site-footer-top {
     padding-top: 48px;
+    padding-bottom: 32px;
+  }
+  .site-footer-bottom {
+    padding-top: 18px;
+    padding-bottom: 24px;
   }
   .site-footer-cols {
     gap: 32px;

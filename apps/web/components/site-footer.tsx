@@ -1,7 +1,9 @@
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { Brand } from "./brand";
 import { CookieSettingsLink } from "./cookie-banner";
+import { LanguageSwitcher } from "./language-switcher";
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
@@ -37,8 +39,10 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="wrap site-footer-bottom">
-        <span>{t("legal")}</span>
-        <span>{t("photoCredit")}</span>
+        <span>{t("legal", { year: new Date().getFullYear() })}</span>
+        <Suspense>
+          <LanguageSwitcher className="pill pill-outline" />
+        </Suspense>
       </div>
     </footer>
   );
