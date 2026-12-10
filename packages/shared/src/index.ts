@@ -8,4 +8,5 @@ export * from "./schemas/zones";
 export * from "./schemas/auth";
 export * from "./schemas/listings";
 export * from "./schemas/visits";
+export * from "./schemas/contact";
 export * from "./listing-rules";

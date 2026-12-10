@@ -32,6 +32,7 @@ export class BrevoTransport implements MailTransport {
           subject: message.subject,
           htmlContent: message.html,
           textContent: message.text,
+          ...(message.replyTo ? { replyTo: message.replyTo } : {}),
           ...(message.tags?.length ? { tags: message.tags } : {}),
         }),
         signal: AbortSignal.timeout(TIMEOUT_MS),

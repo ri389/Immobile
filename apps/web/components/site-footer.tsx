@@ -24,21 +24,12 @@ export function SiteFooter() {
             <strong>{t("trust")}</strong>
             <Link href={{ pathname: "/", query: { accueil: "" }, hash: "engagement" }}>{t("sellerVerification")}</Link>
             <Link href={{ pathname: "/", query: { accueil: "" }, hash: "parcours" }}>{t("scamTips")}</Link>
-            <span className="footer-soon">
-              {t("report")}
-              <small>{t("soon")}</small>
-            </span>
+            <Link href={{ pathname: "/contact", query: { sujet: "report" } }}>{t("report")}</Link>
           </div>
           <div>
             <strong>{t("company")}</strong>
-            <span className="footer-soon">
-              {t("about")}
-              <small>{t("soon")}</small>
-            </span>
-            <span className="footer-soon">
-              {t("contact")}
-              <small>{t("soon")}</small>
-            </span>
+            <Link href="/a-propos">{t("about")}</Link>
+            <Link href="/contact">{t("contact")}</Link>
             <Link href="/cgu">{t("terms")}</Link>
             <Link href="/confidentialite">{t("privacy")}</Link>
             <CookieSettingsLink />

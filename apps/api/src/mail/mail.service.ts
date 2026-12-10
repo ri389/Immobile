@@ -3,6 +3,7 @@ import type { Locale } from "@immobile/shared";
 import { ENV, type Env } from "../config/env";
 import { MAIL_TRANSPORT, type MailAddress, type MailTransport, type SentMail } from "./mail.types";
 import { accountLockedTemplate } from "./templates/account-locked";
+import { contactAckTemplate, contactReceivedTemplate } from "./templates/contact";
 import {
   listingApprovedTemplate,
   listingRefusedTemplate,
@@ -188,6 +189,28 @@ export class MailService {
 
   sendVisitRefused(mail: VisitMail & { reason: string }) {
     return this.sendVisit(mail, visitRefusedTemplate(mail), "visit-refused");
+  }
+
+  /** Formulaire de contact : message à l'équipe (réponse directe à l'auteur) et accusé de réception. */
+  async sendContact(mail: { name: string; email: string; topic: { fr: string; en: string }; message: string; locale: Locale }) {
+    const base = { name: mail.name, email: mail.email, message: mail.message };
+    await this.transport.send(
+      {
+        to: { email: this.env.CONTACT_INBOX_EMAIL, name: "Équipe Immobile" },
+        replyTo: { email: mail.email, name: mail.name },
+        ...contactReceivedTemplate({ ...base, topic: mail.topic.fr, link: this.siteLink("fr", "/admin") }),
+        tags: ["contact"],
+      },
+      this.from,
+    );
+    await this.transport.send(
+      {
+        to: { email: mail.email, name: mail.name },
+        ...contactAckTemplate({ ...base, locale: mail.locale, topic: mail.topic[mail.locale], link: this.siteLink(mail.locale, "/") }),
+        tags: ["contact-ack"],
+      },
+      this.from,
+    );
   }
 
   sendVisitCancelled(mail: VisitMail & { reason: string; note: string | null }) {

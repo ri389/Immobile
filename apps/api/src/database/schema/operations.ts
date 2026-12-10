@@ -18,6 +18,7 @@ import {
   appealStatusEnum,
   consentKindEnum,
   listingEventKindEnum,
+  localeEnum,
   notificationCategoryEnum,
   reportReasonEnum,
   reportStatusEnum,
@@ -191,4 +192,21 @@ export const consents = pgTable(
     revokedAt: ts("revoked_at"),
   },
   (t) => [primaryKey({ columns: [t.userId, t.kind, t.version] })],
+);
+
+/** Messages du formulaire de contact : conservés pour que l'équipe les traite, même si l'e-mail échoue. */
+export const contactMessages = pgTable(
+  "contact_messages",
+  {
+    id: id(),
+    userId: uuid("user_id").references(() => users.id),
+    name: varchar("name", { length: 80 }).notNull(),
+    email: varchar("email", { length: 254 }).notNull(),
+    topic: varchar("topic", { length: 30 }).notNull(),
+    message: text("message").notNull(),
+    locale: localeEnum("locale").notNull().default("fr"),
+    createdAt: createdAt(),
+    handledAt: ts("handled_at"),
+  },
+  (t) => [index("contact_messages_created_idx").on(t.createdAt)],
 );

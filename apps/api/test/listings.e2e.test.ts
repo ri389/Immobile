@@ -398,6 +398,32 @@ describe("Annonces (e2e)", () => {
     await api().get("/api/v1/moderation/stats").set("Cookie", seller.cookie).expect(403);
   });
 
+  describe("contact", () => {
+    it("enregistre le message, l'envoie à l'équipe avec réponse directe et accuse réception", async () => {
+      const email = `contact-${crypto.randomUUID()}@exemple.bj`;
+      send.mockClear();
+      await api().post("/api/v1/contact").send({ name: "Afi", email, topic: "general", message: "trop court" }).expect(400);
+      await api()
+        .post("/api/v1/contact")
+        .send({ name: "Afi K.", email, topic: "seller", message: "Bonjour, comment publier une annonce de terrain ?", locale: "fr" })
+        .expect(202, { received: true });
+      const rows = await db.select().from(schema.contactMessages).where(eq(schema.contactMessages.email, email));
+      expect(rows).toHaveLength(1);
+      const team = mailsTagged("contact")[0];
+      expect(team?.subject).toContain("Publier ou gérer une annonce");
+      expect(send.mock.calls.find(([message]) => message.tags?.includes("contact"))?.[0].replyTo).toEqual({ email, name: "Afi K." });
+      expect(mailsTagged("contact-ack")).toHaveLength(1);
+
+      // Champ piège rempli : réponse identique, rien d'enregistré.
+      await api()
+        .post("/api/v1/contact")
+        .send({ name: "Robot", email, topic: "other", message: "Message automatique de plus de vingt caractères.", website: "http://spam" })
+        .expect(202);
+      expect(await db.select().from(schema.contactMessages).where(eq(schema.contactMessages.email, email))).toHaveLength(1);
+      await db.delete(schema.contactMessages).where(eq(schema.contactMessages.email, email));
+    });
+  });
+
   describe("favoris (M8)", () => {
     it("enregistre, liste et retire une annonce, sans doublon ni sa propre annonce", async () => {
       const seller = await createSeller();

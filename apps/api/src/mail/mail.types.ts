@@ -9,6 +9,8 @@ export interface MailMessage {
   subject: string;
   html: string;
   text: string;
+  /** Adresse utilisée quand on clique sur « Répondre » (ex. l'auteur d'un message de contact). */
+  replyTo?: MailAddress;
   /** Étiquettes Brevo, utiles pour filtrer les statistiques (ex. « signup »). */
   tags?: string[];
 }

@@ -13,6 +13,7 @@ export class ConsoleTransport implements MailTransport {
         `E-mail non envoyé (MAIL_TRANSPORT=console)`,
         `De : ${from.name ?? ""} <${from.email}>`,
         `À : ${message.to.name ?? ""} <${message.to.email}>`,
+        ...(message.replyTo ? [`Répondre à : ${message.replyTo.email}`] : []),
         `Objet : ${message.subject}`,
         "",
         message.text,

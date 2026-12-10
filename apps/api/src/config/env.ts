@@ -27,6 +27,8 @@ export const envSchema = z
     BREVO_API_KEY: z.string().min(1).optional(),
     MAIL_FROM_EMAIL: z.email().default("no-reply@immobile.bj"),
     MAIL_FROM_NAME: z.string().min(1).max(70).default("Immobile"),
+    /** Boîte de l'équipe qui reçoit les messages du formulaire de contact. */
+    CONTACT_INBOX_EMAIL: z.email().default("contact@immobile.bj"),
     /** Durée de validité du lien de confirmation d'adresse, en heures. */
     EMAIL_VERIFY_TTL_HOURS: z.coerce.number().int().positive().default(24),
     /** Durée de validité du lien de réinitialisation du mot de passe, en minutes (section 7.1 : 1 h). */
