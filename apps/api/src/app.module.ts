@@ -10,6 +10,7 @@ import { ListingsModule } from "./listings/listings.module";
 import { MailModule } from "./mail/mail.module";
 import { SettingsModule } from "./settings/settings.module";
 import { StorageModule } from "./storage/storage.module";
+import { FavoritesModule } from "./favorites/favorites.module";
 import { VisitsModule } from "./visits/visits.module";
 import { ZonesModule } from "./zones/zones.module";
 
@@ -32,6 +33,7 @@ import { ZonesModule } from "./zones/zones.module";
     ListingsModule,
     ZonesModule,
     VisitsModule,
+    FavoritesModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

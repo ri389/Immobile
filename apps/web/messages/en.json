@@ -37,7 +37,8 @@
     "accountOf": "{name}’s account",
     "security": "Security and devices",
     "sellerSpace": "Seller space",
-    "backOffice": "Back office"
+    "backOffice": "Back office",
+    "favorites": "My favourites"
   },
   "SearchForm": {
     "transactionLabel": "I want to",
@@ -80,6 +81,18 @@
       "underOffer": "Under offer",
       "rented": "Rented",
       "sold": "Sold"
+    },
+    "actions": {
+      "share": "Share",
+      "shareText": "{title} on Immobile",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "email": "Email",
+      "save": "Save",
+      "saved": "Saved",
+      "unsave": "Remove from my favourites",
+      "loginToSave": "Log in to save this listing",
+      "saveFailed": "Saving failed, please try again."
     }
   },
   "PropertyTypes": {
@@ -1206,5 +1219,15 @@
     "seeVisits": "See visit requests",
     "mySpace": "My seller space",
     "note": "Visitors see the “Request a visit” button here. Your number stays hidden until you accept a visit."
+  },
+  "Favorites": {
+    "kicker": "My account",
+    "title": "My favourites",
+    "intro": "The listings you have saved. They stay here even once the property is rented or sold, so you keep track.",
+    "empty": "You haven’t saved any listing yet. Tap “Save” on a listing to find it here.",
+    "browse": "Browse listings",
+    "remove": "Remove",
+    "removeLabel": "Remove “{title}” from my favourites",
+    "count": "{count, plural, one {# saved listing} other {# saved listings}}"
   }
 }

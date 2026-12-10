@@ -161,6 +161,7 @@ describe("Annonces (e2e)", () => {
           await db.delete(schema.visitSlots).where(inArray(schema.visitSlots.requestId, visitIds));
           await db.delete(schema.visitRequests).where(inArray(schema.visitRequests.id, visitIds));
         }
+        await db.delete(schema.favorites).where(inArray(schema.favorites.listingId, listingIds));
         await db.delete(schema.listingEvents).where(inArray(schema.listingEvents.listingId, listingIds));
         await db.delete(schema.listingVersions).where(inArray(schema.listingVersions.listingId, listingIds));
         await db.delete(schema.listings).where(inArray(schema.listings.id, listingIds));
@@ -395,6 +396,33 @@ describe("Annonces (e2e)", () => {
     expect(after.body.days.at(-1).approved).toBe(before.body.days.at(-1).approved + 1);
     await api().get("/api/v1/moderation/stats?days=9").set("Cookie", moderator).expect(400);
     await api().get("/api/v1/moderation/stats").set("Cookie", seller.cookie).expect(403);
+  });
+
+  describe("favoris (M8)", () => {
+    it("enregistre, liste et retire une annonce, sans doublon ni sa propre annonce", async () => {
+      const seller = await createSeller();
+      const id = await publish(seller, 0.16);
+      const client = await createUser();
+      await api().put(`/api/v1/favorites/${id}`).set("Cookie", client.cookie).expect(200, { saved: true });
+      await api().put(`/api/v1/favorites/${id}`).set("Cookie", client.cookie).expect(200, { saved: true });
+      const ids = await api().get("/api/v1/favorites/ids").set("Cookie", client.cookie).expect(200);
+      expect(ids.body).toEqual([id]);
+      const list = await api().get("/api/v1/favorites").set("Cookie", client.cookie).expect(200);
+      expect((list.body as ListingCard[]).map((card) => card.id)).toEqual([id]);
+      const events = await db
+        .select()
+        .from(schema.listingEvents)
+        .where(and(eq(schema.listingEvents.listingId, id), eq(schema.listingEvents.kind, "favorite")));
+      expect(events).toHaveLength(1);
+
+      await api().put(`/api/v1/favorites/${id}`).set("Cookie", seller.cookie).expect(422);
+      await api().put(`/api/v1/favorites/${crypto.randomUUID()}`).set("Cookie", client.cookie).expect(404);
+      await api().put(`/api/v1/favorites/${id}`).expect(401);
+
+      await api().delete(`/api/v1/favorites/${id}`).set("Cookie", client.cookie).expect(200, { saved: false });
+      const after = await api().get("/api/v1/favorites/ids").set("Cookie", client.cookie).expect(200);
+      expect(after.body).toEqual([]);
+    }, 20_000);
   });
 
   describe("demandes de visite (M10)", () => {

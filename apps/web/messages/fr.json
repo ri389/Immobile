@@ -37,7 +37,8 @@
     "accountOf": "Compte de {name}",
     "security": "Sécurité et appareils",
     "sellerSpace": "Espace vendeur",
-    "backOffice": "Back-office"
+    "backOffice": "Back-office",
+    "favorites": "Mes favoris"
   },
   "SearchForm": {
     "transactionLabel": "Je souhaite",
@@ -80,6 +81,18 @@
       "underOffer": "Sous offre",
       "rented": "Louée",
       "sold": "Vendue"
+    },
+    "actions": {
+      "share": "Partager",
+      "shareText": "{title} sur Immobile",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié",
+      "email": "E-mail",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "unsave": "Retirer de mes favoris",
+      "loginToSave": "Connectez-vous pour enregistrer cette annonce",
+      "saveFailed": "L’enregistrement a échoué, réessayez."
     }
   },
   "PropertyTypes": {
@@ -1206,5 +1219,15 @@
     "seeVisits": "Voir les demandes de visite",
     "mySpace": "Mon espace vendeur",
     "note": "Les visiteurs voient ici le bouton « Demander une visite ». Votre numéro reste masqué jusqu’à ce que vous acceptiez une visite."
+  },
+  "Favorites": {
+    "kicker": "Mon compte",
+    "title": "Mes favoris",
+    "intro": "Les annonces que vous avez enregistrées. Elles restent ici même si le bien est loué ou vendu, pour garder une trace.",
+    "empty": "Vous n’avez encore enregistré aucune annonce. Touchez « Enregistrer » sur une annonce pour la retrouver ici.",
+    "browse": "Parcourir les annonces",
+    "remove": "Retirer",
+    "removeLabel": "Retirer « {title} » de mes favoris",
+    "count": "{count, plural, one {# annonce enregistrée} other {# annonces enregistrées}}"
   }
 }

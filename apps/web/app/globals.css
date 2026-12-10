@@ -5256,6 +5256,86 @@ a.pager-page:hover {
   display: flex;
   gap: 10px;
 }
+.save-button.is-saved {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+.save-button.is-saved svg {
+  fill: currentColor;
+}
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* Menu de partage (ordinateur ; sur téléphone, la feuille de partage du système). */
+.share {
+  position: relative;
+}
+.share-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 24px 50px -24px rgba(36, 16, 10, 0.45);
+}
+.share-menu > a,
+.share-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: 600 14px var(--sans);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.share-menu > a:hover,
+.share-menu > button:hover {
+  background: var(--cream-2);
+}
+.share-menu svg {
+  color: var(--clay);
+}
+/* Mes favoris : bouton pour retirer, posé sur la photo. */
+.favorites-count {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.favorite-item {
+  position: relative;
+}
+.favorite-remove {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  box-shadow: 0 4px 12px -4px rgba(36, 16, 10, 0.35);
+  cursor: pointer;
+}
+.favorite-remove:hover {
+  color: var(--clay);
+}
+.favorite-remove:disabled {
+  opacity: 0.6;
+}
 .gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -6389,8 +6469,20 @@ input:-webkit-autofill:focus {
   .listing-topbar {
     order: 2;
   }
+  .listing-topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+  }
   .listing-actions {
-    display: none;
+    flex: none;
+    gap: 8px;
+  }
+  .listing-actions .pill {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
   }
   .gallery {
     order: 1;

@@ -88,6 +88,9 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
               </Link>
             </>
           )}
+          <Link className="mobile-account-link" href="/mes-favoris">
+            {t("favorites")}
+          </Link>
           <Link className="mobile-account-link" href="/mon-compte/securite">
             {t("security")}
           </Link>
@@ -137,6 +140,9 @@ export function AccountLinks({ variant }: { variant: "header" | "mobile" }) {
             </Link>
           </>
         )}
+        <Link className="account-menu-link" href="/mes-favoris">
+          {t("favorites")}
+        </Link>
         <Link className="account-menu-link" href="/mon-compte/securite">
           {t("security")}
         </Link>
