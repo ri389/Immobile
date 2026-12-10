@@ -43,7 +43,7 @@ export function AuthShell({
           </ul>
         </div>
       </aside>
-      <main className="auth-main">
+      <main className="auth-main motif-houses">
         <div className="auth-mobile-brand">
           <Brand />
         </div>

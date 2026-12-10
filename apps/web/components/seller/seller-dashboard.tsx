@@ -103,7 +103,7 @@ function Dashboard({ profile, reload }: { profile: SellerProfile; reload: () => 
       {listings === null ? (
         <p className="seller-status">{t("loading")}</p>
       ) : sorted.length === 0 ? (
-        <div className="empty-state">
+        <div className="empty-state motif-houses">
           <EmptyPhoto image="/photos/maison-jardin.jpg" />
           <h2>{t("empty.title")}</h2>
           <p>{t("empty.text")}</p>

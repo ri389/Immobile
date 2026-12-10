@@ -43,7 +43,7 @@ export function MyVisits() {
   if (visits === null) return <p className="seller-status">…</p>;
   if (visits.length === 0) {
     return (
-      <div className="empty-state">
+      <div className="empty-state motif-houses">
         <EmptyPhoto image="/photos/salon.jpg" />
         <p>{t("empty")}</p>
         <Link className="btn btn-primary" href="/recherche">

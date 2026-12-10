@@ -114,7 +114,7 @@ export function ModerationReview({ listingId }: { listingId: string }) {
   }
   if (deleted) {
     return (
-      <div className="empty-state" role="status">
+      <div className="empty-state motif-houses" role="status">
         <span className="empty-icon">
           <CheckIcon size={24} />
         </span>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280" fill="none" stroke="#c9471d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Maison à pignon -->
+  <path d="M24 92V62l26-22 26 22v30z"/>
+  <path d="M43 92V74h14v18M30 66h8v8h-8z"/>
+  <path d="M60 46v-9h7v15"/>
+  <!-- Immeuble -->
+  <path d="M170 120V44h44v76z"/>
+  <path d="M180 56h8v8h-8zM196 56h8v8h-8zM180 74h8v8h-8zM196 74h8v8h-8zM180 92h8v8h-8zM196 92h8v8h-8zM188 120v-10h8v10"/>
+  <!-- Villa à toit plat et palmier -->
+  <path d="M96 236v-36h56v36M88 200h72M104 214h14v12h-14zM130 236v-22h12v22"/>
+  <path d="M176 236v-40M176 196c-6-8-16-10-24-6M176 196c6-8 16-10 24-6M176 196c-2-10 2-18 10-22M176 196c2-10-2-18-10-22"/>
+  <!-- Case à toit en pointe -->
+  <path d="M232 250v-22h30v22M226 230l21-18 21 18M242 250v-10h10v10"/>
+  <!-- Petit toit isolé -->
+  <path d="M8 196l18-14 18 14M14 192v16h24v-16"/>
+  <!-- Clé -->
+  <circle cx="106" cy="138" r="7"/>
+  <path d="M113 138h22M127 138v6M133 138v5"/>
+</svg>

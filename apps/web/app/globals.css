@@ -4896,6 +4896,43 @@ a.admin-nav-link:hover {
   border: 1px dashed var(--line-2);
   border-radius: 20px;
 }
+/* ---------- Motif de maisons au trait, très discret et lentement animé ----------
+   Seulement sur les zones crème sans photo : connexion, inscription, états vides. */
+.motif-houses {
+  position: relative;
+  isolation: isolate;
+}
+.motif-houses::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/motifs/maisons.svg") 0 0 / 280px 280px repeat;
+  opacity: 0.08;
+  /* Plus présent sur les bords, effacé au centre pour laisser le contenu lisible. */
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 35%, #000 100%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 35%, #000 100%);
+  animation: motif-drift 120s linear infinite;
+}
+@keyframes motif-drift {
+  to {
+    background-position: 280px -280px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motif-houses::before {
+    animation: none;
+  }
+}
+.empty-state.motif-houses {
+  overflow: hidden;
+}
+.empty-state.motif-houses::before {
+  opacity: 0.1;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 30%, #000 90%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 30%, #000 90%);
+}
 .empty-state h2 {
   font-family: var(--serif);
   font-size: 24px;

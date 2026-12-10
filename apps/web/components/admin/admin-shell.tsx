@@ -74,7 +74,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (!session.user.roles.some((role) => MODERATION_ROLES.includes(role))) {
     return (
       <div className="admin-gate">
-        <div className="empty-state" role="alert">
+        <div className="empty-state motif-houses" role="alert">
           <span className="empty-icon">
             <LockIcon size={24} />
           </span>
