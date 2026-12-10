@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { parseEnv } from "../config/env";
 import { MailService } from "./mail.service";
 import type { MailTransport } from "./mail.types";
-import { escapeHtml } from "./templates/layout";
 
 const env = parseEnv({ DATABASE_URL: "postgres://x", WEB_ORIGIN: "https://immobile.bj" });
 
@@ -41,13 +40,13 @@ describe("MailService.sendVerifyEmail", () => {
     expect(message.text).toContain("https://immobile.bj/en/inscription/verification?token=t");
   });
 
-  it("échappe le nom affiché dans la version HTML", async () => {
+  it("ne reprend pas le nom saisi (l'e-mail part vers une adresse non encore vérifiée)", async () => {
     const { send, service } = setup();
-    const name = '<img src=x onerror="alert(1)">';
+    const name = 'Gagnez 1 000 000 FCFA sur http://arnaque.example <img src=x onerror="alert(1)">';
     await service.sendVerifyEmail({ to: { email: "a@b.co" }, displayName: name, locale: "fr", token: "t" });
 
     const [message] = send.mock.calls[0]!;
-    expect(message.html).not.toContain(name);
-    expect(message.html).toContain(escapeHtml(name));
+    expect(message.html).not.toContain("arnaque");
+    expect(message.text).not.toContain("arnaque");
   });
 });

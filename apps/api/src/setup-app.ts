@@ -8,6 +8,8 @@ import type { Env } from "./config/env";
 /** Configuration commune à l'exécution réelle et aux tests de bout en bout. */
 export function setupApp(app: INestApplication, env: Env) {
   app.setGlobalPrefix("api/v1");
+  // Derrière un proxy, l'adresse du visiteur vient de X-Forwarded-For (limites de débit, vues uniques).
+  if (env.TRUST_PROXY > 0) app.getHttpAdapter().getInstance().set("trust proxy", env.TRUST_PROXY);
   app.use(
     helmet({
       contentSecurityPolicy: {

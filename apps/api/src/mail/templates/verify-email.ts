@@ -9,12 +9,12 @@ export interface VerifyEmailData {
 }
 
 const COPY: Record<Locale, (data: VerifyEmailData) => Omit<LayoutContent, "locale"> & { subject: string }> = {
-  fr: ({ displayName, link, ttlHours }) => ({
+  fr: ({ link, ttlHours }) => ({
     subject: "Confirmez votre adresse e-mail",
     preheader: "Un clic pour activer votre compte Immobile.",
     heading: "Confirmez votre adresse e-mail",
     paragraphs: [
-      `Bonjour ${displayName},`,
+      "Bonjour,",
       "Bienvenue sur Immobile. Pour activer votre compte, confirmez votre adresse e-mail en cliquant sur le bouton ci-dessous.",
     ],
     button: { label: "Confirmer mon adresse", url: link },
@@ -24,12 +24,12 @@ const COPY: Record<Locale, (data: VerifyEmailData) => Omit<LayoutContent, "local
     ],
     linkHint: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
   }),
-  en: ({ displayName, link, ttlHours }) => ({
+  en: ({ link, ttlHours }) => ({
     subject: "Confirm your email address",
     preheader: "One click to activate your Immobile account.",
     heading: "Confirm your email address",
     paragraphs: [
-      `Hello ${displayName},`,
+      "Hello,",
       "Welcome to Immobile. To activate your account, confirm your email address by clicking the button below.",
     ],
     button: { label: "Confirm my address", url: link },

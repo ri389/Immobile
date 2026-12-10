@@ -13,7 +13,13 @@ export const envSchema = z
     DATABASE_URL: z
       .string()
       .regex(/^postgres(ql)?:\/\//, "DATABASE_URL doit être une URL PostgreSQL."),
-    SWAGGER_ENABLED: booleanFromString.default(true),
+    /** Documentation OpenAPI à /api/docs : active par défaut, sauf en production. */
+    SWAGGER_ENABLED: booleanFromString.optional(),
+    /**
+     * Nombre de proxys de confiance devant l'API (hébergeur, Nginx, Cloudflare…).
+     * Sans lui, toutes les requêtes semblent venir du proxy : limites de débit et comptage des vues faussés.
+     */
+    TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
     THROTTLE_LIMIT: z.coerce.number().int().positive().default(120),
     THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
     /** Adresse publique de l'API, pour les liens signés vers les fichiers privés. */
@@ -54,7 +60,13 @@ export const envSchema = z
   .refine((env) => env.NODE_ENV !== "production" || env.AUTH_SECRET, {
     path: ["AUTH_SECRET"],
     message: "obligatoire en production (32 caractères minimum).",
-  });
+  })
+  // En production, la console afficherait les liens de connexion dans les journaux au lieu de les envoyer.
+  .refine((env) => env.NODE_ENV !== "production" || env.MAIL_TRANSPORT === "brevo", {
+    path: ["MAIL_TRANSPORT"],
+    message: "doit valoir « brevo » en production.",
+  })
+  .transform((env) => ({ ...env, SWAGGER_ENABLED: env.SWAGGER_ENABLED ?? env.NODE_ENV !== "production" }));
 
 /** Secret de développement : ne protège rien, il évite seulement d'en configurer un en local. */
 export const DEV_AUTH_SECRET = "immobile-dev-secret-ne-pas-utiliser-en-production";

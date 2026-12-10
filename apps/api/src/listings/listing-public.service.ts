@@ -45,7 +45,6 @@ export class ListingPublicService {
       .select({
         id: users.id,
         displayName: profiles.displayName,
-        email: users.email,
         sellerType: sellerProfiles.sellerType,
         businessName: sellerProfiles.businessName,
         verificationLevel: sellerProfiles.verificationLevel,
@@ -57,7 +56,8 @@ export class ListingPublicService {
       .where(eq(sellerProfiles.userId, sellerId));
     return {
       id: seller!.id,
-      displayName: seller!.displayName ?? seller!.email.split("@")[0]!,
+      // Jamais le début de l'adresse e-mail : elle reste privée.
+      displayName: seller!.displayName ?? seller!.businessName ?? "Vendeur",
       sellerType: seller!.sellerType as SellerType,
       businessName: seller!.businessName,
       verificationLevel: seller!.verificationLevel as VerificationLevel,

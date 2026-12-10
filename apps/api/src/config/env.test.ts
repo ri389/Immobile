@@ -32,4 +32,11 @@ describe("parseEnv", () => {
       /BREVO_API_KEY/,
     );
   });
+
+  it("désactive la documentation et exige Brevo en production", () => {
+    const base = { DATABASE_URL: "postgresql://x", NODE_ENV: "production", AUTH_SECRET: "x".repeat(32) };
+    expect(() => parseEnv(base)).toThrow(/MAIL_TRANSPORT/);
+    const env = parseEnv({ ...base, MAIL_TRANSPORT: "brevo", BREVO_API_KEY: "cle", TRUST_PROXY: "1" });
+    expect(env).toMatchObject({ SWAGGER_ENABLED: false, TRUST_PROXY: 1 });
+  });
 });

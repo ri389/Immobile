@@ -24,27 +24,27 @@ export function contactReceivedTemplate(data: ContactMailData) {
 }
 
 const ACK: Record<Locale, (data: ContactMailData) => Omit<LayoutContent, "locale"> & { subject: string }> = {
-  fr: ({ name, topic, message, link }) => ({
+  fr: ({ topic, link }) => ({
     subject: "Nous avons bien reçu votre message",
     preheader: "L'équipe Immobile vous répond sous deux jours ouvrés.",
     heading: "Merci pour votre message",
     paragraphs: [
-      `Bonjour ${name},`,
+      "Bonjour,",
       `Nous avons bien reçu votre message (« ${topic} »). L'équipe Immobile vous répond par e-mail sous deux jours ouvrés.`,
-      `Votre message : « ${message} »`,
+      "Si vous n'êtes pas à l'origine de ce message, ignorez simplement cet e-mail.",
     ],
     button: { label: "Retour sur Immobile", url: link },
     notes: ["Immobile ne vous demandera jamais de mot de passe ni de paiement par téléphone, SMS ou WhatsApp."],
     linkHint: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
   }),
-  en: ({ name, topic, message, link }) => ({
+  en: ({ topic, link }) => ({
     subject: "We have received your message",
     preheader: "The Immobile team replies within two working days.",
     heading: "Thank you for your message",
     paragraphs: [
-      `Hello ${name},`,
+      "Hello,",
       `We have received your message (“${topic}”). The Immobile team will reply by email within two working days.`,
-      `Your message: “${message}”`,
+      "If you did not send this message, simply ignore this email.",
     ],
     button: { label: "Back to Immobile", url: link },
     notes: ["Immobile will never ask for your password or a payment by phone, SMS or WhatsApp."],
@@ -52,7 +52,10 @@ const ACK: Record<Locale, (data: ContactMailData) => Omit<LayoutContent, "locale
   }),
 };
 
-/** Accusé de réception envoyé à l'auteur, dans sa langue. */
+/**
+ * Accusé de réception envoyé à l'auteur, dans sa langue. Il ne reprend ni le nom ni le message saisis :
+ * sinon n'importe qui pourrait faire envoyer son propre texte, signé Immobile, à une adresse de son choix.
+ */
 export function contactAckTemplate(data: ContactMailData & { locale: Locale }) {
   const { subject, ...rest } = ACK[data.locale](data);
   const content: LayoutContent = { locale: data.locale, ...rest };
