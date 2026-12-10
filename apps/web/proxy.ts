@@ -22,11 +22,10 @@ export default async function proxy(request: NextRequest) {
 
   const token = await testerToken(password);
   const path = request.nextUrl.pathname;
-  if (
-    request.cookies.get(TESTER_COOKIE)?.value === token ||
-    path === "/manifest.webmanifest"
-  )
-    return route(request);
+  // Fichiers publics du site (photos d'illustration, icônes, carte, manifeste) : libres. L'optimiseur
+  // d'images de Next les redemande en interne sans identifiants, ils doivent donc rester accessibles.
+  // Les photos des annonces (/media) et l'API restent protégées.
+  if (request.cookies.get(TESTER_COOKIE)?.value === token || isPublicFile(path)) return route(request);
 
   if (hasSitePassword(request, password)) {
     // Mot de passe saisi : un témoin le remplace ensuite pendant 30 jours.
@@ -65,6 +64,10 @@ function route(request: NextRequest): NextResponse {
     return NextResponse.redirect(new URL(`/${home[1]}/recherche`, request.url));
   }
   return intl(request);
+}
+
+function isPublicFile(path: string): boolean {
+  return !path.startsWith("/api/") && !path.startsWith("/media/") && /\.[^/]+$/.test(path);
 }
 
 function isAsset(path: string): boolean {
