@@ -1206,7 +1206,18 @@
       "noSellerPhone": "{name} n’a pas encore renseigné de téléphone : rendez-vous au repère indiqué, à l’heure convenue.",
       "refusal": "Motif : {reason}",
       "safety": "Ne versez aucune somme avant la visite et la vérification des documents. Venez accompagné et privilégiez la journée.",
-      "waiting": "En attente de la réponse de {name} (jusqu’au {date})."
+      "waiting": "En attente de la réponse de {name} (jusqu’au {date}).",
+      "cancelledByMe": "Vous avez annulé : {reason}.",
+      "cancelledBySeller": "{name} a annulé : {reason}."
+    },
+    "cancelForm": {
+      "title": "Pourquoi annulez-vous ?",
+      "note": "Précision (facultatif)",
+      "noteRequired": "Précisez le motif",
+      "notePlaceholder": "Quelques mots pour l’autre partie…",
+      "hint": "Le motif sera transmis à {name} par e-mail.",
+      "back": "Retour",
+      "confirm": "Confirmer l’annulation"
     }
   },
   "ListingOwner": {

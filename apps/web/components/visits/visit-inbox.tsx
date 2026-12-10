@@ -7,9 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { visitsApi } from "@/lib/visits-api";
 import { CalendarIcon, CheckIcon, PhoneIcon } from "../icons";
 import { ListingImage } from "../listing-image";
+import { CancelVisitForm } from "./cancel-visit-form";
 import { SlotPicker } from "./slot-picker";
 
-type Mode = { id: string; kind: "propose" | "refuse" } | { id: string; kind: "conflict"; slotId: string } | null;
+type Mode = { id: string; kind: "propose" | "refuse" | "cancel" } | { id: string; kind: "conflict"; slotId: string } | null;
 
 export function useVisitFormat() {
   const locale = useLocale() as Locale;
@@ -19,11 +20,25 @@ export function useVisitFormat() {
     slot: (iso: string) => {
       const date = new Date(iso);
       return t("at", {
-        date: new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short", timeZone: DISPLAY_TIME_ZONE }).format(date),
-        time: new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit", timeZone: DISPLAY_TIME_ZONE }).format(date),
+        date: new Intl.DateTimeFormat(lang, {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          timeZone: DISPLAY_TIME_ZONE,
+        }).format(date),
+        time: new Intl.DateTimeFormat(lang, {
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: DISPLAY_TIME_ZONE,
+        }).format(date),
       });
     },
-    date: (iso: string) => new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short", timeZone: DISPLAY_TIME_ZONE }).format(new Date(iso)),
+    date: (iso: string) =>
+      new Intl.DateTimeFormat(lang, {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: DISPLAY_TIME_ZONE,
+      }).format(new Date(iso)),
     relative: (iso: string) => {
       const minutes = Math.round((new Date(iso).getTime() - Date.now()) / 60_000);
       const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
@@ -50,7 +65,11 @@ export function VisitInbox() {
   const [slots, setSlots] = useState<string[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
-  const [notice, setNotice] = useState<{ id: string; kind: "ok" | "error"; text: string } | null>(null);
+  const [notice, setNotice] = useState<{
+    id: string;
+    kind: "ok" | "error";
+    text: string;
+  } | null>(null);
   const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -265,10 +284,19 @@ export function VisitInbox() {
                   </span>
                   {notice?.id === visit.id ? (
                     <span className="visit-upcoming-note">{notice.text}</span>
-                  ) : (
-                    <button type="button" className="link-button visit-refuse" disabled={busy === visit.id} onClick={() => run(visit.id, () => visitsApi.cancel(visit.id), "cancelled")}>
+                  ) : mode?.id === visit.id && mode.kind === "cancel" ? null : (
+                    <button type="button" className="link-button visit-refuse" onClick={() => open({ id: visit.id, kind: "cancel" })}>
                       {t("cancel")}
                     </button>
+                  )}
+                  {mode?.id === visit.id && mode.kind === "cancel" && (
+                    <CancelVisitForm
+                      role="seller"
+                      counterpart={visit.counterpart.displayName}
+                      busy={busy === visit.id}
+                      onBack={() => setMode(null)}
+                      onConfirm={(reason, note) => run(visit.id, () => visitsApi.cancel(visit.id, reason, note), "cancelled")}
+                    />
                   )}
                 </li>
               );

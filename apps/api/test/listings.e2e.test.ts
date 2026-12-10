@@ -432,6 +432,27 @@ describe("Annonces (e2e)", () => {
       return date.toISOString();
     };
 
+    it("l'annulation exige un motif de la liste, adapté au rôle, et le transmet à l'autre partie", async () => {
+      const seller = await createSeller();
+      const id = await publish(seller, 0.18);
+      const client = await createUser();
+      const created = await api().post(`/api/v1/listings/${id}/visits`).set("Cookie", client.cookie).send({ slots: [inDays(2)] }).expect(201);
+      const cancel = (cookie: string, body: object) => api().post(`/api/v1/visits/${created.body.id}/cancel`).set("Cookie", cookie).send(body);
+
+      await cancel(client.cookie, {}).expect(400);
+      await cancel(client.cookie, { reason: "other" }).expect(400);
+      await cancel(client.cookie, { reason: "no_longer_available" }).expect(422);
+
+      send.mockClear();
+      const done = await cancel(client.cookie, { reason: "found_elsewhere", note: "Merci quand même." }).expect(200);
+      expect(done.body).toMatchObject({ status: "cancelled", cancellation: { by: "client", reason: "found_elsewhere", note: "Merci quand même." } });
+      const [mail] = mailsTagged("visit-cancelled");
+      expect(mail?.text).toContain("J’ai trouvé un autre bien");
+      expect(mail?.text).toContain("Merci quand même.");
+      const received = await api().get("/api/v1/seller/visits").set("Cookie", seller.cookie).expect(200);
+      expect(received.body[0].cancellation).toMatchObject({ by: "client", reason: "found_elsewhere" });
+    }, 20_000);
+
     it("le vendeur reçoit la demande, accepte en un clic, le client voit l'adresse", async () => {
       const seller = await createSeller();
       const id = await publish(seller, 0.14);

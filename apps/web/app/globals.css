@@ -1316,6 +1316,57 @@ img {
   border-color: var(--clay);
   box-shadow: 0 0 0 3px rgba(201, 71, 29, 0.15);
 }
+/* Annulation d'une visite : motifs en liste, précision, confirmation. */
+.cancel-visit {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-2);
+}
+.cancel-reasons {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 6px;
+}
+.cancel-reasons legend {
+  margin-bottom: 8px;
+}
+.cancel-reason {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.cancel-reason:hover {
+  border-color: var(--clay);
+}
+.cancel-reason.is-selected {
+  border-color: var(--clay);
+  background: #fdf1ea;
+}
+.cancel-reason input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--clay);
+}
+.cancel-visit-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
 .visit-card-top {
   display: flex;
   gap: 14px;

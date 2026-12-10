@@ -16,8 +16,17 @@ const HINT = {
 
 /** Créneau lisible, à l'heure du Bénin : « mardi 9 décembre à 10:00 ». */
 export function formatSlot(iso: Date, locale: Locale): string {
-  const day = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: DISPLAY_TIME_ZONE }).format(iso);
-  const time = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: DISPLAY_TIME_ZONE }).format(iso);
+  const day = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: DISPLAY_TIME_ZONE,
+  }).format(iso);
+  const time = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: DISPLAY_TIME_ZONE,
+  }).format(iso);
   return locale === "en" ? `${day} at ${time}` : `${day} à ${time}`;
 }
 
@@ -74,7 +83,12 @@ const ACCEPTED: Copy<VisitMailData & { landmark: string }> = {
     subject: `Visite confirmée : ${slots[0]}`,
     preheader: `${other} a accepté votre visite de « ${title} ».`,
     heading: "Votre visite est confirmée",
-    paragraphs: [`Bonjour ${displayName},`, `${other} a accepté votre visite de « ${title} » le ${slots[0]}.`, `Repère : ${landmark}`, "L'adresse exacte et les coordonnées sont dans votre espace."],
+    paragraphs: [
+      `Bonjour ${displayName},`,
+      `${other} a accepté votre visite de « ${title} » le ${slots[0]}.`,
+      `Repère : ${landmark}`,
+      "L'adresse exacte et les coordonnées sont dans votre espace.",
+    ],
     button: { label: "Voir l'adresse et les coordonnées", url: link },
     notes: [SAFETY.fr],
     linkHint: HINT.fr,
@@ -83,7 +97,12 @@ const ACCEPTED: Copy<VisitMailData & { landmark: string }> = {
     subject: `Visit confirmed: ${slots[0]}`,
     preheader: `${other} accepted your visit to “${title}”.`,
     heading: "Your visit is confirmed",
-    paragraphs: [`Hello ${displayName},`, `${other} accepted your visit to “${title}” on ${slots[0]}.`, `Landmark: ${landmark}`, "The exact address and contact details are in your space."],
+    paragraphs: [
+      `Hello ${displayName},`,
+      `${other} accepted your visit to “${title}” on ${slots[0]}.`,
+      `Landmark: ${landmark}`,
+      "The exact address and contact details are in your space.",
+    ],
     button: { label: "See the address and contact details", url: link },
     notes: [SAFETY.en],
     linkHint: HINT.en,
@@ -163,21 +182,21 @@ const REFUSED: Copy<VisitMailData & { reason: string }> = {
   }),
 };
 
-const CANCELLED: Copy<VisitMailData> = {
-  fr: ({ displayName, title, link, other }) => ({
+const CANCELLED: Copy<VisitMailData & { reason: string; note: string | null }> = {
+  fr: ({ displayName, title, link, other, reason, note }) => ({
     subject: `Visite annulée : ${title}`,
-    preheader: `${other} a annulé la visite.`,
+    preheader: `${other} a annulé la visite. Motif : ${reason}.`,
     heading: "Visite annulée",
-    paragraphs: [`Bonjour ${displayName},`, `${other} a annulé la visite de « ${title} ».`],
+    paragraphs: [`Bonjour ${displayName},`, `${other} a annulé la visite de « ${title} ».`, `Motif : ${reason}`, ...(note ? [`Précision : « ${note} »`] : [])],
     button: { label: "Voir mes visites", url: link },
     notes: [],
     linkHint: HINT.fr,
   }),
-  en: ({ displayName, title, link, other }) => ({
+  en: ({ displayName, title, link, other, reason, note }) => ({
     subject: `Visit cancelled: ${title}`,
-    preheader: `${other} cancelled the visit.`,
+    preheader: `${other} cancelled the visit. Reason: ${reason}.`,
     heading: "Visit cancelled",
-    paragraphs: [`Hello ${displayName},`, `${other} cancelled the visit to “${title}”.`],
+    paragraphs: [`Hello ${displayName},`, `${other} cancelled the visit to “${title}”.`, `Reason: ${reason}`, ...(note ? [`Details: “${note}”`] : [])],
     button: { label: "See my visits", url: link },
     notes: [],
     linkHint: HINT.en,
@@ -189,4 +208,4 @@ export const visitAcceptedTemplate = (data: VisitMailData & { landmark: string }
 export const visitConfirmedByClientTemplate = (data: VisitMailData) => render(CONFIRMED_BY_CLIENT, data);
 export const visitRescheduledTemplate = (data: VisitMailData & { message: string | null }) => render(RESCHEDULED, data);
 export const visitRefusedTemplate = (data: VisitMailData & { reason: string }) => render(REFUSED, data);
-export const visitCancelledTemplate = (data: VisitMailData) => render(CANCELLED, data);
+export const visitCancelledTemplate = (data: VisitMailData & { reason: string; note: string | null }) => render(CANCELLED, data);

@@ -1,6 +1,10 @@
 import { HttpStatus, Inject, Injectable, Logger } from "@nestjs/common";
 import {
   isVisitSlotInWindow,
+  VISIT_CANCEL_REASON_LABELS,
+  VISIT_CANCEL_REASONS,
+  type CancelVisitInput,
+  type VisitCancelReason,
   type CreateVisitInput,
   type Locale,
   type VisitRequestDto,
@@ -17,7 +21,12 @@ import { formatSlot } from "../mail/templates/visit";
 
 type RequestRow = typeof visitRequests.$inferSelect;
 type SlotRow = typeof visitSlots.$inferSelect;
-type Person = { email: string; locale: Locale; displayName: string; phone: string | null };
+type Person = {
+  email: string;
+  locale: Locale;
+  displayName: string;
+  phone: string | null;
+};
 
 /** Statuts où la demande attend encore quelque chose (une seule par annonce et par client). */
 const OPEN_STATUSES = ["requested", "reschedule_proposed"] as const;
@@ -47,12 +56,22 @@ export class VisitsService {
 
   private async person(userId: string): Promise<Person> {
     const [row] = await this.db
-      .select({ email: users.email, locale: users.locale, displayName: profiles.displayName, phone: profiles.phoneE164 })
+      .select({
+        email: users.email,
+        locale: users.locale,
+        displayName: profiles.displayName,
+        phone: profiles.phoneE164,
+      })
       .from(users)
       .leftJoin(profiles, eq(profiles.userId, users.id))
       .where(eq(users.id, userId));
     if (!row) throw apiError(HttpStatus.NOT_FOUND, "user_not_found", "Utilisateur introuvable.");
-    return { email: row.email, locale: row.locale, displayName: row.displayName ?? row.email.split("@")[0]!, phone: row.phone };
+    return {
+      email: row.email,
+      locale: row.locale,
+      displayName: row.displayName ?? row.email.split("@")[0]!,
+      phone: row.phone,
+    };
   }
 
   private async slotsOf(requestIds: string[]): Promise<Map<string, SlotRow[]>> {
@@ -87,15 +106,30 @@ export class VisitsService {
           counterpart: { displayName: other.displayName, phone },
           message: row.message,
           sharePhone: row.sharePhone,
-          slots: (slots.get(row.id) ?? []).map((slot) => ({ id: slot.id, startsAt: slot.startsAt.toISOString(), proposedBy: slot.proposedBy })),
+          slots: (slots.get(row.id) ?? []).map((slot) => ({
+            id: slot.id,
+            startsAt: slot.startsAt.toISOString(),
+            proposedBy: slot.proposedBy,
+          })),
           acceptedSlotId: row.acceptedSlotId,
           refusalReason: row.refusalReason,
+          cancellation:
+            row.status === "cancelled" && row.cancelledBy && row.cancelReason
+              ? {
+                  by: row.cancelledBy as "client" | "seller",
+                  reason: row.cancelReason as VisitCancelReason,
+                  note: row.cancelNote,
+                }
+              : null,
           createdAt: row.createdAt.toISOString(),
           respondedAt: row.respondedAt?.toISOString() ?? null,
           expiresAt: row.expiresAt.toISOString(),
           address:
             accepted && listing
-              ? { landmark: listing.landmark ?? "", location: (listing.location as { lat: number; lng: number } | null) ?? null }
+              ? {
+                  landmark: listing.landmark ?? "",
+                  location: (listing.location as { lat: number; lng: number } | null) ?? null,
+                }
               : null,
         } satisfies VisitRequestDto;
       }),
@@ -168,7 +202,13 @@ export class VisitsService {
             expiresAt: new Date(Date.now() + hours * HOUR_MS),
           })
           .returning({ id: visitRequests.id });
-        await tx.insert(visitSlots).values(dates.map((startsAt) => ({ requestId: request!.id, startsAt, proposedBy: "client" as const })));
+        await tx.insert(visitSlots).values(
+          dates.map((startsAt) => ({
+            requestId: request!.id,
+            startsAt,
+            proposedBy: "client" as const,
+          })),
+        );
         return request!.id;
       });
     } catch (error) {
@@ -189,7 +229,9 @@ export class VisitsService {
         slots: dates.map((date) => formatSlot(date, seller.locale)),
         message: input.message || null,
         hours,
-        link: this.mail.siteLink(seller.locale, "/vendeur", { visite: requestId }),
+        link: this.mail.siteLink(seller.locale, "/vendeur", {
+          visite: requestId,
+        }),
       }),
       "nouvelle demande de visite",
     );
@@ -219,7 +261,10 @@ export class VisitsService {
       })
       .from(visitRequests)
       .where(or(eq(visitRequests.sellerId, userId), eq(visitRequests.clientId, userId)));
-    return { sellerPending: row?.sellerPending ?? 0, clientToAnswer: row?.clientToAnswer ?? 0 };
+    return {
+      sellerPending: row?.sellerPending ?? 0,
+      clientToAnswer: row?.clientToAnswer ?? 0,
+    };
   }
 
   /** Accepter un créneau : le vendeur (créneau du client) ou le client (créneau proposé par le vendeur). */
@@ -229,8 +274,16 @@ export class VisitsService {
     this.assert(asSeller || row.clientId === userId, "visit_not_found", "Demande de visite introuvable.", HttpStatus.NOT_FOUND);
     const expected = asSeller ? "requested" : "reschedule_proposed";
     this.assert(row.status === expected, "invalid_transition", "Cette demande n'attend plus votre réponse.");
-    const [slot] = await this.db.select().from(visitSlots).where(and(eq(visitSlots.id, slotId), eq(visitSlots.requestId, id)));
-    this.assert(Boolean(slot) && slot!.proposedBy === (asSeller ? "client" : "seller"), "invalid_slot", "Ce créneau ne fait pas partie de la demande.", HttpStatus.BAD_REQUEST);
+    const [slot] = await this.db
+      .select()
+      .from(visitSlots)
+      .where(and(eq(visitSlots.id, slotId), eq(visitSlots.requestId, id)));
+    this.assert(
+      Boolean(slot) && slot!.proposedBy === (asSeller ? "client" : "seller"),
+      "invalid_slot",
+      "Ce créneau ne fait pas partie de la demande.",
+      HttpStatus.BAD_REQUEST,
+    );
     this.assert(slot!.startsAt > new Date(), "invalid_slot", "Ce créneau est déjà passé.", HttpStatus.BAD_REQUEST);
 
     // RG-VIS-04 : pas deux visites acceptées au même moment pour le vendeur, sauf confirmation explicite.
@@ -239,12 +292,26 @@ export class VisitsService {
         .select({ id: visitRequests.id })
         .from(visitRequests)
         .innerJoin(visitSlots, eq(visitSlots.id, visitRequests.acceptedSlotId))
-        .where(and(eq(visitRequests.sellerId, row.sellerId), eq(visitRequests.status, "accepted"), ne(visitRequests.id, id), eq(visitSlots.startsAt, slot!.startsAt)))
+        .where(
+          and(
+            eq(visitRequests.sellerId, row.sellerId),
+            eq(visitRequests.status, "accepted"),
+            ne(visitRequests.id, id),
+            eq(visitSlots.startsAt, slot!.startsAt),
+          ),
+        )
         .limit(1);
       if (clash) throw apiError(HttpStatus.CONFLICT, "slot_conflict", "Une autre visite est déjà prévue à ce moment.");
     }
 
-    await this.db.update(visitRequests).set({ status: "accepted", acceptedSlotId: slotId, respondedAt: new Date() }).where(eq(visitRequests.id, id));
+    await this.db
+      .update(visitRequests)
+      .set({
+        status: "accepted",
+        acceptedSlotId: slotId,
+        respondedAt: new Date(),
+      })
+      .where(eq(visitRequests.id, id));
     const listing = await this.listingOf(row);
     const [seller, client] = await Promise.all([this.person(row.sellerId), this.person(row.clientId)]);
     if (asSeller) {
@@ -257,7 +324,9 @@ export class VisitsService {
           other: seller.displayName,
           slots: [formatSlot(slot!.startsAt, client.locale)],
           landmark: listing.landmark ?? "",
-          link: this.mail.siteLink(client.locale, "/mes-visites", { visite: id }),
+          link: this.mail.siteLink(client.locale, "/mes-visites", {
+            visite: id,
+          }),
         }),
         "visite acceptée",
       );
@@ -286,10 +355,20 @@ export class VisitsService {
     const dates = this.checkSlots(slots);
     const hours = await this.settings.get("visit.responseTimeoutHours");
     await this.db.transaction(async (tx) => {
-      await tx.insert(visitSlots).values(dates.map((startsAt) => ({ requestId: id, startsAt, proposedBy: "seller" as const })));
+      await tx.insert(visitSlots).values(
+        dates.map((startsAt) => ({
+          requestId: id,
+          startsAt,
+          proposedBy: "seller" as const,
+        })),
+      );
       await tx
         .update(visitRequests)
-        .set({ status: "reschedule_proposed", respondedAt: new Date(), expiresAt: new Date(Date.now() + hours * HOUR_MS) })
+        .set({
+          status: "reschedule_proposed",
+          respondedAt: new Date(),
+          expiresAt: new Date(Date.now() + hours * HOUR_MS),
+        })
         .where(eq(visitRequests.id, id));
     });
     const listing = await this.listingOf(row);
@@ -314,7 +393,14 @@ export class VisitsService {
     const row = await this.find(id);
     this.assert(row.sellerId === sellerId, "visit_not_found", "Demande de visite introuvable.", HttpStatus.NOT_FOUND);
     this.assert(row.status === "requested", "invalid_transition", "Cette demande n'attend plus votre réponse.");
-    await this.db.update(visitRequests).set({ status: "refused", refusalReason: reason, respondedAt: new Date() }).where(eq(visitRequests.id, id));
+    await this.db
+      .update(visitRequests)
+      .set({
+        status: "refused",
+        refusalReason: reason,
+        respondedAt: new Date(),
+      })
+      .where(eq(visitRequests.id, id));
     const listing = await this.listingOf(row);
     const [seller, client] = await Promise.all([this.person(row.sellerId), this.person(row.clientId)]);
     await this.notify(
@@ -326,7 +412,9 @@ export class VisitsService {
         other: seller.displayName,
         slots: [],
         reason,
-        link: this.mail.siteLink(client.locale, "/recherche", { transaction: listing.transaction }),
+        link: this.mail.siteLink(client.locale, "/recherche", {
+          transaction: listing.transaction,
+        }),
       }),
       "visite refusée",
     );
@@ -334,12 +422,28 @@ export class VisitsService {
   }
 
   /** Annulation par l'une ou l'autre partie, tant que la visite n'a pas eu lieu. */
-  async cancel(userId: string, id: string) {
+  async cancel(userId: string, id: string, { reason, note }: CancelVisitInput) {
     const row = await this.find(id);
     const asSeller = row.sellerId === userId;
     this.assert(asSeller || row.clientId === userId, "visit_not_found", "Demande de visite introuvable.", HttpStatus.NOT_FOUND);
     this.assert(["requested", "reschedule_proposed", "accepted"].includes(row.status), "invalid_transition", "Cette visite ne peut plus être annulée.");
-    await this.db.update(visitRequests).set({ status: "cancelled", respondedAt: new Date() }).where(eq(visitRequests.id, id));
+    const role = asSeller ? "seller" : "client";
+    this.assert(
+      (VISIT_CANCEL_REASONS[role] as readonly string[]).includes(reason),
+      "invalid_cancel_reason",
+      "Ce motif d'annulation n'est pas proposé pour votre rôle.",
+      HttpStatus.UNPROCESSABLE_ENTITY,
+    );
+    await this.db
+      .update(visitRequests)
+      .set({
+        status: "cancelled",
+        cancelledBy: role,
+        cancelReason: reason,
+        cancelNote: note || null,
+        respondedAt: new Date(),
+      })
+      .where(eq(visitRequests.id, id));
     const listing = await this.listingOf(row);
     const [me, other] = await Promise.all([this.person(userId), this.person(asSeller ? row.clientId : row.sellerId)]);
     await this.notify(
@@ -350,6 +454,8 @@ export class VisitsService {
         title: listing.title,
         other: me.displayName,
         slots: [],
+        reason: VISIT_CANCEL_REASON_LABELS[reason][other.locale],
+        note: note || null,
         link: this.mail.siteLink(other.locale, asSeller ? "/mes-visites" : "/vendeur"),
       }),
       "visite annulée",

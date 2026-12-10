@@ -3,7 +3,13 @@ import type { Locale } from "@immobile/shared";
 import { ENV, type Env } from "../config/env";
 import { MAIL_TRANSPORT, type MailAddress, type MailTransport, type SentMail } from "./mail.types";
 import { accountLockedTemplate } from "./templates/account-locked";
-import { listingApprovedTemplate, listingRefusedTemplate, listingReminderTemplate, listingRemovedTemplate, listingSuspendedTemplate } from "./templates/listing";
+import {
+  listingApprovedTemplate,
+  listingRefusedTemplate,
+  listingReminderTemplate,
+  listingRemovedTemplate,
+  listingSuspendedTemplate,
+} from "./templates/listing";
 import { passwordChangedTemplate, resetPasswordTemplate } from "./templates/password";
 import { verifyEmailTemplate } from "./templates/verify-email";
 import {
@@ -81,7 +87,9 @@ export class MailService {
     const content = verifyEmailTemplate({
       locale: mail.locale,
       displayName: mail.displayName,
-      link: this.siteLink(mail.locale, "/inscription/verification", { token: mail.token }),
+      link: this.siteLink(mail.locale, "/inscription/verification", {
+        token: mail.token,
+      }),
       ttlHours: this.env.EMAIL_VERIFY_TTL_HOURS,
     });
     const sent = await this.transport.send({ to: mail.to, ...content, tags: ["signup"] }, this.from);
@@ -93,7 +101,9 @@ export class MailService {
     const content = resetPasswordTemplate({
       locale: mail.locale,
       displayName: mail.displayName,
-      link: this.siteLink(mail.locale, "/mot-de-passe-oublie/nouveau", { token: mail.token }),
+      link: this.siteLink(mail.locale, "/mot-de-passe-oublie/nouveau", {
+        token: mail.token,
+      }),
       ttlMinutes: this.env.RESET_PASSWORD_TTL_MINUTES,
     });
     const sent = await this.transport.send({ to: mail.to, ...content, tags: ["password-reset"] }, this.from);
@@ -108,17 +118,17 @@ export class MailService {
       displayName: mail.displayName,
       link: this.siteLink(mail.locale, "/mot-de-passe-oublie"),
     });
-    const sent = await this.transport.send(
-      { to: mail.to, ...content, tags: ["security", "password-changed"] },
-      this.from,
-    );
+    const sent = await this.transport.send({ to: mail.to, ...content, tags: ["security", "password-changed"] }, this.from);
     this.logger.log(`Confirmation de changement de mot de passe envoyée (${sent.messageId}).`);
     return sent;
   }
 
   /** Annonce validée par la modération (M11). */
   async sendListingApproved(mail: ListingMailRecipient & { slug: string }): Promise<SentMail> {
-    const content = listingApprovedTemplate({ ...mail, link: this.siteLink(mail.locale, `/annonce/${mail.slug}`) });
+    const content = listingApprovedTemplate({
+      ...mail,
+      link: this.siteLink(mail.locale, `/annonce/${mail.slug}`),
+    });
     return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-approved"] }, this.from);
   }
 
@@ -133,13 +143,19 @@ export class MailService {
 
   /** Annonce suspendue par la modération : motif, et invitation à publier une nouvelle annonce (M15). */
   async sendListingSuspended(mail: ListingMailRecipient & { reason: string }): Promise<SentMail> {
-    const content = listingSuspendedTemplate({ ...mail, link: this.siteLink(mail.locale, "/vendeur/annonces/nouvelle") });
+    const content = listingSuspendedTemplate({
+      ...mail,
+      link: this.siteLink(mail.locale, "/vendeur/annonces/nouvelle"),
+    });
     return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-suspended"] }, this.from);
   }
 
   /** Annonce supprimée par la modération, avec le motif (M15). */
   async sendListingRemoved(mail: ListingMailRecipient & { reason: string }): Promise<SentMail> {
-    const content = listingRemovedTemplate({ ...mail, link: this.siteLink(mail.locale, "/vendeur") });
+    const content = listingRemovedTemplate({
+      ...mail,
+      link: this.siteLink(mail.locale, "/vendeur"),
+    });
     return this.transport.send({ to: mail.to, ...content, tags: ["listing", "listing-removed"] }, this.from);
   }
 
@@ -174,7 +190,7 @@ export class MailService {
     return this.sendVisit(mail, visitRefusedTemplate(mail), "visit-refused");
   }
 
-  sendVisitCancelled(mail: VisitMail) {
+  sendVisitCancelled(mail: VisitMail & { reason: string; note: string | null }) {
     return this.sendVisit(mail, visitCancelledTemplate(mail), "visit-cancelled");
   }
 

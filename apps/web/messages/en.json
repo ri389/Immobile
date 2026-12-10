@@ -1206,7 +1206,18 @@
       "noSellerPhone": "{name} has not added a phone yet: meet at the landmark given, at the agreed time.",
       "refusal": "Reason: {reason}",
       "safety": "Do not pay anything before the visit and the check of the documents. Come with someone and prefer daytime.",
-      "waiting": "Waiting for {name}’s reply (until {date})."
+      "waiting": "Waiting for {name}’s reply (until {date}).",
+      "cancelledByMe": "You cancelled: {reason}.",
+      "cancelledBySeller": "{name} cancelled: {reason}."
+    },
+    "cancelForm": {
+      "title": "Why are you cancelling?",
+      "note": "Details (optional)",
+      "noteRequired": "Please specify the reason",
+      "notePlaceholder": "A few words for the other party…",
+      "hint": "The reason will be emailed to {name}.",
+      "back": "Back",
+      "confirm": "Confirm cancellation"
     }
   },
   "ListingOwner": {

@@ -183,6 +183,12 @@ export interface VisitRequestDto {
   slots: VisitSlotDto[];
   acceptedSlotId: string | null;
   refusalReason: string | null;
+  /** Annulation : qui a annulé, motif choisi dans la liste et précision éventuelle. */
+  cancellation: {
+    by: "client" | "seller";
+    reason: import("./schemas/visits").VisitCancelReason;
+    note: string | null;
+  } | null;
   createdAt: string;
   respondedAt: string | null;
   expiresAt: string;

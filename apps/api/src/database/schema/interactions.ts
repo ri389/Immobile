@@ -9,6 +9,7 @@ import {
   text,
   uniqueIndex,
   uuid,
+  varchar,
 } from "drizzle-orm/pg-core";
 import { createdAt, id, ts } from "./columns";
 import { conversationStatusEnum, visitRequestStatusEnum, visitSlotProposerEnum } from "./enums";
@@ -98,6 +99,10 @@ export const visitRequests = pgTable(
     sharePhone: boolean("share_phone").notNull().default(false),
     acceptedSlotId: uuid("accepted_slot_id").references((): AnyPgColumn => visitSlots.id),
     refusalReason: text("refusal_reason"),
+    /** Annulation : qui (client ou vendeur), motif de la liste, précision libre. */
+    cancelledBy: varchar("cancelled_by", { length: 10 }),
+    cancelReason: varchar("cancel_reason", { length: 40 }),
+    cancelNote: text("cancel_note"),
     createdAt: createdAt(),
     respondedAt: ts("responded_at"),
     expiresAt: ts("expires_at").notNull(),

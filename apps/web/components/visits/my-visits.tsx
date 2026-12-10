@@ -1,7 +1,7 @@
 "use client";
 
-import type { VisitRequestDto } from "@immobile/shared";
-import { useTranslations } from "next-intl";
+import { VISIT_CANCEL_REASON_LABELS, type Locale, type VisitRequestDto } from "@immobile/shared";
+import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -10,6 +10,7 @@ import { visitsApi } from "@/lib/visits-api";
 import { CheckIcon, PhoneIcon, PinIcon, WarningIcon } from "../icons";
 import { ListingImage } from "../listing-image";
 import { EmptyPhoto } from "../page-banner";
+import { CancelVisitForm } from "./cancel-visit-form";
 import { useVisitFormat } from "./visit-inbox";
 
 /** Suivi des demandes de visite envoyées (M10) : réponses, adresse révélée, choix d'un créneau proposé. */
@@ -25,6 +26,8 @@ export function MyVisits() {
   const [visits, setVisits] = useState<VisitRequestDto[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  const [cancelling, setCancelling] = useState<string | null>(null);
+  const locale = useLocale() as Locale;
 
   useEffect(() => {
     if (session.status === "anonymous") router.replace({ pathname: "/connexion", query: { next: pathname } });
@@ -60,6 +63,7 @@ export function MyVisits() {
     setBusy(null);
     if (result.ok) setVisits((current) => current?.map((visit) => (visit.id === id ? result.data : visit)) ?? null);
     else setFailed(id);
+    return result.ok;
   }
 
   return (
@@ -79,7 +83,14 @@ export function MyVisits() {
                   {visit.listing.title}
                 </Link>
                 <span className="visit-card-meta">
-                  {accepted ? <b>{format.slot(accepted.startsAt)}</b> : visit.slots.filter((slot) => slot.proposedBy === "client").map((slot) => format.slot(slot.startsAt)).join(" · ")}
+                  {accepted ? (
+                    <b>{format.slot(accepted.startsAt)}</b>
+                  ) : (
+                    visit.slots
+                      .filter((slot) => slot.proposedBy === "client")
+                      .map((slot) => format.slot(slot.startsAt))
+                      .join(" · ")
+                  )}
                 </span>
               </div>
             </div>
@@ -93,7 +104,13 @@ export function MyVisits() {
                   {visit.slots
                     .filter((slot) => slot.proposedBy === "seller")
                     .map((slot) => (
-                      <button key={slot.id} type="button" className="visit-accept" disabled={busy === visit.id} onClick={() => act(visit.id, () => visitsApi.accept(visit.id, slot.id))}>
+                      <button
+                        key={slot.id}
+                        type="button"
+                        className="visit-accept"
+                        disabled={busy === visit.id}
+                        onClick={() => act(visit.id, () => visitsApi.accept(visit.id, slot.id))}
+                      >
                         <CheckIcon size={16} />
                         <span>{format.slot(slot.startsAt)}</span>
                         <b>{t("choose")}</b>
@@ -138,13 +155,38 @@ export function MyVisits() {
               </p>
             )}
 
-            {["requested", "reschedule_proposed", "accepted"].includes(visit.status) && (
-              <div className="visit-card-secondary">
-                <button type="button" className="link-button visit-refuse" disabled={busy === visit.id} onClick={() => act(visit.id, () => visitsApi.cancel(visit.id))}>
-                  {tInbox("cancel")}
-                </button>
-              </div>
+            {visit.cancellation && (
+              <p className="visit-card-hint">
+                {visit.cancellation.by === "client"
+                  ? t("cancelledByMe", {
+                      reason: VISIT_CANCEL_REASON_LABELS[visit.cancellation.reason][locale],
+                    })
+                  : t("cancelledBySeller", {
+                      name,
+                      reason: VISIT_CANCEL_REASON_LABELS[visit.cancellation.reason][locale],
+                    })}
+                {visit.cancellation.note && <> « {visit.cancellation.note} »</>}
+              </p>
             )}
+
+            {["requested", "reschedule_proposed", "accepted"].includes(visit.status) &&
+              (cancelling === visit.id ? (
+                <CancelVisitForm
+                  role="client"
+                  counterpart={name}
+                  busy={busy === visit.id}
+                  onBack={() => setCancelling(null)}
+                  onConfirm={async (reason, note) => {
+                    if (await act(visit.id, () => visitsApi.cancel(visit.id, reason, note))) setCancelling(null);
+                  }}
+                />
+              ) : (
+                <div className="visit-card-secondary">
+                  <button type="button" className="link-button visit-refuse" onClick={() => setCancelling(visit.id)}>
+                    {tInbox("cancel")}
+                  </button>
+                </div>
+              ))}
           </li>
         );
       })}
