@@ -90,7 +90,7 @@ export function ModerationQueue() {
       ) : !data ? (
         <p className="seller-status">{t("loading")}</p>
       ) : data.items.length === 0 ? (
-        <div className="empty-state motif-houses">
+        <div className="empty-state">
           <EmptyPhoto image="/photos/terrasse-cocotiers.jpg" />
           <p>{t(`empty.${status}`)}</p>
         </div>
