@@ -15,6 +15,7 @@
  */
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { createServer } from "node:net";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -149,7 +150,22 @@ function openTunnel() {
   });
 }
 
+/** Vrai si le port est libre (rien n'écoute déjà dessus). */
+function portIsFree(port) {
+  return new Promise((done) => {
+    const probe = createServer()
+      .once("error", () => done(false))
+      .once("listening", () => probe.close(() => done(true)))
+      .listen(port);
+  });
+}
+
 async function main() {
+  for (const port of [WEB_PORT, API_PORT]) {
+    if (!(await portIsFree(port))) {
+      fail(`Le port ${port} est déjà occupé : un autre « pnpm tunnel » tourne sans doute encore. Arrêtez-le (Ctrl+C) puis relancez.`);
+    }
+  }
   const apiEnv = parseEnvFile(join(API_DIR, ".env"));
   if (!apiEnv.DATABASE_URL) fail("DATABASE_URL manque dans apps/api/.env.");
   if (apiEnv.MAIL_TRANSPORT !== "brevo" || !apiEnv.BREVO_API_KEY) {

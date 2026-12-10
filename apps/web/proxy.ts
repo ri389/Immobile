@@ -15,28 +15,82 @@ const HOME_PATH = new RegExp(`^/(${routing.locales.join("|")})/?$`);
  * Vérification « optimiste » sur le témoin de session : si elle a expiré, la recherche reste
  * accessible à tous. Ensuite : « / » et toute URL sans langue vont vers /fr ou /en (M17).
  */
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   // Tests privés (tunnel) : tout le site, API et fichiers compris, demande un mot de passe.
   const password = process.env.SITE_PASSWORD;
-  // Le manifeste est demandé par le navigateur sans identifiants : il ne contient rien de privé.
-  if (password && request.nextUrl.pathname !== "/manifest.webmanifest" && !hasSitePassword(request, password)) {
-    return new NextResponse("Accès réservé aux testeurs d'Immobile.", {
-      status: 401,
-      headers: { "WWW-Authenticate": 'Basic realm="Immobile (tests)", charset="UTF-8"' },
-    });
-  }
-  // API relayée, photos et fichiers statiques : rien d'autre à faire.
+  if (!password) return route(request);
+
+  const token = await testerToken(password);
   const path = request.nextUrl.pathname;
-  if (path.startsWith("/api/") || path.startsWith("/media/") || /\.[^/]+$/.test(path)) return NextResponse.next();
+  if (
+    request.cookies.get(TESTER_COOKIE)?.value === token ||
+    path === "/manifest.webmanifest"
+  )
+    return route(request);
+
+  if (hasSitePassword(request, password)) {
+    // Mot de passe saisi : un témoin le remplace ensuite pendant 30 jours.
+    const response = route(request);
+    response.cookies.set(TESTER_COOKIE, token, {
+      httpOnly: true,
+      secure: request.nextUrl.protocol === "https:",
+      sameSite: "lax",
+      path: "/",
+      maxAge: TESTER_COOKIE_DAYS * 24 * 3600,
+    });
+    return response;
+  }
+  // Seules les pages affichent la demande de mot de passe : les requêtes de fond (carte,
+  // photos, API) reçoivent un simple refus, sans rouvrir la fenêtre du navigateur.
+  return new NextResponse("Accès réservé aux testeurs d'Immobile.", {
+    status: 401,
+    headers: isAsset(path)
+      ? {}
+      : {
+          "WWW-Authenticate": 'Basic realm="Immobile (tests)", charset="UTF-8"',
+        },
+  });
+}
+
+function route(request: NextRequest): NextResponse {
+  // API relayée, photos et fichiers statiques : rien d'autre à faire.
+  if (isAsset(request.nextUrl.pathname)) return NextResponse.next();
 
   const home = HOME_PATH.exec(request.nextUrl.pathname);
-  if (home && request.cookies.has(SESSION_HINT_COOKIE) && !request.nextUrl.searchParams.has(HOME_PARAM)) {
+  if (
+    home &&
+    request.cookies.has(SESSION_HINT_COOKIE) &&
+    !request.nextUrl.searchParams.has(HOME_PARAM)
+  ) {
     return NextResponse.redirect(new URL(`/${home[1]}/recherche`, request.url));
   }
   return intl(request);
 }
 
-/** Identifiant « testeur », mot de passe SITE_PASSWORD (authentification HTTP basique). */
+function isAsset(path: string): boolean {
+  return (
+    path.startsWith("/api/") ||
+    path.startsWith("/media/") ||
+    /\.[^/]+$/.test(path)
+  );
+}
+
+/** Tests privés : témoin posé après la saisie du mot de passe (SITE_PASSWORD). */
+const TESTER_COOKIE = "immobile_testeur";
+const TESTER_COOKIE_DAYS = 30;
+
+/** Empreinte du mot de passe gardée dans le témoin (le mot de passe lui-même n'y figure pas). */
+async function testerToken(password: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`immobile-testeur:${password}`),
+  );
+  return Array.from(new Uint8Array(digest), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
+/** Identifiant libre, mot de passe SITE_PASSWORD (authentification HTTP basique). */
 function hasSitePassword(request: NextRequest, password: string): boolean {
   const header = request.headers.get("authorization");
   if (!header?.startsWith("Basic ")) return false;
