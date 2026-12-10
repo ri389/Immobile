@@ -118,7 +118,7 @@ export default async function SearchPage({
         </>
       ) : (
         result.ok && (
-          <div className="empty-state motif-houses">
+          <div className="empty-state">
             <EmptyPhoto image="/photos/piscine-palmiers.jpg" />
             <h2>{t("emptyTitle")}</h2>
             <p>{t("emptyText")}</p>

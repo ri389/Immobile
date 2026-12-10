@@ -65,7 +65,7 @@ export function SellerGate({ children }: { children: (profile: SellerProfile, re
   if (state.kind === "loading") return <p className="seller-status">{t("loading")}</p>;
   if (state.kind === "staff") {
     return (
-      <div className="empty-state motif-houses" role="alert">
+      <div className="empty-state" role="alert">
         <span className="empty-icon">
           <ShieldCheckIcon size={24} />
         </span>

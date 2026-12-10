@@ -39,7 +39,7 @@ export function MyFavorites({
   if (items === null) return <p className="seller-status">…</p>;
   if (items.length === 0) {
     return (
-      <div className="empty-state motif-houses">
+      <div className="empty-state">
         <EmptyPhoto image="/photos/salon.jpg" />
         <p>{t("empty")}</p>
         <Link className="btn btn-primary" href="/recherche">
