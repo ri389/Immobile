@@ -16,7 +16,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:net";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -206,6 +206,9 @@ async function main() {
   run("Compilation de l'API…", "npx", ["tsc", "-p", "tsconfig.build.json", "--outDir", "dist-tunnel", "--incremental", "false"], {
     cwd: API_DIR,
   });
+  // Les données mises en cache par la compilation précédente contiennent l'ancienne adresse du
+  // tunnel (liens des photos) : on repart d'un cache vide à chaque lancement.
+  rmSync(join(WEB_DIR, ".next-tunnel", "cache", "fetch-cache"), { recursive: true, force: true });
   run("Compilation du site (1 à 2 minutes)…", "pnpm", ["--filter", "@immobile/web", "build"], { cwd: ROOT, env: webEnv });
 
   start("api", "node", ["dist-tunnel/main.js"], { cwd: API_DIR, env: apiProcessEnv });
