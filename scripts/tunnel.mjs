@@ -160,6 +160,21 @@ function portIsFree(port) {
   });
 }
 
+/** Attend que l'API réponde (60 s au plus). */
+async function waitForApi() {
+  log("Démarrage de l'API…");
+  for (let attempt = 0; attempt < 60; attempt++) {
+    try {
+      const response = await fetch(`http://localhost:${API_PORT}/api/v1/health`);
+      if (response.ok) return;
+    } catch {
+      // pas encore prête
+    }
+    await new Promise((done) => setTimeout(done, 1000));
+  }
+  fail("L'API ne répond pas après 60 secondes (voir les messages [api] ci-dessus).");
+}
+
 async function main() {
   for (const port of [WEB_PORT, API_PORT]) {
     if (!(await portIsFree(port))) {
@@ -209,9 +224,12 @@ async function main() {
   // Les données mises en cache par la compilation précédente contiennent l'ancienne adresse du
   // tunnel (liens des photos) : on repart d'un cache vide à chaque lancement.
   rmSync(join(WEB_DIR, ".next-tunnel", "cache", "fetch-cache"), { recursive: true, force: true });
+  // L'API doit tourner pendant la compilation du site : les pages préparées à l'avance (accueil,
+  // annonces mises en avant) lisent leurs données auprès d'elle.
+  start("api", "node", ["dist-tunnel/main.js"], { cwd: API_DIR, env: apiProcessEnv });
+  await waitForApi();
   run("Compilation du site (1 à 2 minutes)…", "pnpm", ["--filter", "@immobile/web", "build"], { cwd: ROOT, env: webEnv });
 
-  start("api", "node", ["dist-tunnel/main.js"], { cwd: API_DIR, env: apiProcessEnv });
   start("site", "npx", ["next", "start", "--port", String(WEB_PORT)], { cwd: WEB_DIR, env: webEnv });
 
   setTimeout(() => {
