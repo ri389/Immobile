@@ -3847,9 +3847,11 @@ a.admin-nav-link:hover {
 }
 
 /* ==========================================================================
-   Bandeau cookies : « Tout refuser » et « Tout accepter » strictement identiques
+   Bandeau cookies : « Tout refuser » et « Tout accepter » strictement identiques.
+   Classes sans le mot « cookie » : les bloqueurs (boucliers de Brave, listes anti-bandeaux)
+   masquent les éléments ainsi nommés et laissaient le bandeau sans ses boutons.
    ========================================================================== */
-.cookie-banner {
+.choice-panel {
   position: fixed;
   z-index: 50;
   left: 24px;
@@ -3867,44 +3869,44 @@ a.admin-nav-link:hover {
   border-radius: 20px;
   box-shadow: 0 30px 60px -30px rgba(36, 16, 10, 0.55);
 }
-.cookie-banner:focus {
+.choice-panel:focus {
   outline: 2px solid var(--clay);
   outline-offset: 2px;
 }
-.cookie-banner h2 {
+.choice-panel h2 {
   font-size: 20px;
   margin: 0 0 6px;
 }
-.cookie-banner p {
+.choice-panel p {
   margin: 0 0 4px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--ink-2);
 }
-.cookie-banner a {
+.choice-panel a {
   color: var(--clay-dark);
   font-weight: 700;
 }
-.cookie-banner-current {
+.choice-panel-current {
   font-weight: 600;
 }
-.cookie-banner-actions {
+.choice-panel-actions {
   flex: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
-.cookie-choice {
+.choice-panel-btn {
   min-width: 150px;
   background: var(--ink);
   color: var(--white);
   font-weight: 700;
 }
-.cookie-choice:hover {
+.choice-panel-btn:hover {
   background: var(--night);
 }
 @media (max-width: 760px) {
-  .cookie-banner {
+  .choice-panel {
     left: 12px;
     right: 12px;
     bottom: 12px;
@@ -3913,7 +3915,7 @@ a.admin-nav-link:hover {
     gap: 16px;
     padding: 18px;
   }
-  .cookie-choice {
+  .choice-panel-btn {
     min-width: 0;
   }
 }

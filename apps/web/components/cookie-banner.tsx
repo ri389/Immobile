@@ -37,12 +37,12 @@ export function CookieBanner() {
   return (
     <section
       ref={panelRef}
-      className="cookie-banner"
+      className="choice-panel"
       role="region"
       aria-labelledby={titleId}
       tabIndex={-1}
     >
-      <div className="cookie-banner-text">
+      <div className="choice-panel-text">
         <h2 id={titleId} className="serif">
           {t("title")}
         </h2>
@@ -51,16 +51,16 @@ export function CookieBanner() {
           {t.rich("details", { link: (chunks) => <Link href="/confidentialite#cookies">{chunks}</Link> })}
         </p>
         {consent && (
-          <p className="cookie-banner-current" role="status">
+          <p className="choice-panel-current" role="status">
             {consent.analytics ? t("currentAccepted") : t("currentRefused")}
           </p>
         )}
       </div>
-      <div className="cookie-banner-actions">
-        <button type="button" className="btn cookie-choice" onClick={() => choose(false)}>
+      <div className="choice-panel-actions">
+        <button type="button" className="btn choice-panel-btn" onClick={() => choose(false)}>
           {t("refuse")}
         </button>
-        <button type="button" className="btn cookie-choice" onClick={() => choose(true)}>
+        <button type="button" className="btn choice-panel-btn" onClick={() => choose(true)}>
           {t("accept")}
         </button>
       </div>
