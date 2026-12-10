@@ -20,8 +20,23 @@ const securityHeaders = [
   ...(isProduction ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }] : []),
 ];
 
+/**
+ * Site et API derrière une seule adresse (tunnel Cloudflare, scripts/tunnel.mjs) : le site relaie
+ * /api et /media vers l'API. Les cookies de session restent ainsi sur la même origine.
+ */
+const apiProxyTarget = process.env.API_PROXY_TARGET;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Dossier de build séparé pour la version du tunnel : le serveur de développement n'est pas touché.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
+  async rewrites() {
+    if (!apiProxyTarget) return [];
+    return [
+      { source: "/api/v1/:path*", destination: `${apiProxyTarget}/api/v1/:path*` },
+      { source: "/media/:path*", destination: `${apiProxyTarget}/media/:path*` },
+    ];
+  },
   // Masque la pastille « N » de Next.js en développement (les erreurs restent affichées).
   devIndicators: false,
   async headers() {

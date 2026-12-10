@@ -1,5 +1,12 @@
-/** Adresse de l'API Immobile (ex. http://localhost:4000/api/v1). */
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+/**
+ * Adresse de l'API Immobile (ex. http://localhost:4000/api/v1). Dans le navigateur, elle peut être
+ * relative (« /api/v1 ») quand le site relaie l'API ; le serveur du site l'appelle alors directement
+ * (API_INTERNAL_URL), car une adresse relative n'a pas de sens côté serveur.
+ */
+export const API_URL =
+  (typeof window === "undefined" ? process.env.API_INTERNAL_URL : undefined) ??
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://localhost:4000/api/v1";
 
 export type ApiResult<T> =
   | { ok: true; status: number; data: T }

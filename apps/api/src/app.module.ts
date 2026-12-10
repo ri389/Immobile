@@ -23,7 +23,14 @@ import { ZonesModule } from "./zones/zones.module";
       useFactory: (env: Env) => ({
         throttlers: [{ ttl: env.THROTTLE_TTL_MS, limit: env.THROTTLE_LIMIT }],
         // Les tests automatisés enchaînent des dizaines de requêtes depuis la même adresse.
-        skipIf: () => env.NODE_ENV === "test",
+        // Les appels du serveur du site (rendu des pages) viennent de la machine elle-même : sans
+        // exception, tous les visiteurs partageraient le même quota. Une adresse locale ne peut pas
+        // être usurpée via X-Forwarded-For : seuls les proxys de confiance sont lus.
+        skipIf: (context) => {
+          if (env.NODE_ENV === "test") return true;
+          const ip = context.switchToHttp().getRequest<{ ip?: string }>().ip ?? "";
+          return ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
+        },
       }),
     }),
     DatabaseModule,

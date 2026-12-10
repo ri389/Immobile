@@ -18,8 +18,11 @@ export const envSchema = z
     /**
      * Nombre de proxys de confiance devant l'API (hébergeur, Nginx, Cloudflare…).
      * Sans lui, toutes les requêtes semblent venir du proxy : limites de débit et comptage des vues faussés.
+     * « loopback » : proxys sur la même machine (tunnel Cloudflare puis site Next.js qui relaie /api).
      */
-    TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
+    TRUST_PROXY: z
+      .union([z.enum(["loopback"]), z.coerce.number().int().min(0).max(5)])
+      .default(0),
     THROTTLE_LIMIT: z.coerce.number().int().positive().default(120),
     THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
     /** Adresse publique de l'API, pour les liens signés vers les fichiers privés. */

@@ -21,6 +21,7 @@
     "db:seed": "pnpm build:shared && pnpm --filter @immobile/api db:seed",
     "db:seed:demo": "pnpm build:shared && pnpm --filter @immobile/api db:seed:demo",
     "db:seed:demo:reset": "pnpm build:shared && pnpm --filter @immobile/api db:seed:demo:reset",
-    "map:download": "node scripts/map-download.mjs"
+    "map:download": "node scripts/map-download.mjs",
+    "tunnel": "node scripts/tunnel.mjs"
   }
 }
